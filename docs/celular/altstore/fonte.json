@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.12.0",
-          "buildVersion": "1.12.0",
-          "date": "2026-12-23T17:51:05.269Z",
-          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Página do Lies of P.** O Lies of P ganha página própria, sincronizada com o\r\nsave e com as conquistas da Steam. O save informa armas, armas especiais, Legion\r\nArms, gestos, Cryptic Vessels, chefes e Humanity; a Steam, as 53 conquistas e o\r\ntempo de jogo. Os blocos de consulta ficam em Jornada, Arsenal, Hotel Krat e\r\nOverture, e cada registro diz onde está, como consegui-lo e a que conquista\r\nserve. O que o save não comprova pode ser marcado na página.\r\n\r\n**Próximo passo em todos os jogos.** As páginas do Sekiro, do Elden Ring, do\r\nKhazan e do Lies of P passam a indicar o que fazer agora rumo à platina, já sem\r\no que foi conquistado, com o que pode ser perdido na frente. Ao abrir a faixa,\r\naparece a rota completa do que falta, em ordem.\r\n\r\n**Visual de Krat.** Azul-noite, latão e o azul do Ergo, títulos em Bodoni, um\r\nrelógio de bolso com uma marca por conquista e o nariz do título, que cresce até\r\na platina.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
-          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.12.0/trackeroao.ipa",
-          "size": 85745,
+          "version": "1.12.1",
+          "buildVersion": "1.12.1",
+          "date": "2026-12-23T18:52:33.345Z",
+          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**New Game+ no Lies of P.** Um final já obtido na Steam indica que a jornada\r\nestá no New Game+, e a rota da platina passa a contar com o que só existe nele.\r\nO capítulo atual do New Game+ é escolhido na linha dos capítulos, e o botão New\r\nGame+ corrige a indicação quando necessário.\r\n\r\n**Próximo passo explicado.** Nas páginas do Sekiro, do Elden Ring, do Khazan e do\r\nLies of P, cada passo é uma ação e traz o lugar, o que fazer, o motivo da ordem e\r\na conquista a que serve, com quanto já foi reunido nas coleções.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
+          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.12.1/trackeroao.ipa",
+          "size": 85747,
           "minOSVersion": "15.0"
         }
       ],
