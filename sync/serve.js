@@ -220,8 +220,8 @@ function createServer(options) {
     }
 
     /*
-     * Até cinco jogos (instalados ou vigiados) para o menu da bandeja, do mais
-     * recente ao mais antigo. Formato texto, uma linha por jogo:
+     * Até cinco jogos (instalados ou vigiados) para o menu da bandeja, primeiro
+     * os instalados e, em cada grupo, do mais recente ao mais antigo. Formato texto, uma linha por jogo:
      * "chave<TAB>nome<TAB>1 se tem pagina de progresso<TAB>executavel".
      */
     if (urlPath === '/bandeja.txt') {
@@ -230,9 +230,10 @@ function createServer(options) {
       let lista = [];
       try { lista = ((require('./jogos').paraProgresso() || {}).lista) || []; } catch (e) { lista = []; }
       const ordem = (g) => (g.recente ? g.recente : 1e9);
+      // Instalados antes dos apenas vigiados, que não podem tomar o lugar deles.
       const linhas = lista
         .filter((g) => g.instalado || g.vigiado)
-        .sort((a, b) => ordem(a) - ordem(b) || String(a.nome).localeCompare(String(b.nome)))
+        .sort((a, b) => (b.instalado ? 1 : 0) - (a.instalado ? 1 : 0) || ordem(a) - ordem(b) || String(a.nome).localeCompare(String(b.nome)))
         .slice(0, 5)
         .map((g) => {
           // Executável do jogo, de onde a bandeja extrai o ícone.

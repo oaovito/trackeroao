@@ -2854,5 +2854,33 @@ check('a página do Alice tem os textos nos doze idiomas', () => {
     }
   }
 
+  {
+    const nome = 'o menu da bandeja não troca jogo instalado por jogo apenas vigiado';
+    const jogos = require('./jogos'), original = jogos.paraProgresso;
+    let servidor = null;
+    try {
+      const g = (n, o) => ({ chave: 'teste-' + n.toLowerCase(), nome: n, leitura: 'completa', vigiado: true, instalado: false, ...o });
+      jogos.paraProgresso = () => ({ lista: [g('Alfa'), g('Beta'), g('Gama', { recente: 1 }), g('Delta'), g('Epsilon'), g('Sigma', { instalado: true }), g('Zeta', { instalado: true, vigiado: false, recente: 2 })] });
+      servidor = require('./serve').createServer({});
+      await new Promise((ok, falha) => { servidor.once('error', falha); servidor.listen(0, '127.0.0.1', ok); });
+      const txt = await new Promise((ok, falha) => {
+        require('http').get({ host: '127.0.0.1', port: servidor.address().port, path: '/bandeja.txt' }, (r) => {
+          let t = ''; r.setEncoding('utf8'); r.on('data', (d) => { t += d; }); r.on('end', () => ok(t));
+        }).on('error', falha);
+      });
+      const nomes = txt.split('\n').map((l) => l.split('\t')[1]).join(' ');
+      if (nomes !== 'Zeta Sigma Gama Alfa Beta') throw new Error('ordem: ' + nomes);
+      pass++;
+      console.log('   ok    ' + nome + '  -  ' + nomes);
+    } catch (err) {
+      fail++;
+      failures.push(nome);
+      console.log('   FALHA ' + nome + '\n            ' + err.message);
+    } finally {
+      jogos.paraProgresso = original;
+      if (servidor) servidor.close();
+    }
+  }
+
   resumo();
 })();
