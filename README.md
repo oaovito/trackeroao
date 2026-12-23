@@ -333,6 +333,12 @@ máximo uma a cada dez segundos. As conquistas e o tempo de jogo vêm do cache
 local da Steam, relido também alguns segundos depois de o jogo fechar. O
 capítulo é estimado pelos chefes e itens encontrados no save.
 
+Um final já obtido na Steam indica que a jornada está no New Game+, e a rota
+passa a contar com o que só existe nele, como os discos dourados. O botão New
+Game+ corrige a indicação quando necessário. Como o arsenal passa de uma jornada
+para a outra e deixa de revelar o capítulo, no New Game+ o capítulo atual é
+escolhido pelo jogador, ao abri-lo na linha dos capítulos.
+
 O que o save não comprova, como discos e santuários, pode ser marcado pelo
 jogador; sem a Steam, também as conquistas. O visual parte da Belle Époque de
 Krat: azul-noite, latão e o azul do Ergo, com títulos em Bodoni. O nariz que sai
@@ -344,6 +350,10 @@ do P do título cresce com as conquistas. Os dados de referência ficam em
 Todas as páginas de jogo trazem uma faixa com o passo seguinte rumo à platina e
 os dois que vêm depois; ao abri-la, aparece a rota com o que falta, em ordem. As
 conquistas já obtidas ficam de fora, e o que pode ser perdido vem antes.
+
+Cada passo é uma ação (derrotar um chefe, pegar uma arma, aprender um gesto) e
+vem com o lugar, o que fazer, o motivo da posição na rota e a conquista a que
+serve; nas coleções, também quanto já foi reunido.
 
 | Jogo | De onde vem o que já foi feito |
 | --- | --- |

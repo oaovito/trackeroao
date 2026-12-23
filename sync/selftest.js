@@ -2319,12 +2319,43 @@ check('o próximo passo cobre todas as conquistas do Sekiro e do Elden Ring', ()
   return p.sekiro.length + ' passos no Sekiro, ' + er.length + ' no Elden Ring';
 });
 
+check('a rota do Lies of P reconhece o New Game+ e explica cada passo', () => {
+  const html = fs.readFileSync(path.join(RAIZ_PROJETO, 'trackeroao.html'), 'utf8');
+  const corte = (de, ate) => html.slice(html.indexOf(de), html.indexOf(ate, html.indexOf(de)));
+  const d = JSON.parse(fs.readFileSync(LP_DADOS, 'utf8'));
+  const final = d.conquistas.find((c) => c.id === 'free-from-the-puppet-string').chave;
+  const armas = d.listas.armas.filter((a) => a.codigo).map((a) => [].concat(a.codigo)[0]).slice(2);
+  const rota = (conquistas, marcas) => {
+    const m = { conj: new Set(marcas) };
+    const fonte = 'let lpDados = D, lpSync = S;' + corte('const LP_ROMANOS', 'let lpDados') + corte('function lpMarcas()', '/* ------------------------------------------------------------ página') +
+      ';const e = lpEstado(); ({ ng: lpNoNg(), cap: e.capitulo, sem: e.semCapitulo, passos: lpPassos(e) })';
+    return require('vm').runInNewContext(fonte, {
+      D: d, S: { ok: true, codigos: armas, conquistas: { lista: conquistas.map((chave) => ({ chave, em: null })) } },
+      marcasDoJogo: () => m, podeMarcar: () => true, marcar: () => {}, renderLp: () => {}, lpAbrir: () => {},
+    });
+  };
+  const primeira = rota([], []), auto = rota([final], []), corrigida = rota([final], ['ciclo:primeira']), noCap = rota([final], ['ciclo:capitulo-7']);
+  assert(!primeira.ng && primeira.cap === 11, 'primeira jornada: ' + primeira.ng + ', capítulo ' + primeira.cap);
+  assert(auto.ng && auto.sem, 'final na Steam não indicou New Game+');
+  assert(!corrigida.ng, 'a correção do jogador não valeu');
+  assert(noCap.ng && noCap.cap === 7 && !noCap.sem, 'capítulo marcado: ' + noCap.cap);
+  const dourado = (r) => r.passos.find((p) => p.id === 'discos:quixotic-golden');
+  assert(dourado(primeira).ng && !dourado(auto).ng && dourado(auto).porque[0] === 'ng', 'disco do New Game+ fora do lugar');
+  assert(noCap.passos.find((p) => p.id === 'gestos:fear').porque[0] === 'atras', 'passo de capítulo anterior sem motivo');
+  for (const r of [primeira, auto, noCap]) for (const p of r.passos) assert(p.como && p.conquista && p.pede, 'passo sem explicação: ' + p.id);
+  for (const c of ['ciclo:primeira', 'ciclo:capitulo-7']) {
+    const f = path.join(require('os').tmpdir(), 'trackeroao-marcas-' + process.pid + '.json');
+    try { assert(require('./marcas').gravar('liesofp', [c], f)[0] === c, c); } finally { fs.rmSync(f, { force: true }); }
+  }
+  return auto.passos.length + ' passos no New Game+, ' + primeira.passos.length + ' na primeira jornada';
+});
+
 check('a página do Lies of P e o próximo passo têm os textos nos doze idiomas', () => {
   const html = fs.readFileSync(path.join(RAIZ_PROJETO, 'trackeroao.html'), 'utf8');
   const ini = html.indexOf('const I18N = {');
   const I18N = require('vm').runInNewContext('(' + html.slice(ini + 'const I18N = '.length, html.indexOf('\n};\n', ini) + 2) + ')');
   const chaves = Object.keys(I18N.en).filter((k) => /^(lp|passo)\./.test(k));
-  assert(chaves.length === 25, 'textos: ' + chaves.length);
+  assert(chaves.length === 54, 'textos: ' + chaves.length);
   for (const [idioma, tabela] of Object.entries(I18N)) {
     const faltam = chaves.filter((k) => !tabela[k]);
     assert(!faltam.length, idioma + ' sem ' + faltam.join(', '));

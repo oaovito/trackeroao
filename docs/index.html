@@ -3559,14 +3559,17 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .passo-rot b { font-weight: inherit; color: var(--text-dim); letter-spacing: 0.04em; text-transform: none; margin-left: 0.8em; }
-  .passo-nome { grid-column: 1; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .passo-nome small { font-family: var(--font-body); font-size: 0.8rem; color: var(--text-dim); margin-left: 0.7em; }
+  .passo-nome { grid-column: 1; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.2; white-space: nowrap; display: flex; align-items: baseline; min-width: 0; }
+  .passo-nome > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .passo-como {
     grid-column: 1; font-size: 0.82rem; line-height: 1.35; color: var(--text-dim);
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
   }
+  .passo-como b { font-weight: inherit; color: var(--gold); }
+  .passo-porque { grid-column: 1; font-size: 0.78rem; line-height: 1.35; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .passo-porque b { font-weight: inherit; color: var(--gold); margin-right: 0.4em; }
   .passo-abre::after {
-    content: ""; grid-column: 2; grid-row: 1 / span 3; width: 1.1rem; height: 1.1rem; border: 1px solid var(--gold); border-radius: var(--passo-raio, 50%);
+    content: ""; grid-column: 2; grid-row: 1 / span 4; width: 1.1rem; height: 1.1rem; border: 1px solid var(--gold); border-radius: var(--passo-raio, 50%);
     background:
       linear-gradient(var(--gold), var(--gold)) center / 46% 1px no-repeat,
       linear-gradient(var(--gold), var(--gold)) center / 1px 46% no-repeat;
@@ -3588,7 +3591,8 @@
   .passo-item strong { font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.25; }
   .passo-item span, .passo-item p { margin: 0; font-size: 0.82rem; line-height: 1.4; color: var(--text-dim); }
   .passo-item p { color: var(--text); }
-  .passo-item em { font-style: normal; color: var(--gold); }
+  .passo-item p b { font-weight: inherit; color: var(--gold); margin-right: 0.5em; }
+  .passo-item p span { color: inherit; font-size: inherit; }
   .passo-item-acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .passo-item-acoes button {
     appearance: none; cursor: pointer; font: inherit; font-size: 0.76rem; padding: 0.2rem 0.7rem;
@@ -3616,12 +3620,15 @@
   @media (min-width: 641px) and (max-height: 699px) {
     .passo { padding-block: 5px; }
     .passo-como { -webkit-line-clamp: 1; }
+    .passo-porque { display: none; }
+    .passo-abre::after { grid-row: 1 / span 3; }
   }
   @media (max-width: 640px) {
+    .jogo-er .passo-porque, .jogo-kz .passo-porque { display: none; }
+    .jogo-er .passo-abre::after, .jogo-kz .passo-abre::after { grid-row: 1 / span 3; }
     .passo { grid-template-columns: minmax(0, 1fr); padding: 7px 12px; }
     .passo-depois { display: none; }
     .passo-nome { font-size: 1rem; }
-    .passo-nome small { font-size: 0.72rem; }
     .passo-como { font-size: 0.78rem; }
     .jogo-er .passo-como, .jogo-kz .passo-como { -webkit-line-clamp: 1; }
     .jogo-er .er-mortes-nota { display: none; }
@@ -3764,6 +3771,8 @@
   .jogo-lp .passo-rot { font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 0.95rem; color: var(--lp-ergo); }
   .jogo-lp .passo-nome { font-size: clamp(1.2rem, 3.4vh, 1.8rem); font-weight: 500; }
   .jogo-lp .passo-como { font-size: 0.98rem; color: var(--lp-marfim); }
+  .jogo-lp .passo-porque { font-size: 0.9rem; }
+  .jogo-lp .passo-porque b { color: var(--lp-ergo); }
 
   /* Linha dos capítulos, em algarismos romanos. */
   .lp-caps { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); }
@@ -4724,6 +4733,35 @@ const I18N = {
     "lp.perde": "Can be missed: get it before chapter {n} ends.",
     "lp.perdeOverture": "Can be missed: get it before the final boss of Overture.",
     "lp.soNg": "Only available in New Game+.",
+    "passo.a.derrotar": "Defeat {nome}",
+    "passo.a.pegar": "Get {nome}",
+    "passo.a.disco": "Get the record {nome}",
+    "passo.a.gesto": "Learn the gesture {nome}",
+    "passo.a.decifrar": "Decipher the {nome}",
+    "passo.a.santuario": "Open the Trinity Sanctum: {nome}",
+    "passo.a.final": "Reach the ending {nome}",
+    "passo.a.historia": "Finish the story of {nome}",
+    "passo.a.missao": "Complete the mission {nome}",
+    "passo.porque": "Why",
+    "passo.fazer": "What to do",
+    "passo.conquista": "Achievement",
+    "passo.andamento": "{tem} of {total}",
+    "passo.q.perde": "It is lost for this run if the story moves on, so it comes first.",
+    "passo.q.atras": "It was left behind in chapter {n} and can still be done; clearing it now avoids a long trip later.",
+    "passo.q.agora": "It is in chapter {n}, where you are now.",
+    "passo.q.chefe": "This boss closes chapter {n}. Finish the rest of the chapter first.",
+    "passo.q.frente": "It is further ahead, in chapter {n}.",
+    "passo.q.ng": "It only exists in New Game+, and this run already is one.",
+    "passo.q.overture": "Part of the Overture expansion, which opens from chapter {n}.",
+    "passo.q.final": "It ends the run, so leave it for after everything else in this run.",
+    "passo.q.quando": "It does not depend on a point in the story: fit it in whenever you like.",
+    "passo.q.ordem": "It is the earliest thing still missing in the order of the run.",
+    "passo.q.marca": "The save does not show this one: mark it as done when you finish.",
+    "passo.q.historia": "It is the next mission of the story and unlocks the following ones.",
+    "passo.q.liberada": "This bonus mission is already unlocked and gives an achievement.",
+    "passo.q.voltar": "It was left in a mission you already finished: replay it to pick this up.",
+    "lp.cicloAuto": "Steam shows an ending already reached, so this counts as New Game+. Turn off if this save is still in the first run.",
+    "lp.aqui": "I am in this chapter",
     "er.det.dlc": "Shadow of the Erdtree",
     "er.rota.cem": "100%",
     "nav.rotulo": "Navigation",
@@ -5141,6 +5179,35 @@ const I18N = {
     "lp.perde": "Dá para perder: pegue antes de o capítulo {n} acabar.",
     "lp.perdeOverture": "Dá para perder: pegue antes do chefe final de Overture.",
     "lp.soNg": "Só existe no New Game+.",
+    "passo.a.derrotar": "Derrote {nome}",
+    "passo.a.pegar": "Pegue {nome}",
+    "passo.a.disco": "Consiga o disco {nome}",
+    "passo.a.gesto": "Aprenda o gesto {nome}",
+    "passo.a.decifrar": "Decifre o {nome}",
+    "passo.a.santuario": "Abra o Trinity Sanctum: {nome}",
+    "passo.a.final": "Faça o final {nome}",
+    "passo.a.historia": "Conclua a história de {nome}",
+    "passo.a.missao": "Conclua a missão {nome}",
+    "passo.porque": "Por quê",
+    "passo.fazer": "O que fazer",
+    "passo.conquista": "Conquista",
+    "passo.andamento": "{tem} de {total}",
+    "passo.q.perde": "Se a história avançar, isto se perde nesta jornada; por isso vem primeiro.",
+    "passo.q.atras": "Ficou para trás no capítulo {n} e ainda dá para fazer; resolver agora evita voltar de longe depois.",
+    "passo.q.agora": "Está no capítulo {n}, onde você está agora.",
+    "passo.q.chefe": "Este chefe encerra o capítulo {n}. Termine antes o resto do capítulo.",
+    "passo.q.frente": "Fica mais adiante, no capítulo {n}.",
+    "passo.q.ng": "Só existe no New Game+, e esta jornada já é uma.",
+    "passo.q.overture": "Faz parte da expansão Overture, que abre a partir do capítulo {n}.",
+    "passo.q.final": "Encerra a jornada, então deixe para depois de tudo o que falta nela.",
+    "passo.q.quando": "Não depende de um ponto da história: encaixe quando quiser.",
+    "passo.q.ordem": "É o que falta mais cedo na ordem da jornada.",
+    "passo.q.marca": "O save não mostra isto: marque \"Já fiz\" quando terminar.",
+    "passo.q.historia": "É a próxima missão da história e libera as seguintes.",
+    "passo.q.liberada": "Esta missão bônus já está liberada e rende uma conquista.",
+    "passo.q.voltar": "Ficou numa missão que você já concluiu: repita a missão para pegar.",
+    "lp.cicloAuto": "A Steam mostra um final já concluído, então vale como New Game+. Desligue se este save ainda está na primeira jornada.",
+    "lp.aqui": "Estou neste capítulo",
     "nav.rotulo": "Navegação",
     "nav.voltar": "Voltar",
     "nav.avancar": "Avançar",
@@ -5556,6 +5623,35 @@ const I18N = {
     "lp.perde": "Se puede perder: consíguelo antes de que acabe el capítulo {n}.",
     "lp.perdeOverture": "Se puede perder: consíguelo antes del jefe final de Overture.",
     "lp.soNg": "Solo existe en New Game+.",
+    "passo.a.derrotar": "Derrota a {nome}",
+    "passo.a.pegar": "Consigue {nome}",
+    "passo.a.disco": "Consigue el disco {nome}",
+    "passo.a.gesto": "Aprende el gesto {nome}",
+    "passo.a.decifrar": "Descifra el {nome}",
+    "passo.a.santuario": "Abre el Trinity Sanctum: {nome}",
+    "passo.a.final": "Consigue el final {nome}",
+    "passo.a.historia": "Termina la historia de {nome}",
+    "passo.a.missao": "Completa la misión {nome}",
+    "passo.porque": "Por qué",
+    "passo.fazer": "Qué hacer",
+    "passo.conquista": "Logro",
+    "passo.andamento": "{tem} de {total}",
+    "passo.q.perde": "Si la historia avanza, se pierde en esta partida; por eso va primero.",
+    "passo.q.atras": "Quedó atrás en el capítulo {n} y aún se puede hacer; resolverlo ahora evita volver desde lejos.",
+    "passo.q.agora": "Está en el capítulo {n}, donde estás ahora.",
+    "passo.q.chefe": "Este jefe cierra el capítulo {n}. Termina antes el resto del capítulo.",
+    "passo.q.frente": "Está más adelante, en el capítulo {n}.",
+    "passo.q.ng": "Solo existe en New Game+, y esta partida ya lo es.",
+    "passo.q.overture": "Es parte de la expansión Overture, que se abre desde el capítulo {n}.",
+    "passo.q.final": "Termina la partida, así que déjalo para después de todo lo demás.",
+    "passo.q.quando": "No depende de un punto de la historia: hazlo cuando quieras.",
+    "passo.q.ordem": "Es lo primero que falta en el orden de la partida.",
+    "passo.q.marca": "La partida guardada no lo muestra: márcalo al terminar.",
+    "passo.q.historia": "Es la siguiente misión de la historia y desbloquea las demás.",
+    "passo.q.liberada": "Esta misión extra ya está disponible y da un logro.",
+    "passo.q.voltar": "Quedó en una misión ya completada: repítela para conseguirlo.",
+    "lp.cicloAuto": "Steam muestra un final ya conseguido, así que cuenta como New Game+. Desactívalo si es la primera partida.",
+    "lp.aqui": "Estoy en este capítulo",
     "nav.rotulo": "Navegación",
     "nav.voltar": "Atrás",
     "nav.avancar": "Adelante",
@@ -5971,6 +6067,35 @@ const I18N = {
     "lp.perde": "Peut être manqué : à prendre avant la fin du chapitre {n}.",
     "lp.perdeOverture": "Peut être manqué : à prendre avant le boss final d'Overture.",
     "lp.soNg": "Disponible seulement en New Game+.",
+    "passo.a.derrotar": "Battez {nome}",
+    "passo.a.pegar": "Obtenez {nome}",
+    "passo.a.disco": "Obtenez le disque {nome}",
+    "passo.a.gesto": "Apprenez le geste {nome}",
+    "passo.a.decifrar": "Déchiffrez le {nome}",
+    "passo.a.santuario": "Ouvrez le Trinity Sanctum : {nome}",
+    "passo.a.final": "Atteignez la fin {nome}",
+    "passo.a.historia": "Terminez l’histoire de {nome}",
+    "passo.a.missao": "Terminez la mission {nome}",
+    "passo.porque": "Pourquoi",
+    "passo.fazer": "Que faire",
+    "passo.conquista": "Succès",
+    "passo.andamento": "{tem} sur {total}",
+    "passo.q.perde": "Si l’histoire avance, c’est perdu pour cette partie, donc à faire d’abord.",
+    "passo.q.atras": "Laissé derrière au chapitre {n}, encore faisable ; le faire maintenant évite un long retour.",
+    "passo.q.agora": "C’est au chapitre {n}, où vous êtes.",
+    "passo.q.chefe": "Ce boss clôt le chapitre {n}. Finissez d’abord le reste du chapitre.",
+    "passo.q.frente": "C’est plus loin, au chapitre {n}.",
+    "passo.q.ng": "N’existe qu’en New Game+, et cette partie en est une.",
+    "passo.q.overture": "Fait partie de l’extension Overture, ouverte dès le chapitre {n}.",
+    "passo.q.final": "Cela termine la partie : gardez-le pour après tout le reste.",
+    "passo.q.quando": "Ne dépend pas de l’histoire : à faire quand vous voulez.",
+    "passo.q.ordem": "C’est ce qui manque le plus tôt dans l’ordre de la partie.",
+    "passo.q.marca": "La sauvegarde ne le montre pas : cochez-le une fois fait.",
+    "passo.q.historia": "C’est la prochaine mission de l’histoire, elle ouvre les suivantes.",
+    "passo.q.liberada": "Cette mission bonus est déjà ouverte et donne un succès.",
+    "passo.q.voltar": "Resté dans une mission déjà terminée : rejouez-la pour le prendre.",
+    "lp.cicloAuto": "Steam indique une fin déjà atteinte : cela compte comme New Game+. Désactivez si c’est la première partie.",
+    "lp.aqui": "Je suis dans ce chapitre",
     "nav.rotulo": "Navigation",
     "nav.voltar": "Retour",
     "nav.avancar": "Suivant",
@@ -6386,6 +6511,35 @@ const I18N = {
     "lp.perde": "Verpassbar: vor dem Ende von Kapitel {n} holen.",
     "lp.perdeOverture": "Verpassbar: vor dem Endboss von Overture holen.",
     "lp.soNg": "Nur im New Game+ verfügbar.",
+    "passo.a.derrotar": "Besiege {nome}",
+    "passo.a.pegar": "Hole dir {nome}",
+    "passo.a.disco": "Hole dir die Schallplatte {nome}",
+    "passo.a.gesto": "Lerne die Geste {nome}",
+    "passo.a.decifrar": "Entschlüssle: {nome}",
+    "passo.a.santuario": "Öffne das Trinity Sanctum: {nome}",
+    "passo.a.final": "Erreiche das Ende {nome}",
+    "passo.a.historia": "Beende die Geschichte von {nome}",
+    "passo.a.missao": "Schließe die Mission {nome} ab",
+    "passo.porque": "Warum",
+    "passo.fazer": "Was zu tun ist",
+    "passo.conquista": "Erfolg",
+    "passo.andamento": "{tem} von {total}",
+    "passo.q.perde": "Geht die Geschichte weiter, ist es in diesem Durchgang verloren, darum zuerst.",
+    "passo.q.atras": "In Kapitel {n} liegen geblieben und noch machbar; jetzt erledigt spart es später den Weg zurück.",
+    "passo.q.agora": "Es liegt in Kapitel {n}, wo du gerade bist.",
+    "passo.q.chefe": "Dieser Boss beendet Kapitel {n}. Erledige vorher den Rest des Kapitels.",
+    "passo.q.frente": "Es kommt später, in Kapitel {n}.",
+    "passo.q.ng": "Gibt es nur im New Game+, und dieser Durchgang ist schon einer.",
+    "passo.q.overture": "Teil der Erweiterung Overture, die ab Kapitel {n} offen ist.",
+    "passo.q.final": "Es beendet den Durchgang, also erst nach allem anderen.",
+    "passo.q.quando": "Hängt nicht von der Geschichte ab: jederzeit machbar.",
+    "passo.q.ordem": "Es fehlt als Erstes in der Reihenfolge des Durchgangs.",
+    "passo.q.marca": "Der Spielstand zeigt das nicht: markiere es, wenn es erledigt ist.",
+    "passo.q.historia": "Es ist die nächste Mission der Geschichte und schaltet weitere frei.",
+    "passo.q.liberada": "Diese Bonusmission ist schon frei und bringt einen Erfolg.",
+    "passo.q.voltar": "Liegt in einer bereits beendeten Mission: spiele sie erneut.",
+    "lp.cicloAuto": "Steam zeigt ein bereits erreichtes Ende, daher gilt New Game+. Ausschalten, wenn dies der erste Durchgang ist.",
+    "lp.aqui": "Ich bin in diesem Kapitel",
     "nav.rotulo": "Navigation",
     "nav.voltar": "Zurück",
     "nav.avancar": "Vorwärts",
@@ -6801,6 +6955,35 @@ const I18N = {
     "lp.perde": "Si può perdere: prendilo prima della fine del capitolo {n}.",
     "lp.perdeOverture": "Si può perdere: prendilo prima del boss finale di Overture.",
     "lp.soNg": "Disponibile solo in New Game+.",
+    "passo.a.derrotar": "Sconfiggi {nome}",
+    "passo.a.pegar": "Ottieni {nome}",
+    "passo.a.disco": "Ottieni il disco {nome}",
+    "passo.a.gesto": "Impara il gesto {nome}",
+    "passo.a.decifrar": "Decifra il {nome}",
+    "passo.a.santuario": "Apri il Trinity Sanctum: {nome}",
+    "passo.a.final": "Raggiungi il finale {nome}",
+    "passo.a.historia": "Concludi la storia di {nome}",
+    "passo.a.missao": "Completa la missione {nome}",
+    "passo.porque": "Perché",
+    "passo.fazer": "Cosa fare",
+    "passo.conquista": "Obiettivo",
+    "passo.andamento": "{tem} di {total}",
+    "passo.q.perde": "Se la storia avanza, si perde in questa partita, quindi viene prima.",
+    "passo.q.atras": "È rimasto indietro nel capitolo {n} e si può ancora fare; farlo ora evita un lungo ritorno.",
+    "passo.q.agora": "È nel capitolo {n}, dove ti trovi ora.",
+    "passo.q.chefe": "Questo boss chiude il capitolo {n}. Finisci prima il resto del capitolo.",
+    "passo.q.frente": "È più avanti, nel capitolo {n}.",
+    "passo.q.ng": "Esiste solo in New Game+, e questa partita lo è già.",
+    "passo.q.overture": "Fa parte dell’espansione Overture, che si apre dal capitolo {n}.",
+    "passo.q.final": "Conclude la partita, quindi lascialo per dopo tutto il resto.",
+    "passo.q.quando": "Non dipende dalla storia: fallo quando vuoi.",
+    "passo.q.ordem": "È la prima cosa che manca nell’ordine della partita.",
+    "passo.q.marca": "Il salvataggio non lo mostra: segnalo quando hai finito.",
+    "passo.q.historia": "È la prossima missione della storia e sblocca le successive.",
+    "passo.q.liberada": "Questa missione bonus è già sbloccata e dà un obiettivo.",
+    "passo.q.voltar": "È rimasto in una missione già completata: rigiocala per prenderlo.",
+    "lp.cicloAuto": "Steam mostra un finale già raggiunto, quindi vale come New Game+. Disattiva se è ancora la prima partita.",
+    "lp.aqui": "Sono in questo capitolo",
     "nav.rotulo": "Navigazione",
     "nav.voltar": "Indietro",
     "nav.avancar": "Avanti",
@@ -7216,6 +7399,35 @@ const I18N = {
     "lp.perde": "Можно упустить: заберите до конца главы {n}.",
     "lp.perdeOverture": "Можно упустить: заберите до финального босса Overture.",
     "lp.soNg": "Доступно только в New Game+.",
+    "passo.a.derrotar": "Победите: {nome}",
+    "passo.a.pegar": "Получите: {nome}",
+    "passo.a.disco": "Получите пластинку {nome}",
+    "passo.a.gesto": "Выучите жест {nome}",
+    "passo.a.decifrar": "Расшифруйте: {nome}",
+    "passo.a.santuario": "Откройте Trinity Sanctum: {nome}",
+    "passo.a.final": "Получите концовку {nome}",
+    "passo.a.historia": "Завершите историю: {nome}",
+    "passo.a.missao": "Завершите миссию {nome}",
+    "passo.porque": "Почему",
+    "passo.fazer": "Что делать",
+    "passo.conquista": "Достижение",
+    "passo.andamento": "{tem} из {total}",
+    "passo.q.perde": "Если сюжет продвинется, это будет упущено в этом прохождении, поэтому сначала оно.",
+    "passo.q.atras": "Осталось в главе {n}, но ещё доступно; лучше сделать сейчас, чтобы не возвращаться издалека.",
+    "passo.q.agora": "Это в главе {n}, где вы сейчас.",
+    "passo.q.chefe": "Этот босс завершает главу {n}. Сначала закончите остальное в главе.",
+    "passo.q.frente": "Это дальше, в главе {n}.",
+    "passo.q.ng": "Есть только в New Game+, а это прохождение уже такое.",
+    "passo.q.overture": "Часть дополнения Overture, доступного с главы {n}.",
+    "passo.q.final": "Это завершает прохождение, поэтому оставьте на самый конец.",
+    "passo.q.quando": "Не зависит от сюжета: можно сделать в любой момент.",
+    "passo.q.ordem": "Это самое раннее из недостающего по ходу прохождения.",
+    "passo.q.marca": "Сохранение этого не показывает: отметьте, когда закончите.",
+    "passo.q.historia": "Это следующая сюжетная миссия, она открывает остальные.",
+    "passo.q.liberada": "Эта бонусная миссия уже открыта и даёт достижение.",
+    "passo.q.voltar": "Осталось в уже пройденной миссии: пройдите её снова.",
+    "lp.cicloAuto": "Steam показывает полученную концовку, поэтому это считается New Game+. Выключите, если это первое прохождение.",
+    "lp.aqui": "Я в этой главе",
     "nav.rotulo": "Навигация",
     "nav.voltar": "Назад",
     "nav.avancar": "Вперёд",
@@ -7631,6 +7843,35 @@ const I18N = {
     "lp.perde": "Można przegapić: zdobądź przed końcem rozdziału {n}.",
     "lp.perdeOverture": "Można przegapić: zdobądź przed ostatnim bossem Overture.",
     "lp.soNg": "Dostępne tylko w New Game+.",
+    "passo.a.derrotar": "Pokonaj: {nome}",
+    "passo.a.pegar": "Zdobądź: {nome}",
+    "passo.a.disco": "Zdobądź płytę {nome}",
+    "passo.a.gesto": "Naucz się gestu {nome}",
+    "passo.a.decifrar": "Odszyfruj: {nome}",
+    "passo.a.santuario": "Otwórz Trinity Sanctum: {nome}",
+    "passo.a.final": "Osiągnij zakończenie {nome}",
+    "passo.a.historia": "Dokończ historię: {nome}",
+    "passo.a.missao": "Ukończ misję {nome}",
+    "passo.porque": "Dlaczego",
+    "passo.fazer": "Co zrobić",
+    "passo.conquista": "Osiągnięcie",
+    "passo.andamento": "{tem} z {total}",
+    "passo.q.perde": "Gdy fabuła ruszy dalej, przepadnie w tym przejściu, dlatego jest pierwsze.",
+    "passo.q.atras": "Zostało w rozdziale {n} i wciąż jest dostępne; teraz oszczędzi to długiego powrotu.",
+    "passo.q.agora": "Jest w rozdziale {n}, w którym teraz jesteś.",
+    "passo.q.chefe": "Ten boss zamyka rozdział {n}. Najpierw dokończ resztę rozdziału.",
+    "passo.q.frente": "Jest dalej, w rozdziale {n}.",
+    "passo.q.ng": "Istnieje tylko w New Game+, a to przejście już nim jest.",
+    "passo.q.overture": "Część dodatku Overture, dostępnego od rozdziału {n}.",
+    "passo.q.final": "Kończy przejście, więc zostaw to na sam koniec.",
+    "passo.q.quando": "Nie zależy od fabuły: zrób to, kiedy chcesz.",
+    "passo.q.ordem": "To najwcześniejsza brakująca rzecz w kolejności przejścia.",
+    "passo.q.marca": "Zapis tego nie pokazuje: zaznacz, gdy skończysz.",
+    "passo.q.historia": "To następna misja fabularna, odblokowuje kolejne.",
+    "passo.q.liberada": "Ta misja dodatkowa jest już dostępna i daje osiągnięcie.",
+    "passo.q.voltar": "Zostało w ukończonej misji: powtórz ją, by to zdobyć.",
+    "lp.cicloAuto": "Steam pokazuje osiągnięte zakończenie, więc liczy się jako New Game+. Wyłącz, jeśli to pierwsze przejście.",
+    "lp.aqui": "Jestem w tym rozdziale",
     "nav.rotulo": "Nawigacja",
     "nav.voltar": "Wstecz",
     "nav.avancar": "Dalej",
@@ -8046,6 +8287,35 @@ const I18N = {
     "lp.perde": "Kaçırılabilir: {n}. bölüm bitmeden alın.",
     "lp.perdeOverture": "Kaçırılabilir: Overture'ın son boss'undan önce alın.",
     "lp.soNg": "Yalnızca New Game+ içinde var.",
+    "passo.a.derrotar": "{nome} yenilecek",
+    "passo.a.pegar": "{nome} alınacak",
+    "passo.a.disco": "{nome} plağı alınacak",
+    "passo.a.gesto": "{nome} hareketi öğrenilecek",
+    "passo.a.decifrar": "{nome} çözülecek",
+    "passo.a.santuario": "Trinity Sanctum açılacak: {nome}",
+    "passo.a.final": "{nome} sonuna ulaşılacak",
+    "passo.a.historia": "{nome} hikâyesi tamamlanacak",
+    "passo.a.missao": "{nome} görevi tamamlanacak",
+    "passo.porque": "Neden",
+    "passo.fazer": "Ne yapmalı",
+    "passo.conquista": "Başarım",
+    "passo.andamento": "{tem} / {total}",
+    "passo.q.perde": "Hikâye ilerlerse bu oyunda kaybedilir, bu yüzden önce gelir.",
+    "passo.q.atras": "{n}. bölümde geride kaldı ve hâlâ yapılabilir; şimdi yapmak sonra uzun bir dönüşü önler.",
+    "passo.q.agora": "Şu an bulunduğun {n}. bölümde.",
+    "passo.q.chefe": "Bu patron {n}. bölümü kapatır. Önce bölümün kalanını bitir.",
+    "passo.q.frente": "Daha ileride, {n}. bölümde.",
+    "passo.q.ng": "Yalnızca New Game+ içinde var ve bu oyun zaten öyle.",
+    "passo.q.overture": "{n}. bölümden itibaren açılan Overture genişletmesinin parçası.",
+    "passo.q.final": "Oyunu bitirir, bu yüzden diğer her şeyden sonraya bırak.",
+    "passo.q.quando": "Hikâyeye bağlı değil: istediğin zaman yap.",
+    "passo.q.ordem": "Oyun sırasında eksik olan en erken adım.",
+    "passo.q.marca": "Kayıt bunu göstermiyor: bitirince işaretle.",
+    "passo.q.historia": "Hikâyenin sıradaki görevi, sonrakileri açar.",
+    "passo.q.liberada": "Bu bonus görev zaten açık ve bir başarım veriyor.",
+    "passo.q.voltar": "Bitirdiğin bir görevde kaldı: almak için tekrar oyna.",
+    "lp.cicloAuto": "Steam ulaşılmış bir son gösteriyor, bu yüzden New Game+ sayılır. İlk oyunsa kapat.",
+    "lp.aqui": "Bu bölümdeyim",
     "nav.rotulo": "Gezinme",
     "nav.voltar": "Geri",
     "nav.avancar": "İleri",
@@ -8461,6 +8731,35 @@ const I18N = {
     "lp.perde": "取り逃し注意：チャプター{n}が終わる前に入手。",
     "lp.perdeOverture": "取り逃し注意：Overtureの最終ボスの前に入手。",
     "lp.soNg": "New Game+でのみ入手可能。",
+    "passo.a.derrotar": "{nome}を倒す",
+    "passo.a.pegar": "{nome}を入手",
+    "passo.a.disco": "レコード「{nome}」を入手",
+    "passo.a.gesto": "ジェスチャー「{nome}」を習得",
+    "passo.a.decifrar": "{nome}を解読",
+    "passo.a.santuario": "Trinity Sanctumを開く：{nome}",
+    "passo.a.final": "エンディング「{nome}」に到達",
+    "passo.a.historia": "{nome}の物語を完結",
+    "passo.a.missao": "ミッション「{nome}」をクリア",
+    "passo.porque": "理由",
+    "passo.fazer": "やること",
+    "passo.conquista": "実績",
+    "passo.andamento": "{tem} / {total}",
+    "passo.q.perde": "物語が進むとこの周回では取れなくなるため、最優先です。",
+    "passo.q.atras": "第{n}章でやり残したもので、まだ可能です。今済ませれば後で戻らずに済みます。",
+    "passo.q.agora": "今いる第{n}章にあります。",
+    "passo.q.chefe": "このボスで第{n}章が終わります。先に章の残りを済ませましょう。",
+    "passo.q.frente": "この先の第{n}章にあります。",
+    "passo.q.ng": "New Game+限定で、今の周回が該当します。",
+    "passo.q.overture": "第{n}章から入れる拡張Overtureの内容です。",
+    "passo.q.final": "周回が終わるため、他をすべて済ませてからにしましょう。",
+    "passo.q.quando": "物語の進行に関係なく、いつでもできます。",
+    "passo.q.ordem": "進行順で最も早い未達成項目です。",
+    "passo.q.marca": "セーブからは分からないため、終わったら印を付けてください。",
+    "passo.q.historia": "物語の次のミッションで、以降が解放されます。",
+    "passo.q.liberada": "解放済みのボーナスミッションで、実績が得られます。",
+    "passo.q.voltar": "クリア済みミッションに残っています。再挑戦して入手しましょう。",
+    "lp.cicloAuto": "Steamで到達済みのエンディングがあるためNew Game+として扱います。初回ならオフに。",
+    "lp.aqui": "今この章にいる",
     "nav.rotulo": "ナビゲーション",
     "nav.voltar": "戻る",
     "nav.avancar": "進む",
@@ -8876,6 +9175,35 @@ const I18N = {
     "lp.perde": "놓칠 수 있음: 챕터 {n}이 끝나기 전에 얻으세요.",
     "lp.perdeOverture": "놓칠 수 있음: Overture 최종 보스 전에 얻으세요.",
     "lp.soNg": "New Game+에서만 얻을 수 있습니다.",
+    "passo.a.derrotar": "{nome} 처치",
+    "passo.a.pegar": "{nome} 획득",
+    "passo.a.disco": "음반 {nome} 획득",
+    "passo.a.gesto": "제스처 {nome} 습득",
+    "passo.a.decifrar": "{nome} 해독",
+    "passo.a.santuario": "Trinity Sanctum 열기: {nome}",
+    "passo.a.final": "엔딩 {nome} 달성",
+    "passo.a.historia": "{nome}의 이야기 완료",
+    "passo.a.missao": "임무 {nome} 완료",
+    "passo.porque": "이유",
+    "passo.fazer": "할 일",
+    "passo.conquista": "도전 과제",
+    "passo.andamento": "{tem} / {total}",
+    "passo.q.perde": "이야기가 진행되면 이번 회차에서는 놓치므로 먼저 합니다.",
+    "passo.q.atras": "{n}장에서 남겨 둔 것으로 아직 가능합니다. 지금 하면 나중에 멀리 돌아오지 않아도 됩니다.",
+    "passo.q.agora": "지금 있는 {n}장에 있습니다.",
+    "passo.q.chefe": "이 보스가 {n}장을 끝냅니다. 먼저 장의 나머지를 마치세요.",
+    "passo.q.frente": "더 뒤인 {n}장에 있습니다.",
+    "passo.q.ng": "New Game+에만 있으며, 이번 회차가 바로 그것입니다.",
+    "passo.q.overture": "{n}장부터 열리는 확장팩 Overture의 내용입니다.",
+    "passo.q.final": "회차가 끝나므로 나머지를 모두 마친 뒤에 하세요.",
+    "passo.q.quando": "이야기 진행과 무관하니 언제든 하세요.",
+    "passo.q.ordem": "진행 순서상 가장 먼저 빠진 항목입니다.",
+    "passo.q.marca": "세이브에 나타나지 않으니 끝나면 직접 표시하세요.",
+    "passo.q.historia": "이야기의 다음 임무이며 이후 임무를 엽니다.",
+    "passo.q.liberada": "이미 열린 보너스 임무이며 도전 과제를 줍니다.",
+    "passo.q.voltar": "이미 끝낸 임무에 남아 있으니 다시 플레이해 얻으세요.",
+    "lp.cicloAuto": "Steam에 달성한 엔딩이 있어 New Game+로 봅니다. 첫 회차라면 끄세요.",
+    "lp.aqui": "지금 이 장에 있음",
     "nav.rotulo": "탐색",
     "nav.voltar": "뒤로",
     "nav.avancar": "앞으로",
@@ -9291,6 +9619,35 @@ const I18N = {
     "lp.perde": "可能错过：请在第 {n} 章结束前获取。",
     "lp.perdeOverture": "可能错过：请在 Overture 最终首领之前获取。",
     "lp.soNg": "仅在 New Game+ 中可获取。",
+    "passo.a.derrotar": "击败 {nome}",
+    "passo.a.pegar": "获取 {nome}",
+    "passo.a.disco": "获取唱片 {nome}",
+    "passo.a.gesto": "学会动作 {nome}",
+    "passo.a.decifrar": "破译 {nome}",
+    "passo.a.santuario": "打开 Trinity Sanctum：{nome}",
+    "passo.a.final": "达成结局 {nome}",
+    "passo.a.historia": "完成 {nome} 的故事",
+    "passo.a.missao": "完成任务 {nome}",
+    "passo.porque": "原因",
+    "passo.fazer": "怎么做",
+    "passo.conquista": "成就",
+    "passo.andamento": "{tem} / {total}",
+    "passo.q.perde": "剧情推进后本周目就会错过，所以优先做。",
+    "passo.q.atras": "这是第 {n} 章遗留的，仍可完成；现在做可免去之后远路折返。",
+    "passo.q.agora": "就在你目前所在的第 {n} 章。",
+    "passo.q.chefe": "该首领结束第 {n} 章。请先完成本章其余内容。",
+    "passo.q.frente": "在后面的第 {n} 章。",
+    "passo.q.ng": "仅存在于 New Game+，而本周目正是。",
+    "passo.q.overture": "属于第 {n} 章起开放的扩展 Overture。",
+    "passo.q.final": "它会结束本周目，请留到其他都完成之后。",
+    "passo.q.quando": "不受剧情进度限制，随时可做。",
+    "passo.q.ordem": "这是按流程顺序最早缺少的一项。",
+    "passo.q.marca": "存档不会显示此项，完成后请自行标记。",
+    "passo.q.historia": "这是下一个剧情任务，会解锁后续任务。",
+    "passo.q.liberada": "该奖励任务已解锁，并会给予一项成就。",
+    "passo.q.voltar": "它留在已完成的任务里：重玩即可获得。",
+    "lp.cicloAuto": "Steam 显示已达成结局，因此视为 New Game+。若仍是一周目请关闭。",
+    "lp.aqui": "我在这一章",
     "nav.rotulo": "导航",
     "nav.voltar": "后退",
     "nav.avancar": "前进",
@@ -13022,7 +13379,7 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
 /* ============================================================ próximo passo
    O que fazer agora rumo à platina, em todas as páginas de jogo. Cada página
    monta a própria lista, já sem o que foi feito e na ordem sugerida:
-   { id, nome, conquista, onde, como, ng, marcar, abrir }. */
+   { id, nome, acao, conquista, pede, andamento, raridade, onde, como, porque, ng, marcar, abrir }. */
 const PASSOS_NA_JANELA = 24;
 let passosDados = null;
 let passosPedido = null;
@@ -13087,6 +13444,15 @@ function marcar(jogo, chave, depois) {
   depois();
 }
 
+/** O passo como ação ("Derrote Champion Victor"), o motivo da ordem e o andamento da conquista. */
+function passoAcao(p) { return p.acao ? t("passo.a." + p.acao, { nome: p.nome }) : p.nome; }
+function passoPorque(p, primeiro) {
+  if (p.ng) return t("passo.ng");
+  const [chave, n] = p.porque || ["ordem"];
+  return chave !== "ordem" ? t("passo.q." + chave, { n: n || "" }) : primeiro ? t("passo.q.ordem") : "";
+}
+function passoAndamento(p) { return t("passo.andamento", { tem: decimal(p.andamento[0], 0), total: decimal(p.andamento[1], 0) }); }
+
 /** Desenha a faixa. `passos` nulo: ainda não há leitura, e a faixa some. */
 function desenharPasso(id, passos) {
   const el = document.getElementById(id);
@@ -13101,12 +13467,13 @@ function desenharPasso(id, passos) {
   if (el.dataset.cara === cara) return;
   el.dataset.cara = cara;
   el.classList.toggle("completo", !p);
-  const conquista = p && p.conquista && p.conquista !== p.nome ? "<b>" + erEsc(t("passo.para", { nome: p.conquista })) + "</b>" : "";
+  const conquista = p && p.conquista && p.conquista !== p.nome ? "<b>" + erEsc(t("passo.para", { nome: p.conquista }) + (p.andamento ? " · " + passoAndamento(p) : "")) + "</b>" : "";
   el.innerHTML = '<button type="button" class="passo-abre"' + (p ? ' aria-haspopup="dialog" aria-expanded="false"' : " disabled") + ">" +
     '<span class="passo-rot">' + erEsc(t("passo.titulo")) + conquista + "</span>" +
     (p
-      ? '<span class="passo-nome" translate="no">' + erEsc(p.nome) + (p.onde ? "<small>" + erEsc(p.onde) + "</small>" : "") + "</span>" +
-        '<span class="passo-como">' + erEsc((p.ng ? t("passo.ng") + " " : "") + erTexto(p.como)) + "</span>"
+      ? '<span class="passo-nome" translate="no"><span>' + erEsc(passoAcao(p)) + "</span></span>" +
+        '<span class="passo-como">' + (p.onde ? '<b translate="no">' + erEsc(p.onde) + "</b> · " : "") + erEsc(erTexto(p.como)) + "</span>" +
+        (passoPorque(p, true) ? '<span class="passo-porque"><b>' + erEsc(t("passo.porque")) + "</b> " + erEsc(passoPorque(p, true)) + "</span>" : "")
       : '<span class="passo-nome">' + erEsc(t("passo.completo")) + "</span>") + "</button>";
   if (!p) return;
   const abre = el.querySelector(".passo-abre");
@@ -13120,8 +13487,8 @@ function desenharPasso(id, passos) {
     b.type = "button";
     b.className = "passo-seguinte";
     b.setAttribute("translate", "no");
-    b.textContent = s.nome;
-    b.title = s.nome;
+    b.textContent = passoAcao(s);
+    b.title = passoAcao(s) + (s.onde ? " · " + s.onde : "");
     b.addEventListener("click", () => { if (s.abrir) s.abrir(); else abrirPassos(id, null); });
     d.appendChild(b);
   }
@@ -13132,13 +13499,17 @@ function listarPassos() {
   const caixa = document.getElementById("passoLista");
   if (!caixa) return;
   caixa.innerHTML = "";
+  const parte = (rotulo, texto, mais) => (texto ? "<p><b>" + erEsc(t(rotulo)) + "</b>" + (mais === undefined ? erEsc(texto) : '<span translate="no">' + erEsc(texto) + "</span>" + (mais ? ". " + erEsc(mais) : "")) + "</p>" : "");
   (passosDaTela[passoAberto] || []).slice(0, PASSOS_NA_JANELA).forEach((p, i) => {
     const el = document.createElement("div");
     el.className = "passo-item";
-    el.innerHTML = "<i>" + (i + 1) + '</i><strong translate="no">' + erEsc(p.nome) + "</strong>" +
+    el.innerHTML = "<i>" + (i + 1) + '</i><strong translate="no">' + erEsc(passoAcao(p)) + "</strong>" +
       (p.onde ? '<span translate="no">' + erEsc(p.onde) + "</span>" : "") +
-      "<p>" + erEsc((p.ng ? t("passo.ng") + " " : "") + erTexto(p.como)) + "</p>" +
-      (p.conquista && p.conquista !== p.nome ? "<span><em>" + erEsc(t("passo.para", { nome: p.conquista })) + "</em></span>" : "");
+      parte("passo.fazer", erTexto(p.como)) + parte("passo.porque", passoPorque(p, i === 0)) +
+      parte("passo.conquista", p.conquista, [
+        p.pede && erTexto(p.pede) !== erTexto(p.como) ? erTexto(p.pede) : "", p.andamento ? passoAndamento(p) + "." : "",
+        typeof p.raridade === "number" ? t("conq.raridade", { p: decimal(p.raridade, 1) }) + "." : "",
+      ].filter(Boolean).join(" "));
     const acoes = document.createElement("div");
     acoes.className = "passo-item-acoes";
     const botao = (texto, fn) => {
@@ -13174,10 +13545,14 @@ function passosSekiro() {
   const feita = new Set(c.lista.filter((a) => a.conquistada).map((a) => a.nome));
   const abrir = () => { const b = document.getElementById("anelHead"); if (b) b.click(); };
   return passosDados.sekiro.filter((p) => !p.ultima && !feita.has(p.c)).map((p) => {
-    const passo = { id: p.c, nome: p.c, conquista: p.c, onde: p.onde, como: p.como, abrir };
+    const passo = { id: p.c, nome: p.n || p.c, acao: p.a, conquista: p.c, onde: p.onde, como: p.como, porque: p.q ? [p.q] : null, abrir };
+    const itens = p.lista && Array.isArray(sync[p.lista]) ? sync[p.lista] : null;
+    if (itens && itens.length) passo.andamento = [itens.filter((x) => x.collected || x.defeated).length, itens.length];
     const falta = p.lista && Array.isArray(sync[p.lista]) ? sync[p.lista].find((x) => !(x.collected || x.defeated)) : null;
     if (falta) {
       passo.nome = p.item ? p.item + ": " + falta.label : falta.label;
+      passo.acao = p.item ? "pegar" : "derrotar";
+      passo.pede = p.como;
       passo.onde = falta.area || p.onde;
       if (falta.where) passo.como = falta.where;
     }
@@ -13199,12 +13574,15 @@ function passosElden() {
   const marcas = marcasDoJogo("eldenring").conj;
   const feito = (p) => (p.tem ? s[p.tem[0]].has(p.tem[1]) : marcas.has("passos:" + p.id) || (p.depois || []).some((f) => s.flags.has(f)));
   const perdido = (p) => !!p.perde && s.flags.has(p.perde);
+  const acao = (p) => p.a || (!p.tem ? null : p.tem[0] !== "flags" ? "pegar" : p.abrir ? "derrotar" : null);
+  const andamento = (p) => { const l = passosDados.eldenring.filter((x) => x.c === p.c); return l.length > 1 ? [l.filter(feito).length, l.length] : null; };
   const faltam = passosDados.eldenring.filter((p) => !p.ultima && !feito(p));
   // Na frente, um passo que o save confirma sozinho.
   const lidos = faltam.filter((p) => p.tem && !perdido(p));
   const ordem = [...new Set([...lidos.slice(0, 1), ...faltam.filter((p) => !perdido(p)), ...faltam])];
   return ordem.map((p) => ({
-    id: p.id, nome: p.n || p.c, conquista: p.c, onde: p.onde, como: p.como, ng: perdido(p),
+    id: p.id, nome: p.n || p.c, acao: acao(p), conquista: p.c, andamento: andamento(p), onde: p.onde, como: p.como, ng: perdido(p),
+    porque: p.q ? [p.q] : p.perde ? ["perde"] : !p.tem ? ["marca"] : null,
     marcar: !p.tem && podeMarcar("eldenring") ? () => marcar("eldenring", "passos:" + p.id, renderPassoElden) : null,
     abrir: p.abrir ? () => erAbrir(p.abrir[0], p.abrir[1]) : null,
   }));
@@ -13228,24 +13606,26 @@ function passosKhazan() {
     id: bloco + ":" + r.id, nome: r.n, conquista: r.n, onde: "", como: r.como || r.d,
     marcar: kzPodeMarcar() ? () => kzMarcar(bloco + ":" + r.id) : null, abrir: () => kzAbrir(bloco, bloco + ":" + r.id),
   }, o);
-  const missao = (bloco) => (m) => {
+  const juntos = (a, b) => (a && b ? { en: a.en + " " + b.en, pt: a.pt + " " + b.pt } : a || b);
+  const missao = (bloco, porque) => (m, i) => {
     const c = daMissao(m);
-    return passo(bloco, m, { conquista: c ? c.n : "", onde: m.area || m.regiao, como: c ? c.como || c.d : m.d });
+    return passo(bloco, m, { acao: "missao", conquista: c ? c.n : "", onde: m.area || m.regiao, como: juntos(c && (c.como || c.d), m.d), porque: porque && !i ? [porque] : null });
   };
-  const campanha = d.missoes.slice().sort((a, b) => a.ordem - b.ordem).filter((m) => !kzFeito("missoes:" + m.id)).map(missao("missoes"));
+  const campanha = d.missoes.slice().sort((a, b) => a.ordem - b.ordem).filter((m) => !kzFeito("missoes:" + m.id)).map(missao("missoes", "historia"));
   const bonus = d.secundarias.filter((m) => !kzFeito("secundarias:" + m.id) && conquista(m.conquista));
   const liberada = (m) => !m.desbloqueia || !m.desbloqueia.apos || kzFeito("missoes:" + m.desbloqueia.apos) || kzFeito("secundarias:" + m.desbloqueia.apos);
   const dourada = kzColecao("golden-collection");
   const dourados = (dourada.itens || []).filter((i) => !kzFeito("dourados:" + i.id) && i.onde && kzFeito(kzBlocoDaMissao(i.onde) + ":" + i.onde))
-    .map((i) => { const m = kzMissao(i.onde), c = conquista(dourada.conquista); return passo("dourados", i, { conquista: c ? c.n : "", onde: m ? m.n : "", como: dourada.d }); });
+    .map((i) => { const m = kzMissao(i.onde), c = conquista(dourada.conquista); const itens = dourada.itens || [];
+      return passo("dourados", i, { acao: "pegar", conquista: c ? c.n : "", andamento: [itens.filter((x) => kzFeito("dourados:" + x.id)).length, itens.length], onde: m ? m.n : "", como: dourada.d, porque: ["voltar"] }); });
   // Conquistas já cobertas por uma missão, um chefe ou um final não se repetem.
   const cobertas = new Set([...d.missoes, ...d.secundarias, ...d.chefes].map((x) => x.conquista).filter(Boolean));
   const soltas = d.conquistas.filter((c) => !kzFeito("conquistas:" + c.id) && !cobertas.has(c.id));
   const cedo = ["combate", "crevice", "progresso"];
-  const rapidas = soltas.filter((c) => cedo.includes(c.categoria)).map((c) => passo("conquistas", c));
+  const rapidas = soltas.filter((c) => cedo.includes(c.categoria)).map((c) => passo("conquistas", c, { porque: ["quando"] }));
   const resto = soltas.filter((c) => !cedo.includes(c.categoria)).map((c) => passo("conquistas", c));
   return [
-    ...campanha.slice(0, 1), ...bonus.filter(liberada).map(missao("secundarias")), ...dourados, ...rapidas,
+    ...campanha.slice(0, 1), ...bonus.filter(liberada).map((m) => missao("secundarias", "liberada")(m, 0)), ...dourados, ...rapidas,
     ...campanha.slice(1), ...bonus.filter((m) => !liberada(m)).map(missao("secundarias")), ...resto,
   ];
 }
@@ -13264,6 +13644,8 @@ const LP_GRUPOS = [
 const LP_NOMES = { legiao: "Legion Arms", vasos: "Cryptic Vessels", santuarios: "Trinity Sanctums", hotel: "Hotel Krat", overture: "Overture" };
 const LP_ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
 const LP_NG = "ciclo:ng-mais";
+const LP_PRIMEIRA = "ciclo:primeira";
+const LP_CAP = "ciclo:capitulo-";
 // Capítulo a partir do qual a expansão fica acessível.
 const LP_OVERTURE = 9;
 let lpDados = null;
@@ -13319,7 +13701,22 @@ function lpAplicar(j) {
 /* ------------------------------------------------------------ progresso */
 
 function lpMarcas() { return marcasDoJogo("liesofp").conj; }
-function lpNoNg() { return lpMarcas().has(LP_NG); }
+/** Um final já obtido na Steam indica New Game+; o jogador corrige no botão. */
+function lpNgPelaSteam() {
+  const steam = lpSteam();
+  return !!(steam && lpDados && lpDados.listas.finais.some((f) => steam.has((lpConquista(f.conquista) || {}).chave)));
+}
+function lpNoNg() { return lpNgPelaSteam() ? !lpMarcas().has(LP_PRIMEIRA) : lpMarcas().has(LP_NG); }
+/** No New Game+ o arsenal vem da jornada anterior e não diz o capítulo: vale o que o jogador marcou, ou nenhum. */
+function lpCapituloMarcado() {
+  for (const m of lpMarcas()) if (m.indexOf(LP_CAP) === 0) return Number(m.slice(LP_CAP.length)) || 0;
+  return 0;
+}
+function lpMarcarCapitulo(n) {
+  const m = marcasDoJogo("liesofp"), antes = lpCapituloMarcado();
+  if (antes && antes !== n) m.conj.delete(LP_CAP + antes);
+  lpMarcar(LP_CAP + n);
+}
 function lpCodigos() { return new Set((lpSync && lpSync.ok && lpSync.codigos) || []); }
 /** Chaves das conquistas da Steam; nulo sem a Steam. */
 function lpSteam() {
@@ -13353,14 +13750,14 @@ function lpEstado() {
     capitulo = Math.min(11, capitulo);
     // Os chefes principais dos capítulos anteriores ficaram para trás.
     for (const c of lpDados.listas.chefes) if (c.tipo === "principal" && c.cap < capitulo && !feitos.has("chefes:" + c.id)) feitos.set("chefes:" + c.id, "save");
-  }
-  for (const c of lpDados.listas.capitulos) if (c.cap < capitulo || (c.cap === 11 && feitos.has("chefes:nameless-puppet"))) feitos.set("capitulos:" + c.id, "save");
+  } else capitulo = lpCapituloMarcado() || 1;
+  for (const c of lpDados.listas.capitulos) if (c.cap < capitulo || (c.cap === 11 && !lpNoNg() && feitos.has("chefes:nameless-puppet"))) feitos.set("capitulos:" + c.id, "save");
   for (const c of lpDados.conquistas) {
     const k = "conquistas:" + c.id;
     if (steam) { if (steam.has(c.chave)) feitos.set(k, "steam"); }
     else if (marcas.has(k)) feitos.set(k, "marca");
   }
-  return { feitos, capitulo, steam };
+  return { feitos, capitulo, steam, semCapitulo: lpNoNg() && !lpCapituloMarcado() };
 }
 
 /** Só o que nem o save nem a Steam respondem aceita a marca do jogador. */
@@ -13377,10 +13774,28 @@ function lpMarcar(chave) { marcar("liesofp", chave, renderLp); }
 /** Monta a rota da platina: o que se perde neste capítulo, o que ficou para trás, o chefe da vez e o resto. */
 function lpPassos(e) {
   const ng = lpNoNg(), cap = e.capitulo;
+  const ACAO = { finais: "final", historias: "historia", discos: "disco", gestos: "gesto", vasos: "decifrar", santuarios: "santuario", conquistas: null };
+  const acao = (b) => { const x = b.replace("dlc-", ""); return x === "chefes" ? "derrotar" : x in ACAO ? ACAO[x] : "pegar"; };
+  const porque = (b, r) => {
+    const n = LP_ROMANOS[r.cap - 1], x = b.replace("dlc-", "");
+    if (x === "finais" || r.categoria === "final") return ["final"];
+    if (r.ng && ng) return ["ng"];
+    if (r.dlc) return r.ate ? ["perde"] : ["overture", LP_ROMANOS[LP_OVERTURE - 1]];
+    if (r.categoria === "combate" || r.categoria === "melhoria") return r.cap <= cap || e.semCapitulo ? ["quando"] : ["frente", n];
+    if (e.semCapitulo) return r.ate ? ["perde"] : null;
+    if (r.ate === cap && r.cap <= cap) return ["perde"];
+    return [r.cap < cap ? "atras" : r.cap > cap ? "frente" : x === "chefes" && r.tipo === "principal" ? "chefe" : "agora", n];
+  };
+  const andamento = (b, c) => {
+    if (c.categoria !== "colecao" || b === "conquistas") return null;
+    const l = [];
+    for (const x of Object.keys(lpDados.listas)) for (const r of lpDados.listas[x]) if (r.conquista === c.id) l.push(x + ":" + r.id);
+    return l.length > 1 ? [l.filter((k) => e.feitos.has(k)).length, l.length] : null;
+  };
   const pendente = (id) => { const c = id && lpConquista(id); return c && !e.feitos.has("conquistas:" + c.id) ? c : null; };
   const passos = [];
   const por = (b, r, c, peso, soNg) => passos.push({
-    peso, id: b + ":" + r.id, nome: r.n, conquista: c.n, onde: r.onde || "", como: r.como || (b.indexOf("chefes") >= 0 ? c.como : r.d), ng: !!soNg,
+    peso, id: b + ":" + r.id, nome: r.n, acao: acao(b), porque: porque(b, r), conquista: c.n, pede: c.d, raridade: c.raridade, andamento: andamento(b, c), onde: r.onde || "", como: r.como || (b.indexOf("chefes") >= 0 ? c.como : r.d), ng: !!soNg,
     marcar: lpMarcavel(e, b, r) ? () => lpMarcar(b + ":" + r.id) : null,
     abrir: () => lpAbrir(b, b + ":" + r.id),
   });
@@ -13463,7 +13878,7 @@ function lpMontar() {
   });
   const relogio = document.getElementById("lpRelogio");
   relogio.addEventListener("click", () => lpAbrir("conquistas", null, relogio));
-  document.getElementById("lpCiclo").addEventListener("click", () => lpMarcar(LP_NG));
+  document.getElementById("lpCiclo").addEventListener("click", () => lpMarcar(lpNgPelaSteam() ? LP_PRIMEIRA : LP_NG));
 }
 
 /** Uma marca por conquista em volta do mostrador; as da expansão fecham a volta, em azul. */
@@ -13508,20 +13923,20 @@ function renderLp() {
   document.getElementById("lpConqNum").textContent = decimal(n, 0);
   document.getElementById("lpConqDe").textContent = "/ " + decimal(total, 0);
   lpMostrador(e);
-  document.getElementById("lpCapitulo").textContent = LP_ROMANOS[e.capitulo - 1];
+  document.getElementById("lpCapitulo").textContent = e.semCapitulo ? "—" : LP_ROMANOS[e.capitulo - 1];
   const s = lpSync || {};
   document.getElementById("lpHumanidade").textContent = typeof s.humanidade === "number" ? decimal(s.humanidade, 0) : "—";
   document.getElementById("lpTempo").textContent = typeof s.horas === "number" ? decimal(s.horas, s.horas < 100 ? 1 : 0) + " h" : "—";
   const ciclo = document.getElementById("lpCiclo");
   ciclo.setAttribute("aria-pressed", lpNoNg() ? "true" : "false");
   ciclo.disabled = !podeMarcar("liesofp");
-  ciclo.title = t("lp.ciclo");
+  ciclo.title = t(lpNgPelaSteam() ? "lp.cicloAuto" : "lp.ciclo");
   desenharPasso("passoLp", lpPassos(e));
   document.querySelectorAll(".lp-cap").forEach((b, i) => {
     const c = lpDados.listas.capitulos[i];
     const feito = e.feitos.has("capitulos:" + c.id);
     b.classList.toggle("feito", feito);
-    b.classList.toggle("atual", !feito && c.cap === e.capitulo);
+    b.classList.toggle("atual", !feito && !e.semCapitulo && c.cap === e.capitulo);
     b.querySelector("span").textContent = c.n;
     b.title = c.n;
   });
@@ -13640,6 +14055,15 @@ function lpDesenharDetalhe(e, manter) {
     c.appendChild(bt);
   }
   if (b === "capitulos") {
+    if (lpNoNg() && podeMarcar("liesofp")) {
+      const bt = document.createElement("button");
+      bt.type = "button";
+      bt.className = "kz-marcar";
+      bt.setAttribute("aria-pressed", lpCapituloMarcado() === r.cap ? "true" : "false");
+      bt.textContent = t("lp.aqui");
+      bt.addEventListener("click", () => lpMarcarCapitulo(r.cap));
+      c.appendChild(bt);
+    }
     add(t("er.det.areas"), r.lugares.join(" · "));
     for (const x of ["chefes", "armas", "legiao", "gestos", "discos", "vasos", "santuarios"]) add(lpNomeBloco(x), elos(lpLista(x).filter((y) => y.cap === r.cap && !y.ng).map((y) => elo(x, y))));
   } else {
