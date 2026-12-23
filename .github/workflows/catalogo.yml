@@ -1,5 +1,6 @@
 # Rotina diaria: apos quinze dias sem release, refaz sync/catalogo-jogos.json.gz,
 # cria .github/releases/vX.Y.Z.md com a versao seguinte e dispara release.yml.
+# Se a ultima versao ficou sem publicar, dispara release.yml outra vez.
 
 name: catalogo
 
@@ -29,8 +30,14 @@ jobs:
         run: |
           for f in .github/releases/v*.md; do
             t="$(basename "$f" .md)"
-            gh release view "$t" >/dev/null 2>&1 || { echo "a $t ainda vai sair, e leva a base junto"; exit 0; }
+            gh release view "$t" >/dev/null 2>&1 || pendente="$t"
           done
+          # Versao que nao chegou a sair (runner indisponivel, por exemplo): publica de novo.
+          if [ -n "${pendente:-}" ]; then
+            echo "a $pendente ainda nao saiu; publicando de novo"
+            gh workflow run release.yml --ref main
+            exit 0
+          fi
           ultima="$(gh release list --limit 1 --json publishedAt --jq '.[0].publishedAt')"
           dias=$(( ( $(date +%s) - $(date -d "$ultima" +%s) ) / 86400 ))
           echo "ultima release ha $dias dia(s)"
