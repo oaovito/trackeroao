@@ -105,4 +105,21 @@ function inteiro(buf, trecho, nome) {
   return null;
 }
 
-module.exports = { GvasErro, cabecalho, topo, presentes, inteiro };
+/** Pares de texto de uma lista de estruturas: { valor de `chave`: valor de `campo` }, com `campo` depois de `chave`. */
+function pares(buf, trecho, chave, campo) {
+  const parte = buf.subarray(trecho.inicio, trecho.fim);
+  const a = gravado(chave), b = gravado(campo);
+  const mapa = new Map();
+  const valor = (i) => {
+    const t = tag(new Leitor(parte, i));
+    return new Leitor(parte, t.inicio, t.fim).texto();
+  };
+  for (let i = parte.indexOf(a); i !== -1;) {
+    const seguinte = parte.indexOf(a, i + 1), v = parte.indexOf(b, i);
+    if (v !== -1 && (seguinte === -1 || v < seguinte)) mapa.set(valor(i), valor(v));
+    i = seguinte;
+  }
+  return mapa;
+}
+
+module.exports = { GvasErro, cabecalho, topo, presentes, inteiro, pares };

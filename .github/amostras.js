@@ -66,7 +66,7 @@ function leituraLies() {
   const feitas = d.conquistas.filter((c) => !c.dlc && c.cap < 7 && c.id !== 'bear-gold-coin-fruit');
   return {
     generatedAt: new Date().toISOString(), jogo: 'liesofp', formato: 1, ok: true,
-    fonte: { slot: 1 }, codigos, humanidade: 14, pazDeSophia: false, horas: 27.4,
+    fonte: { slot: 1 }, codigos, derrotas: d.listas.chefes.filter((c) => c.prova && c.cap < 7).map((c) => c.prova), jornada: null, humanidade: 14, pazDeSophia: false, horas: 27.4,
     conquistas: { total: d.conquistas.length, desbloqueadas: feitas.length, lista: feitas.map((c) => ({ chave: c.chave, em: null })) },
   };
 }

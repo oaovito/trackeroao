@@ -2189,20 +2189,26 @@ check('a página do Khazan tem os textos nos doze idiomas', () => {
 console.log('\n  === 27. Lies of P e próximo passo ===');
 const LP_DADOS = path.join(RAIZ_PROJETO, 'docs', 'app', 'liesofp', 'dados.json');
 
-/** Save GVAS mínimo, com os três trechos que o leitor consulta. */
-function saveLiesDeTeste(codigos, humanidade, cenas) {
+/** Save GVAS mínimo, com os trechos que o leitor consulta. */
+function saveLiesDeTeste(codigos, humanidade, cenas, missoes, jornada) {
   const i32 = (n) => { const b = Buffer.alloc(4); b.writeInt32LE(n); return b; };
   const texto = (t) => Buffer.concat([i32(t.length + 1), Buffer.from(t + '\0', 'latin1')]);
   const prop = (nome, tipo, extra, valor) => Buffer.concat([texto(nome), texto(tipo), i32(valor.length), i32(0), ...extra, Buffer.alloc(1), valor]);
   const estrutura = (nome, valor) => prop(nome, 'StructProperty', [texto('Trecho'), Buffer.alloc(16)], valor);
   const nomes = (l) => Buffer.concat(l.map((c) => prop('FirstCodeName', 'NameProperty', [], texto(c))));
   const fim = texto('None');
+  const lista = (l) => Buffer.concat(l.map(([nome, ok]) => Buffer.concat([
+    prop('QuestCodeName', 'NameProperty', [], texto(nome)),
+    prop('QuestState', 'EnumProperty', [texto('ELQuestState')], texto('ELQuestState::E_' + (ok ? 'COMPLETE_SUCCESS' : 'IN_PROGRESS'))), fim,
+  ])));
   const cabeca = Buffer.concat([Buffer.from('GVAS'), i32(2), i32(522), Buffer.alloc(10), texto('++UE4+Release-4.27'), i32(3), i32(1), Buffer.alloc(20), texto('/Script/LOP.Save')]);
   return Buffer.concat([
     cabeca,
     prop('Versao', 'IntProperty', [], i32(7)),
     prop('Ativo', 'BoolProperty', [Buffer.from([1])], Buffer.alloc(0)),
-    estrutura('CharacterSaveData', Buffer.concat([nomes(codigos), prop('AcquisitionHumanity', 'IntProperty', [], i32(humanidade)), fim])),
+    estrutura('CharacterSaveData', Buffer.concat([nomes(codigos), prop('AcquisitionHumanity', 'IntProperty', [], i32(humanidade)),
+      ...(jornada ? [prop('NewGamePlus_Round', 'IntProperty', [], i32(jornada))] : []), fim])),
+    ...(missoes ? [estrutura('QuestSaveData', Buffer.concat([lista(missoes), fim])), estrutura('WorldEventSaveData', Buffer.concat([nomes(['CH06_Die_Clown_01']), fim]))] : []),
     estrutura('CinematicSaveData', Buffer.concat([nomes(cenas), fim])),
     estrutura('ShopSaveData', Buffer.concat([nomes(['WP_PC_BLD_Dagger']), fim])),
     fim, i32(0),
@@ -2228,6 +2234,7 @@ check('os dados do Lies of P se conferem: 53 conquistas e todos os elos', () => 
   }
   assert(new Set(codigos).size === codigos.length, 'código do save repetido entre itens');
   for (const l of ['armas', 'especiais', 'legiao', 'discos', 'gestos', 'vasos', 'dlc-discos', 'dlc-gestos']) for (const y of d.listas[l]) assert(y.codigo, l + ': ' + y.id + ' não é lido do save');
+  for (const c of d.listas.chefes) assert(c.tipo !== 'principal' || c.prova, 'chefe principal sem prova no save: ' + c.id);
   for (const c of d.conquistas) assert(c.como.en && c.como.pt && c.d.en && c.d.pt, 'conquista sem texto: ' + c.id);
   return Object.values(d.listas).reduce((n, l) => n + l.length, 0) + ' itens, ' + codigos.length + ' conferidos no save';
 });
@@ -2243,7 +2250,8 @@ check('o save do Lies of P dá itens, Humanidade e a escolha de Sophia', () => {
     const velho = path.join(pasta, 'SaveData-1_Character_1.sav'), novo = path.join(pasta, 'SaveData-1_Character_2.sav');
     fs.writeFileSync(velho, saveLiesDeTeste([], 1, []));
     fs.utimesSync(velho, new Date(1e12), new Date(1e12));
-    fs.writeFileSync(novo, saveLiesDeTeste(['WP_PC_BLD_Saber', 'CH01_Boss_Ergo', 'Collection_Record_10_Normal', 'Outra_Coisa'], 23, ['Sequence_Monastery_Sophia_Room']));
+    fs.writeFileSync(novo, saveLiesDeTeste(['WP_PC_BLD_Saber', 'CH01_Boss_Ergo', 'Collection_Record_10_Normal', 'Outra_Coisa'], 23, ['Sequence_Monastery_Sophia_Room', 'Sequence_Monastery_Sophia_Die_End'],
+      [['CH01_boss_kill', true], ['CH02_boss_kill', false], ['Weasel_die_check', true], ['Qualquer_Coisa', true]], 1));
     fs.writeFileSync(path.join(pasta, 'SaveData-1_Outro.sav'), 'x');
     const file = lies.acharSave({ bibliotecas: [tmp], pastas: [] });
     assert(file === novo, 'escolheu ' + file);
@@ -2251,6 +2259,10 @@ check('o save do Lies of P dá itens, Humanidade e a escolha de Sophia', () => {
     assert(r.ok && r.fonte.slot === 1, JSON.stringify(r));
     assert(r.codigos.join() === 'CH01_Boss_Ergo,Collection_Record_10_Normal,WP_PC_BLD_Saber', 'itens: ' + r.codigos);
     assert(r.humanidade === 23 && r.pazDeSophia === true, 'Humanidade ' + r.humanidade);
+    assert(r.derrotas.join() === 'CH01_boss_kill,CH06_Die_Clown_01,Weasel_die_check', 'vitórias: ' + r.derrotas);
+    assert(r.jornada === 1, 'jornada: ' + r.jornada);
+    const simples = lies.interpretar(saveLiesDeTeste([], 1, ['Sequence_Monastery_Sophia_Room']));
+    assert(simples.derrotas === null && simples.jornada === null && !simples.pazDeSophia, 'save sem missões: ' + JSON.stringify(simples));
     assert(!JSON.stringify(r).includes(tmp), 'o caminho do save vazou para o JSON');
     fs.writeFileSync(novo, 'GVAS estragado, mas com tamanho para o cabeçalho');
     const ruim = lies.construir({ file, steam: path.join(tmp, 'sem-steam') });
@@ -2326,12 +2338,12 @@ check('a rota do Lies of P reconhece o New Game+ e explica cada passo', () => {
   const d = JSON.parse(fs.readFileSync(LP_DADOS, 'utf8'));
   const final = d.conquistas.find((c) => c.id === 'free-from-the-puppet-string').chave;
   const armas = d.listas.armas.filter((a) => a.codigo).map((a) => [].concat(a.codigo)[0]).slice(2);
-  const rota = (conquistas, marcas, itens) => {
+  const rota = (conquistas, marcas, itens, save) => {
     const m = { conj: new Set(marcas) };
     const fonte = 'let lpDados = D, lpSync = S;' + corte('const LP_ROMANOS', 'let lpDados') + corte('function lpMarcas()', '/* ------------------------------------------------------------ página') +
       ';const e = lpEstado(); ({ ng: lpNoNg(), cap: e.capitulo, sem: e.semCapitulo, passos: lpPassos(e) })';
     return require('vm').runInNewContext(fonte, {
-      D: d, S: { ok: true, codigos: armas.concat(itens || []), conquistas: { lista: conquistas.map((chave) => ({ chave, em: null })) } },
+      D: d, S: Object.assign({ ok: true, codigos: armas.concat(itens || []), conquistas: { lista: conquistas.map((chave) => ({ chave, em: null })) } }, save),
       marcasDoJogo: () => m, podeMarcar: () => true, marcar: () => {}, renderLp: () => {}, lpAbrir: () => {},
     });
   };
@@ -2340,6 +2352,12 @@ check('a rota do Lies of P reconhece o New Game+ e explica cada passo', () => {
   assert(auto.ng && auto.sem, 'final na Steam não indicou New Game+');
   assert(!corrigida.ng, 'a correção do jogador não valeu');
   assert(noCap.ng && noCap.cap === 7 && !noCap.sem, 'capítulo marcado: ' + noCap.cap);
+  // As vitórias da jornada dão o capítulo no New Game+, sem marca e acima dela.
+  const vitorias = ['CH01_boss_kill', 'CH02_boss_kill', 'CH03_boss_kill'];
+  const lida = rota([], ['ciclo:capitulo-9'], [], { derrotas: vitorias, jornada: 1 }), trofeu = rota([], [], ['CH13_Boss_Ergo'], { derrotas: vitorias, jornada: null });
+  assert(lida.ng && lida.cap === 4 && !lida.sem, 'capítulo pelo save: ' + lida.cap);
+  assert(trofeu.ng && trofeu.cap === 4, 'ergo de chefe ainda não derrotado não indicou New Game+');
+  assert(!rota([], [], ['CH03_Boss_Ergo'], { derrotas: vitorias }).ng, 'primeira jornada lida como New Game+');
   // Sem código não há como provar pelo save: o passo precisa avisar.
   const santuarios = rota([], []).passos.filter((p) => p.id.startsWith('santuarios:'));
   assert(santuarios.length === 5 && santuarios.every((p) => p.porque[0] === 'marca'), 'santuário pendente sem avisar que o save não o guarda');

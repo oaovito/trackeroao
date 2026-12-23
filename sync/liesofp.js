@@ -1,8 +1,8 @@
 'use strict';
 /*
  * liesofp.js - lê o save do Lies of P e grava <raiz>/liesofp.json para a página:
- * itens reconhecidos, Humanidade, tempo de jogo e as conquistas da Steam. Só o
- * arquivo do save; a memória do jogo não é aberta.
+ * itens reconhecidos, chefes derrotados, New Game+, Humanidade, tempo de jogo e
+ * as conquistas da Steam. Só o arquivo do save; a memória do jogo não é aberta.
  *
  * O jogo guarda cada personagem em
  *   <pasta do jogo>/LiesofP/Saved/SaveGames/<SteamID64>/SaveData-N_Character_K.sav
@@ -26,7 +26,11 @@ const APP_ID = '1627720';
 const CHAVE = 'steam-' + APP_ID;
 const FORMATO = 1;
 const ARQUIVO = /^SaveData-(\d+)_Character_\d+\.sav$/i;
-const PAZ_DE_SOPHIA = 'Sequence_Monastery_Sophia_Room';
+const SALA_DE_SOPHIA = 'Sequence_Monastery_Sophia_Room';
+const PAZ_DE_SOPHIA = ['Sequence_Monastery_Sophia_Die_End', 'Sequence_Monastery_Sophia_Die_Fx', 'Sequence_Monastery_Sophia_Die_with_hair'];
+const GESTO_DE_SOPHIA = 'Gesture_Test_Beg2';
+// O jogo só grava a contagem a partir do segundo ciclo; o nome mudou entre versões.
+const JORNADA = ['NewGamePlus_Round', 'NewGamePlusRound', 'NewGamePlus'];
 const TENTATIVAS = 3;
 
 /** Pastas SaveGames que existem nesta máquina. */
@@ -76,16 +80,27 @@ function acharSave(opts) {
   return melhor && melhor.file;
 }
 
-let cacheCodigos = null;
+const cacheCodigos = {};
 
-/** Todos os códigos do jogo citados no dados.json. */
-function codigos() {
-  if (cacheCodigos) return cacheCodigos;
+/** Todos os códigos do jogo citados no dados.json: os dos itens ("codigo") ou os das vitórias ("prova"). */
+function codigos(campo) {
+  const k = campo || 'codigo';
+  if (cacheCodigos[k]) return cacheCodigos[k];
   const d = JSON.parse(fs.readFileSync(DADOS, 'utf8'));
   const s = new Set();
-  for (const l of Object.values(d.listas)) for (const i of l) if (i.codigo) for (const c of [].concat(i.codigo)) s.add(c);
-  cacheCodigos = [...s].sort();
-  return cacheCodigos;
+  for (const l of Object.values(d.listas)) for (const i of l) if (i[k]) for (const c of [].concat(i[k])) s.add(c);
+  cacheCodigos[k] = [...s].sort();
+  return cacheCodigos[k];
+}
+
+/** Vitórias da jornada atual: missões concluídas e acontecimentos já disparados. Nulo se o save não traz as missões. */
+function derrotas(buf, trecho) {
+  const missoes = trecho('QuestSaveData'), eventos = trecho('WorldEventSaveData');
+  if (!missoes) return null;
+  const estado = gvas.pares(buf, missoes, 'QuestCodeName', 'QuestState');
+  if (!estado.size) return null;
+  const vistos = new Set(eventos ? gvas.presentes(buf, eventos, codigos('prova')) : []);
+  return codigos('prova').filter((c) => vistos.has(c) || /COMPLETE_SUCCESS$/.test(estado.get(c) || ''));
 }
 
 /** O que a página usa do conteúdo do save. */
@@ -95,10 +110,16 @@ function interpretar(buf) {
   const personagem = trecho('CharacterSaveData');
   if (!personagem) throw new gvas.GvasErro('save sem os dados do personagem');
   const cenas = trecho('CinematicSaveData');
+  const itens = gvas.presentes(buf, personagem, codigos());
+  const vistas = cenas ? gvas.presentes(buf, cenas, [SALA_DE_SOPHIA, ...PAZ_DE_SOPHIA]) : [];
+  const jornadas = JORNADA.map((n) => gvas.inteiro(buf, personagem, n)).filter((n) => n !== null);
   return {
-    codigos: gvas.presentes(buf, personagem, codigos()),
+    codigos: itens,
+    derrotas: derrotas(buf, trecho),
+    jornada: jornadas.length ? Math.max(...jornadas) : null,
     humanidade: gvas.inteiro(buf, personagem, 'AcquisitionHumanity'),
-    pazDeSophia: !!cenas && gvas.presentes(buf, cenas, [PAZ_DE_SOPHIA]).length > 0,
+    // Em versões antigas a cena da escolha não era gravada; o gesto que ela dá a confirma.
+    pazDeSophia: vistas.some((c) => c !== SALA_DE_SOPHIA) || (vistas.length > 0 && itens.includes(GESTO_DE_SOPHIA)),
   };
 }
 

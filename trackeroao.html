@@ -13701,14 +13701,24 @@ function lpAplicar(j) {
 /* ------------------------------------------------------------ progresso */
 
 function lpMarcas() { return marcasDoJogo("liesofp").conj; }
-/** Um item que só existe no New Game+ dentro do save ou, sem ele, um final já obtido na Steam; o jogador corrige no botão. */
+/** Vitórias da jornada atual segundo o save; nulo se ele não as informa. */
+function lpDerrotas() { return lpSync && lpSync.ok && Array.isArray(lpSync.derrotas) ? new Set(lpSync.derrotas) : null; }
+/**
+ * O save indica New Game+ pela contagem de jornadas, por um item que só existe nele ou por um troféu
+ * de chefe ainda não derrotado nesta jornada. Sem isso, vale um final já obtido na Steam. O jogador corrige no botão.
+ */
 function lpNgLido() {
-  const codigos = lpCodigos(), steam = lpSteam();
-  if (lpDados && Object.values(lpDados.listas).some((l) => l.some((r) => r.ng && [].concat(r.codigo || []).some((c) => codigos.has(c))))) return true;
+  const codigos = lpCodigos(), steam = lpSteam(), derrotas = lpDerrotas();
+  if (lpSync && lpSync.ok && lpSync.jornada > 0) return true;
+  if (lpDados && codigos.size) {
+    const tem = (r) => [].concat(r.codigo || []).some((c) => codigos.has(c));
+    if (Object.values(lpDados.listas).some((l) => l.some((r) => r.ng && tem(r)))) return true;
+    if (derrotas && lpDados.listas.chefes.some((c) => c.prova && !derrotas.has(c.prova) && (tem(c) || lpDados.listas.especiais.some((w) => w.chefe === c.id && tem(w))))) return true;
+  }
   return !!(steam && lpDados && lpDados.listas.finais.some((f) => steam.has((lpConquista(f.conquista) || {}).chave)));
 }
 function lpNoNg() { return lpNgLido() ? !lpMarcas().has(LP_PRIMEIRA) : lpMarcas().has(LP_NG); }
-/** No New Game+ o arsenal vem da jornada anterior e não diz o capítulo: vale o que o jogador marcou, ou nenhum. */
+/** Capítulo marcado pelo jogador no New Game+, para o save que não informa as vitórias da jornada. */
 function lpCapituloMarcado() {
   for (const m of lpMarcas()) if (m.indexOf(LP_CAP) === 0) return Number(m.slice(LP_CAP.length)) || 0;
   return 0;
@@ -13729,10 +13739,11 @@ function lpConquista(id) { return lpDados.conquistas.find((c) => c.id === id) ||
 
 /** O estado de tudo de uma vez: { "<bloco>:<id>": "save" | "steam" | "marca" }, mais o capítulo atual. */
 function lpEstado() {
-  const codigos = lpCodigos(), steam = lpSteam(), marcas = lpMarcas();
+  const codigos = lpCodigos(), steam = lpSteam(), marcas = lpMarcas(), derrotas = lpDerrotas(), ng = lpNoNg();
   const feitos = new Map();
   const por = (b, r) => {
     if (r.codigo && [].concat(r.codigo).some((c) => codigos.has(c))) return "save";
+    if (r.prova && derrotas && derrotas.has(r.prova)) return "save";
     const c = r.conquista && lpConquista(r.conquista);
     if (c && steam && steam.has(c.chave)) return "steam";
     return marcas.has(b + ":" + r.id) ? "marca" : null;
@@ -13744,21 +13755,26 @@ function lpEstado() {
   for (const w of lpDados.listas.especiais) {
     if (w.chefe && feitos.get("especiais:" + w.id) === "save" && !feitos.has("chefes:" + w.chefe)) feitos.set("chefes:" + w.chefe, "save");
   }
+  // Chegar ao New Game+ exige os chefes principais; só o Nameless Puppet pode ficar de fora.
+  if (ng) for (const c of lpDados.listas.chefes) if (c.tipo === "principal" && c.id !== "nameless-puppet" && !feitos.has("chefes:" + c.id)) feitos.set("chefes:" + c.id, "save");
+  const vencido = (c) => c.tipo === "principal" && !!derrotas && derrotas.has(c.prova);
   let capitulo = 1;
-  if (!lpNoNg()) {
+  if (ng && derrotas) {
+    for (const c of lpDados.listas.chefes) if (vencido(c)) capitulo = Math.max(capitulo, Math.min(11, c.cap + 1));
+  } else if (!ng) {
     for (const c of lpDados.listas.chefes) if (c.tipo === "principal" && feitos.has("chefes:" + c.id)) capitulo = Math.max(capitulo, c.cap + 1);
     for (const b of ["armas", "legiao", "vasos", "gestos"]) for (const r of lpDados.listas[b]) if (feitos.get(b + ":" + r.id) === "save") capitulo = Math.max(capitulo, r.cap);
     capitulo = Math.min(11, capitulo);
     // Os chefes principais dos capítulos anteriores ficaram para trás.
     for (const c of lpDados.listas.chefes) if (c.tipo === "principal" && c.cap < capitulo && !feitos.has("chefes:" + c.id)) feitos.set("chefes:" + c.id, "save");
   } else capitulo = lpCapituloMarcado() || 1;
-  for (const c of lpDados.listas.capitulos) if (c.cap < capitulo || (c.cap === 11 && !lpNoNg() && feitos.has("chefes:nameless-puppet"))) feitos.set("capitulos:" + c.id, "save");
+  for (const c of lpDados.listas.capitulos) if (c.cap < capitulo || (c.cap === 11 && (derrotas ? derrotas.has("CH14_boss_kill") : !ng && feitos.has("chefes:nameless-puppet")))) feitos.set("capitulos:" + c.id, "save");
   for (const c of lpDados.conquistas) {
     const k = "conquistas:" + c.id;
     if (steam) { if (steam.has(c.chave)) feitos.set(k, "steam"); }
     else if (marcas.has(k)) feitos.set(k, "marca");
   }
-  return { feitos, capitulo, steam, semCapitulo: lpNoNg() && !lpCapituloMarcado() };
+  return { feitos, capitulo, steam, semCapitulo: ng && !derrotas && !lpCapituloMarcado() };
 }
 
 /** Só o que nem o save nem a Steam respondem aceita a marca do jogador. */
@@ -14058,7 +14074,7 @@ function lpDesenharDetalhe(e, manter) {
     c.appendChild(bt);
   }
   if (b === "capitulos") {
-    if (lpNoNg() && podeMarcar("liesofp")) {
+    if (lpNoNg() && !lpDerrotas() && podeMarcar("liesofp")) {
       const bt = document.createElement("button");
       bt.type = "button";
       bt.className = "kz-marcar";
