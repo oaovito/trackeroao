@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.12.2",
-          "buildVersion": "1.12.2",
-          "date": "2026-12-23T19:45:56.266Z",
-          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Discos do Lies of P lidos do save.** Os 16 discos do jogo e os oito de Overture\r\npassam a ser reconhecidos pelo save, assim como os oito gestos da expansão e mais\r\ntrês chefes. O que já foi conseguido sai da rota da platina sem precisar de marca.\r\n\r\n**Pendência só com prova.** Os discos apareciam como pendentes porque a página não\r\ntinha o código deles e nunca os procurava no save. Agora, o que o save não guarda,\r\ncomo os Trinity Sanctums, é indicado assim na rota, e uma verificação impede que\r\numa coleção seja publicada sem os códigos.\r\n\r\n**New Game+ pelo save.** Um item que só existe no New Game+, como um disco\r\ndourado, já indica a jornada; o final obtido na Steam fica como apoio.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
-          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.12.2/trackeroao.ipa",
-          "size": 85747,
+          "version": "1.12.3",
+          "buildVersion": "1.12.3",
+          "date": "2026-12-23T20:50:29.439Z",
+          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Chefes do Lies of P lidos das missões do save.** Antes, um chefe só era\r\nreconhecido enquanto o ergo dele estivesse no inventário ou já tivesse virado arma.\r\nAgora vale o registro da vitória no próprio save, para os 13 chefes principais, seis\r\nopcionais e três de Overture.\r\n\r\n**Capítulo no New Game+.** O capítulo atual vem dos chefes derrotados na jornada em\r\ncurso e não precisa mais ser marcado.\r\n\r\n**New Game+ pelo save.** A contagem de jornadas, um item exclusivo ou o ergo de um\r\nchefe ainda não derrotado nesta jornada indicam o New Game+. A Steam fica como apoio.\r\n\r\n**Escolha de Sophia.** A leitura confirma a escolha feita, e não apenas a visita à sala.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
+          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.12.3/trackeroao.ipa",
+          "size": 85748,
           "minOSVersion": "15.0"
         }
       ],
