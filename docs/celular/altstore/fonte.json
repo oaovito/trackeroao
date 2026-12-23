@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.11.4",
-          "buildVersion": "1.11.4",
-          "date": "2026-12-23T17:12:53.439Z",
-          "localizedDescription": "Instalador do Trackeroao para Windows e aplicativo de Android. No computador,\r\nbaixe o `trackeroao-instalador.exe` e dê dois cliques; quem já está na v1.5.0 ou\r\nposterior recebe esta versão sozinho. No celular Android, baixe o\r\n`trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Base de jogos atualizada.** A lista de jogos que a varredura usa para\r\nreconhecer o que está instalado no computador foi refeita, agora com 207.338\r\njogos. Nenhuma outra mudança.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
-          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.11.4/trackeroao.ipa",
-          "size": 85747,
+          "version": "1.12.0",
+          "buildVersion": "1.12.0",
+          "date": "2026-12-23T17:51:05.269Z",
+          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Página do Lies of P.** O Lies of P ganha página própria, sincronizada com o\r\nsave e com as conquistas da Steam. O save informa armas, armas especiais, Legion\r\nArms, gestos, Cryptic Vessels, chefes e Humanity; a Steam, as 53 conquistas e o\r\ntempo de jogo. Os blocos de consulta ficam em Jornada, Arsenal, Hotel Krat e\r\nOverture, e cada registro diz onde está, como consegui-lo e a que conquista\r\nserve. O que o save não comprova pode ser marcado na página.\r\n\r\n**Próximo passo em todos os jogos.** As páginas do Sekiro, do Elden Ring, do\r\nKhazan e do Lies of P passam a indicar o que fazer agora rumo à platina, já sem\r\no que foi conquistado, com o que pode ser perdido na frente. Ao abrir a faixa,\r\naparece a rota completa do que falta, em ordem.\r\n\r\n**Visual de Krat.** Azul-noite, latão e o azul do Ergo, títulos em Bodoni, um\r\nrelógio de bolso com uma marca por conquista e o nariz do título, que cresce até\r\na platina.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
+          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.12.0/trackeroao.ipa",
+          "size": 85745,
           "minOSVersion": "15.0"
         }
       ],
