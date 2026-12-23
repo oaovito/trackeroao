@@ -455,7 +455,10 @@ Para publicar uma versão, adicione o arquivo de notas `.github/releases/vX.Y.Z.
 aplicativo de Android, testa a instalação num Windows limpo, verifica o
 orçamento de recursos e publica a release `vX.Y.Z` com `trackeroao-instalador.exe`,
 `trackeroao.apk`, `trackeroao.ipa` e `trackeroao-extensao.zip`. O título da release é o nome do aplicativo seguido da
-versão, como "Trackeroao 1.9.0".
+versão, como "Trackeroao 1.9.0". O aplicativo de iOS só é recompilado, num runner
+macOS, quando `docs/celular/ios` muda; nas demais versões, o workflow reaproveita
+o arquivo da release anterior e atualiza nele o número da versão.
 
 O catálogo de jogos é atualizado diariamente por `.github/workflows/catalogo.yml`,
-que também gera uma nova release quando a última tem quinze dias ou mais.
+que também gera uma nova release quando a última tem quinze dias ou mais e
+dispara outra vez a publicação de uma versão que não chegou a sair.

@@ -36,6 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       sha: ${{ steps.commit.outputs.sha }}
+      ios_de: ${{ steps.ios.outputs.de }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,6 +68,19 @@ jobs:
             git push -q origin HEAD:main
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      # Se docs/celular/ios nao mudou desde a ultima release, o .ipa dela serve.
+      - name: O aplicativo de iOS mudou
+        id: ios
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ultima="$(gh release view --json tagName,assets --jq 'select(any(.assets[]; .name == "trackeroao.ipa")) | .tagName')"
+          if [ -n "$ultima" ] && git fetch -q --depth 1 origin "refs/tags/$ultima:refs/tags/$ultima" \
+            && git diff --quiet "$ultima" HEAD -- docs/celular/ios; then
+            echo "sem mudanca desde a $ultima"
+            echo "de=$ultima" >> "$GITHUB_OUTPUT"
+          fi
 
   # APK de Android (docs/celular/android/construir.sh, sem Gradle), embutido no
   # instalador em <instalacao>\app. Assinado com chave descartavel.
@@ -93,19 +107,41 @@ jobs:
           path: docs/celular/android/build/trackeroao.apk
           retention-days: 1
 
-  # .ipa de iOS sem assinatura (docs/celular/ios/construir.sh).
+  # .ipa de iOS sem assinatura (docs/celular/ios/construir.sh). Sem mudanca no
+  # aplicativo, usa o .ipa da ultima release com a versao nova no Info.plist, o
+  # que dispensa o runner macOS.
   ios:
     needs: catalogo
-    runs-on: macos-latest
+    runs-on: ${{ needs.catalogo.outputs.ios_de && 'ubuntu-latest' || 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ needs.catalogo.outputs.sha }}
       - name: Construir o aplicativo
+        if: ${{ !needs.catalogo.outputs.ios_de }}
         shell: bash
         run: |
           v="$(ls .github/releases/v*.md | sed 's|.*/v||; s|\.md$||' | sort -V | tail -n 1)"
           VERSAO="$v" bash docs/celular/ios/construir.sh
+      - name: Reaproveitar o aplicativo da ultima release
+        if: ${{ needs.catalogo.outputs.ios_de }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DE: ${{ needs.catalogo.outputs.ios_de }}
+        run: |
+          v="$(ls .github/releases/v*.md | sed 's|.*/v||; s|\.md$||' | sort -V | tail -n 1)"
+          mkdir -p docs/celular/ios/build && cd docs/celular/ios/build
+          gh release download "$DE" --pattern trackeroao.ipa --output anterior.ipa
+          unzip -q anterior.ipa
+          python3 - Payload/Trackeroao.app/Info.plist "$v" <<'PY'
+          import plistlib, sys
+          with open(sys.argv[1], 'rb') as f: info = plistlib.load(f)
+          info['CFBundleShortVersionString'] = info['CFBundleVersion'] = sys.argv[2]
+          with open(sys.argv[1], 'wb') as f: plistlib.dump(info, f)
+          PY
+          test -x Payload/Trackeroao.app/Trackeroao
+          zip -qry trackeroao.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
           name: trackeroao-ipa
