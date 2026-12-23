@@ -45,6 +45,14 @@
       "processos": ["BBQ-Win64-Shipping.exe"],
       "appId": "2680010",
       "leitura": "pagina"
+    },
+    {
+      "chave": "steam-1627720",
+      "nome": "Lies of P",
+      "processos": ["LOP-Win64-Shipping.exe"],
+      "appId": "1627720",
+      "leitura": "completa",
+      "progresso": "liesofp.json"
     }
   ]
 }

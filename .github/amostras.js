@@ -19,8 +19,9 @@ const LISTA = [
   jogo(814380, 'Sekiro: Shadows Die Twice', { chave: 'sekiro', leitura: 'completa', vigiado: true, recente: 1, andamento: true }),
   jogo(1245620, 'ELDEN RING', { leitura: 'completa', vigiado: true, progresso: 'elden.json', recente: 2, andamento: true }),
   jogo(2680010, 'The First Berserker: Khazan', { leitura: 'pagina', vigiado: true, recente: 3, andamento: true }),
-  jogo(367520, 'Hollow Knight', { recente: 4, andamento: false }),
-  jogo(374320, 'DARK SOULS III', { recente: 5, andamento: false }),
+  jogo(1627720, 'Lies of P', { leitura: 'completa', vigiado: true, progresso: 'liesofp.json', recente: 4, andamento: true }),
+  jogo(367520, 'Hollow Knight', { recente: 5, andamento: false }),
+  jogo(374320, 'DARK SOULS III', { recente: 6, andamento: false }),
   jogo(1145360, 'Hades'),
   jogo(1086940, "Baldur's Gate 3"),
   jogo(1091500, 'Cyberpunk 2077', { instalado: false }),
@@ -55,6 +56,23 @@ function leituraElden() {
   };
 }
 
+// Leitura de exemplo do Lies of P: uma jornada no sétimo capítulo.
+function leituraLies() {
+  const d = JSON.parse(fs.readFileSync(path.join(RAIZ, 'docs', 'app', 'liesofp', 'dados.json'), 'utf8'));
+  const codigos = [];
+  for (const b of ['chefes', 'armas', 'especiais', 'legiao', 'gestos', 'vasos']) {
+    d.listas[b].filter((i) => i.codigo && i.cap < 7).forEach((i, n) => { if (b === 'chefes' || n % 5 !== 3) codigos.push([].concat(i.codigo)[0]); });
+  }
+  const feitas = d.conquistas.filter((c) => !c.dlc && c.cap < 7 && c.id !== 'bear-gold-coin-fruit');
+  return {
+    generatedAt: new Date().toISOString(), jogo: 'liesofp', formato: 1, ok: true,
+    fonte: { slot: 1 }, codigos, humanidade: 14, pazDeSophia: false, horas: 27.4,
+    conquistas: { total: d.conquistas.length, desbloqueadas: feitas.length, lista: feitas.map((c) => ({ chave: c.chave, em: null })) },
+  };
+}
+const marcasDe = (jogo) => jogo === 'khazan' ? marcasKhazan()
+  : jogo === 'liesofp' ? ['discos:feel', 'discos:divine-service', 'santuarios:workshop-union-culvert', 'santuarios:st-frangelico-cathedral'] : ['passos:runa'];
+
 // O computador abre por 127.0.0.1; o celular, pelo endereço da rede.
 const PC = 'http://127.0.0.1:8777/';
 const CELULAR = 'http://192.168.0.10:8777/';
@@ -65,7 +83,8 @@ async function rotas(pg) {
     if (u.pathname === '/') return r.fulfill({ body: fs.readFileSync(path.join(RAIZ, 'trackeroao.html')), contentType: 'text/html' });
     if (u.pathname === '/progress.json') return r.fulfill({ body: JSON.stringify(progresso), contentType: 'application/json' });
     if (u.pathname === '/elden.json') return r.fulfill({ body: JSON.stringify(leituraElden()), contentType: 'application/json' });
-    if (u.pathname === '/marcas') return r.fulfill({ body: JSON.stringify({ jogo: 'khazan', marcas: marcasKhazan() }), contentType: 'application/json' });
+    if (u.pathname === '/liesofp.json') return r.fulfill({ body: JSON.stringify(leituraLies()), contentType: 'application/json' });
+    if (u.pathname === '/marcas') return r.fulfill({ body: JSON.stringify({ jogo: u.searchParams.get('jogo'), marcas: marcasDe(u.searchParams.get('jogo')) }), contentType: 'application/json' });
     if (u.pathname === '/jogos.json') return r.fulfill({ body: JSON.stringify(progresso.jogosVigiados), contentType: 'application/json' });
     if (u.pathname === '/qr.svg') return r.fulfill({ body: require(path.join(RAIZ, 'sync', 'qr')).svg('http://trackeroao.local:8777/'), contentType: 'image/svg+xml' });
     if (u.pathname === '/android.apk') return r.fulfill({ status: 200, body: '' });
@@ -87,6 +106,9 @@ async function main() {
     { arq: 'computador/eldenring-lista.png', hash: 'steam-1245620', w: 1320, h: 860, bloco: 'chefes' },
     { arq: 'computador/khazan.png', hash: 'steam-2680010', w: 1320, h: 860 },
     { arq: 'computador/khazan-lista.png', hash: 'steam-2680010', w: 1320, h: 860, kz: 'missoes' },
+    { arq: 'computador/liesofp.png', hash: 'steam-1627720', w: 1320, h: 860 },
+    { arq: 'computador/liesofp-lista.png', hash: 'steam-1627720', w: 1320, h: 860, lp: 'armas' },
+    { arq: 'computador/proximo-passo.png', hash: 'steam-1627720', w: 1320, h: 860, passo: true },
     { arq: 'computador/todos.png', hash: 'all', w: 1320, h: 860 },
     // As mesmas telas no celular, em pé: um aparelho grande e um pequeno.
     { arq: 'celular/inicio.png', hash: '', w: 390, h: 844, escala: 2 },
@@ -95,6 +117,7 @@ async function main() {
     { arq: 'celular/sekiro.png', hash: 'sekiro', w: 390, h: 844, escala: 2 },
     { arq: 'celular/eldenring.png', hash: 'steam-1245620', w: 390, h: 844, escala: 2 },
     { arq: 'celular/khazan.png', hash: 'steam-2680010', w: 390, h: 844, escala: 2 },
+    { arq: 'celular/liesofp.png', hash: 'steam-1627720', w: 390, h: 844, escala: 2 },
     { arq: 'computador/qr.png', hash: '', w: 1320, h: 860, qr: true },
   ];
   for (const t of telas) {
@@ -102,7 +125,7 @@ async function main() {
     await c.addInitScript(() => {
       try {
         // Nenhuma marca de "novo" nas amostras: tudo já é conhecido.
-        localStorage.setItem('trackeroao-instalados-conhecidos', JSON.stringify(['sekiro', 'steam-1245620', 'steam-2680010', 'steam-367520', 'steam-374320', 'steam-1145360', 'steam-1086940']));
+        localStorage.setItem('trackeroao-instalados-conhecidos', JSON.stringify(['sekiro', 'steam-1245620', 'steam-2680010', 'steam-1627720', 'steam-367520', 'steam-374320', 'steam-1145360', 'steam-1086940']));
       } catch (e) { /* sem armazenamento */ }
     });
     const pg = await c.newPage();
@@ -127,6 +150,16 @@ async function main() {
       await pg.waitForTimeout(1200);
       await pg.click('#kzLista li:first-child .kz-linha').catch(() => {});
       await pg.waitForTimeout(400);
+    }
+    if (t.lp) {
+      await pg.click('.lp-bloco[data-lp="' + t.lp + '"]');
+      await pg.waitForTimeout(1200);
+      await pg.click('#lpLista li:nth-child(4) .kz-linha').catch(() => {});
+      await pg.waitForTimeout(400);
+    }
+    if (t.passo) {
+      await pg.click('#passoLp .passo-abre');
+      await pg.waitForTimeout(900);
     }
     fs.mkdirSync(path.dirname(path.join(SAIDA, t.arq)), { recursive: true });
     await pg.screenshot({ path: path.join(SAIDA, t.arq) });
@@ -247,6 +280,35 @@ async function main() {
   }
   if (falhasKz.length) { console.error('página do Khazan com problema:\n  ' + falhasKz.join('\n  ')); process.exitCode = 1; }
   else console.log('  Khazan: sem rolagem, marcas do computador e lista paginada');
+
+  // Página do Lies of P: o mesmo, com o próximo passo à vista; a faixa também nas outras páginas.
+  const falhasLp = [];
+  for (const [w, h] of [[1920, 1080], [1320, 860], [1305, 760], [1280, 600], [1044, 684], [900, 560], [390, 844]]) {
+    const c = await b.newContext({ viewport: { width: w, height: h }, colorScheme: 'dark' });
+    const pg = await c.newPage();
+    await rotas(pg);
+    for (const [hash, faixa] of [['sekiro', 'passoSk'], ['steam-1245620', 'passoEr'], ['steam-2680010', 'passoKz'], ['steam-1627720', 'passoLp']]) {
+      await pg.goto('about:blank');
+      await pg.goto((w < 641 ? CELULAR : PC) + '#' + hash);
+      await pg.waitForTimeout(1800);
+      const r = await pg.evaluate((id) => {
+        const p = document.getElementById(id), nome = p && p.querySelector('.passo-nome');
+        return {
+          rola: innerWidth > 640 && document.documentElement.scrollHeight > innerHeight + 1,
+          passo: !!(nome && nome.textContent && p.getBoundingClientRect().height > 20),
+          corta: innerWidth > 640 && [...document.querySelectorAll('.lp-bloco, .lp-estado, .er-bloco, .kz-bloco, .made-by')].some((e) => e.offsetParent && e.getBoundingClientRect().bottom > innerHeight + 1),
+        };
+      }, faixa);
+      if (r.rola || !r.passo || r.corta) falhasLp.push(`${w}x${h} ${hash}: ${JSON.stringify(r)}`);
+    }
+    await pg.click('.lp-bloco[data-lp="armas"]').catch(() => {});
+    await pg.waitForTimeout(900);
+    const lista = await pg.evaluate(() => { const l = document.getElementById('lpLista'); return { linhas: l.children.length, sobra: l.scrollHeight > l.clientHeight + 1 }; });
+    if (!lista.linhas || lista.sobra) falhasLp.push(`${w}x${h} lista: ${JSON.stringify(lista)}`);
+    await c.close();
+  }
+  if (falhasLp.length) { console.error('Lies of P ou próximo passo com problema:\n  ' + falhasLp.join('\n  ')); process.exitCode = 1; }
+  else console.log('  Lies of P e próximo passo: sem rolagem, faixa à vista e lista paginada');
 
   // O passo a passo do iOS, que o código QR do iPhone abre.
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'pt-BR' });

@@ -45,6 +45,12 @@ progresso de `docs/progress.json` e uma lista fixa de jogos populares.
 
 ![A lista de missões principais do Khazan, com o detalhe da missão escolhida](docs/amostras/computador/khazan-lista.png)
 
+![A página do Lies of P, com o relógio das conquistas, o próximo passo e os blocos de consulta](docs/amostras/computador/liesofp.png)
+
+![A lista de armas do Lies of P, com o detalhe da arma escolhida](docs/amostras/computador/liesofp-lista.png)
+
+![A rota da platina do Lies of P, com os passos que faltam em ordem](docs/amostras/computador/proximo-passo.png)
+
 ![A lista completa de jogos, dividida entre os que estão no computador e os que não estão](docs/amostras/computador/todos.png)
 
 ![A janela do código QR para levar o Trackeroao ao celular](docs/amostras/computador/qr.png)
@@ -53,7 +59,7 @@ No celular, as mesmas telas em pé:
 
 <img src="docs/amostras/celular/inicio.png" alt="A tela inicial no celular" width="240"> <img src="docs/amostras/celular/inicio-pequeno.png" alt="A tela inicial num celular de tela pequena" width="240"> <img src="docs/amostras/celular/todos.png" alt="A lista completa de jogos no celular" width="240">
 
-<img src="docs/amostras/celular/sekiro.png" alt="A página de progresso do Sekiro no celular" width="240"> <img src="docs/amostras/celular/eldenring.png" alt="A página do Elden Ring no celular" width="240"> <img src="docs/amostras/celular/khazan.png" alt="A página do Khazan no celular" width="240">
+<img src="docs/amostras/celular/sekiro.png" alt="A página de progresso do Sekiro no celular" width="240"> <img src="docs/amostras/celular/eldenring.png" alt="A página do Elden Ring no celular" width="240"> <img src="docs/amostras/celular/khazan.png" alt="A página do Khazan no celular" width="240"> <img src="docs/amostras/celular/liesofp.png" alt="A página do Lies of P no celular" width="240">
 
 <img src="docs/amostras/celular/ios.png" alt="O passo a passo para instalar o aplicativo de iOS" width="240">
 
@@ -302,6 +308,52 @@ escreve.
 | Missões, chefes, coletas, equipamentos e conquistas | marcas do jogador | a do registro feito |
 | Totais, ligações entre registros e requisitos | guias públicos do jogo | média |
 
+## Lies of P
+
+A página do Lies of P reúne, numa só tela, o que o save informa, as conquistas
+da Steam e a indicação do que fazer a seguir. Os blocos são estes:
+
+- **Próximo passo:** o que fazer agora rumo à platina, com o lugar, o modo e a
+  conquista a que serve.
+- **Conquistas da Steam:** um relógio de bolso com uma marca para cada uma das 53
+  conquistas; as onze da expansão Overture fecham a volta, em azul.
+- **Estado da jornada:** capítulo, Humanity, tempo de jogo e a indicação de
+  New Game+.
+- **Capítulos:** os onze do jogo, com os lugares e o que há em cada um.
+- **Jornada:** chefes, finais e as últimas histórias dos personagens.
+- **Arsenal:** armas, armas especiais e Legion Arms.
+- **Hotel Krat:** discos, gestos, Cryptic Vessels e Trinity Sanctums.
+- **Overture:** armas, gestos, discos e chefes da expansão.
+
+O serviço lê somente o arquivo do save, na pasta do jogo ou em
+`%LOCALAPPDATA%\LiesofP`, e grava o resultado em `liesofp.json`: armas, armas
+especiais, Legion Arms, gestos, Cryptic Vessels, os ergos deixados pelos chefes,
+a Humanity e a escolha feita com Sophia. Cada autosave provoca nova leitura, no
+máximo uma a cada dez segundos. As conquistas e o tempo de jogo vêm do cache
+local da Steam, relido também alguns segundos depois de o jogo fechar. O
+capítulo é estimado pelos chefes e itens encontrados no save.
+
+O que o save não comprova, como discos e santuários, pode ser marcado pelo
+jogador; sem a Steam, também as conquistas. O visual parte da Belle Époque de
+Krat: azul-noite, latão e o azul do Ergo, com títulos em Bodoni. O nariz que sai
+do P do título cresce com as conquistas. Os dados de referência ficam em
+`docs/app/liesofp/dados.json`.
+
+## Próximo passo
+
+Todas as páginas de jogo trazem uma faixa com o passo seguinte rumo à platina e
+os dois que vêm depois; ao abri-la, aparece a rota com o que falta, em ordem. As
+conquistas já obtidas ficam de fora, e o que pode ser perdido vem antes.
+
+| Jogo | De onde vem o que já foi feito |
+| --- | --- |
+| Sekiro: Shadows Die Twice | conquistas, Prayer Beads, Gourd Seeds e chefes lidos do save |
+| ELDEN RING | chefes, graças e itens lendários lidos do save; finais e melhorias, marcados na página |
+| The First Berserker: Khazan | missões, chefes e conquistas marcados na página |
+| Lies of P | itens lidos do save e conquistas da Steam; o restante, marcado na página |
+
+A tabela de passos do Sekiro e do Elden Ring fica em `docs/app/passos.json`.
+
 ## Extensão do navegador
 
 Para consultar o progresso do Elden Ring sem instalar o Trackeroao, cada
@@ -419,7 +471,7 @@ trackeroao/
   README.md
   docs/
     amostras/           imagens de preview deste README (computador e celular)
-    app/                ícones do aplicativo e dados do Elden Ring e do Khazan
+    app/                ícones, passos da platina e dados de cada jogo
     celular/
       android/          aplicativo de Android
       ios/              aplicativo de iOS (Swift)
@@ -432,10 +484,12 @@ trackeroao/
     sl2.js              leitura do container do save
     elden.js            leitura do save do Elden Ring (elden.json)
     ersave.js           formato do save do Elden Ring
+    liesofp.js          leitura do save do Lies of P (liesofp.json)
+    gvas.js             formato de save da Unreal Engine
     offsets.json        IDs e offsets
     mem.ps1             leitor de memória (somente leitura)
     serve.js            servidor local
-    marcas.js           progresso marcado na página (Khazan)
+    marcas.js           progresso marcado na página
     icone.js            ícone de cada jogo para o menu da bandeja
     atualizar.js        atualização automática
     selftest.js         suíte de testes

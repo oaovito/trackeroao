@@ -45,6 +45,7 @@ function arquivos(versao) {
   for (const f of ['icone-192.png', 'icone-512.png', 'apple-touch-icon.png']) {
     lista.push(['app/' + f, fs.readFileSync(path.join(RAIZ, 'docs', 'app', f))]);
   }
+  lista.push(['app/passos.json', fs.readFileSync(path.join(RAIZ, 'docs', 'app', 'passos.json'))]);
   for (const f of fs.readdirSync(path.join(RAIZ, 'docs', ER)).filter((n) => n.endsWith('.json')).sort()) {
     lista.push([ER + '/' + f, fs.readFileSync(path.join(RAIZ, 'docs', ER, f))]);
   }

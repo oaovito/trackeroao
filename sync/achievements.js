@@ -117,8 +117,9 @@ function conquistas(opts) {
   const conta = o.conta;
   if (!conta) return null;
 
-  const esquema = lerArquivo(path.join(steam, 'appcache', 'stats', `UserGameStatsSchema_${APP_ID}.bin`));
-  const meu = lerArquivo(path.join(steam, 'appcache', 'stats', `UserGameStats_${conta}_${APP_ID}.bin`));
+  const app = o.appId || APP_ID;
+  const esquema = lerArquivo(path.join(steam, 'appcache', 'stats', `UserGameStatsSchema_${app}.bin`));
+  const meu = lerArquivo(path.join(steam, 'appcache', 'stats', `UserGameStats_${conta}_${app}.bin`));
   if (!esquema) return null;
 
   const defs = colher(esquema, [], o.idioma || 'english');

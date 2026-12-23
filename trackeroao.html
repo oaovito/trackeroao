@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Trackeroao">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@900&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Unbounded:wght@500;600;700;800&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Cinzel:wght@900&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Unbounded:wght@500;600;700;800&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #16130f;
@@ -2812,17 +2812,18 @@
     body:not(.vista-hub):not(.vista-bibli) .wrap {
       height: 100vh; height: 100dvh; box-sizing: border-box;
       display: grid; grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto auto auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+      grid-template-rows: auto auto auto auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
       padding-block: clamp(8px, 1.6vh, 1.75rem) clamp(6px, 1.2vh, 16px);
     }
-    body:not(.vista-hub):not(.vista-bibli) .wrap > * { grid-column: 1 / -1; grid-row: 7; }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > * { grid-column: 1 / -1; grid-row: 8; }
     body:not(.vista-hub):not(.vista-bibli) .wrap > .topbar { grid-row: 1; }
     body:not(.vista-hub):not(.vista-bibli) .wrap > header.top { grid-row: 2; padding-bottom: 0; margin-bottom: clamp(6px, 1.4vh, 16px); }
     body:not(.vista-hub):not(.vista-bibli) .wrap > .topics { grid-row: 3; margin-bottom: clamp(6px, 1.6vh, 26px); }
-    body:not(.vista-hub):not(.vista-bibli) .wrap > .dois-quadrados { grid-row: 4; }
-    body:not(.vista-hub):not(.vista-bibli) .wrap > .deaths-panel { grid-row: 5; }
-    body:not(.vista-hub):not(.vista-bibli) .wrap > .deaths-panel ~ .dois-quadrados { grid-row: 6; }
-    body:not(.vista-hub):not(.vista-bibli) .wrap > .made-by { grid-row: 8; margin-top: clamp(4px, 1vh, 16px); }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > .passo { grid-row: 4; }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > .dois-quadrados { grid-row: 5; }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > .deaths-panel { grid-row: 6; }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > .deaths-panel ~ .dois-quadrados { grid-row: 7; }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > .made-by { grid-row: 9; margin-top: clamp(4px, 1vh, 16px); }
     /* As seções dividem a mesma linha da grade; as novidades ficam por cima,
        para o botão de marcar como visto receber o clique. */
     body:not(.vista-hub):not(.vista-bibli) .wrap > #novidades { position: relative; z-index: 1; }
@@ -2903,13 +2904,13 @@
   @media (min-width: 641px) and (min-height: 480px) and (max-height: 799px) {
     body:not(.vista-hub):not(.vista-bibli) .wrap {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px;
-      grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto;
+      grid-template-rows: auto auto auto auto minmax(0, 1fr) auto auto auto;
     }
-    body:not(.vista-hub):not(.vista-bibli) .wrap > * { grid-row: 6; }
-    body:not(.vista-hub):not(.vista-bibli) .wrap > .deaths-panel { grid-row: 5; }
-    body:not(.vista-hub):not(.vista-bibli) .wrap > .made-by { grid-row: 7; }
-    body:not(.vista-hub):not(.vista-bibli) .wrap > .dois-quadrados { grid-row: 4; grid-column: 1; justify-content: flex-end; }
-    body:not(.vista-hub):not(.vista-bibli) .wrap > .deaths-panel ~ .dois-quadrados { grid-row: 4; grid-column: 2; justify-content: flex-start; }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > * { grid-row: 7; }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > .deaths-panel { grid-row: 6; }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > .made-by { grid-row: 8; }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > .dois-quadrados { grid-row: 5; grid-column: 1; justify-content: flex-end; }
+    body:not(.vista-hub):not(.vista-bibli) .wrap > .deaths-panel ~ .dois-quadrados { grid-row: 5; grid-column: 2; justify-content: flex-start; }
   }
 
   /* Seta do gesto de voltar e avançar no iPhone (ver ligarGestos). */
@@ -3541,6 +3542,336 @@
     .kz-det-folhas { display: none; }
     .kz-linha-sub { max-width: 9rem; }
   }
+  /* ============================================================ próximo passo
+     Faixa "o que fazer agora" rumo à platina, igual em todas as páginas de jogo;
+     cores e fontes vêm da página. Abre a lista completa dos passos. */
+  .passo {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); gap: 0 18px; align-items: center;
+    padding: 9px 14px; border: 1px solid var(--line); background: var(--passo-fundo, rgba(0, 0, 0, 0.16));
+  }
+  .passo-abre {
+    appearance: none; font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; min-width: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) 1.2rem; align-items: center; gap: 2px 12px;
+  }
+  .passo-abre:focus-visible, .passo-seguinte:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+  .passo-rot {
+    grid-column: 1; font-family: var(--passo-rotulo, var(--font-display)); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .passo-rot b { font-weight: inherit; color: var(--text-dim); letter-spacing: 0.04em; text-transform: none; margin-left: 0.8em; }
+  .passo-nome { grid-column: 1; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .passo-nome small { font-family: var(--font-body); font-size: 0.8rem; color: var(--text-dim); margin-left: 0.7em; }
+  .passo-como {
+    grid-column: 1; font-size: 0.82rem; line-height: 1.35; color: var(--text-dim);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
+  .passo-abre::after {
+    content: ""; grid-column: 2; grid-row: 1 / span 3; width: 1.1rem; height: 1.1rem; border: 1px solid var(--gold); border-radius: var(--passo-raio, 50%);
+    background:
+      linear-gradient(var(--gold), var(--gold)) center / 46% 1px no-repeat,
+      linear-gradient(var(--gold), var(--gold)) center / 1px 46% no-repeat;
+  }
+  .passo-depois { display: flex; flex-direction: column; gap: 3px; min-width: 0; border-left: 1px solid var(--line); padding-left: 16px; }
+  .passo-depois-rot { font-size: 0.68rem; letter-spacing: 0.06em; color: var(--text-dim); }
+  .passo-seguinte {
+    appearance: none; font: inherit; font-size: 0.86rem; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .passo-seguinte:hover, .passo-abre:hover .passo-nome { color: var(--gold); }
+  .passo.completo { grid-template-columns: minmax(0, 1fr); }
+  .passo.completo .passo-abre { cursor: default; }
+  .passo.completo .passo-abre::after { display: none; }
+  .passo-lista { display: flex; flex-direction: column; }
+  .passo-item { break-inside: avoid; padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: 2px 6px; }
+  .passo-item > i { font-style: normal; font-family: var(--font-display); color: var(--gold); font-variant-numeric: tabular-nums; grid-row: 1 / span 5; }
+  .passo-item > :not(i) { grid-column: 2; }
+  .passo-item strong { font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.25; }
+  .passo-item span, .passo-item p { margin: 0; font-size: 0.82rem; line-height: 1.4; color: var(--text-dim); }
+  .passo-item p { color: var(--text); }
+  .passo-item em { font-style: normal; color: var(--gold); }
+  .passo-item-acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .passo-item-acoes button {
+    appearance: none; cursor: pointer; font: inherit; font-size: 0.76rem; padding: 0.2rem 0.7rem;
+    border: 1px solid var(--line); background: none; color: var(--text);
+  }
+  .passo-item-acoes button:hover, .passo-item-acoes button:focus-visible { outline: none; border-color: var(--gold); color: var(--gold); }
+  .jogo-er .passo { --passo-fundo: var(--er-luz); border-width: 1px 0; border-image: var(--er-filete) 1; }
+  .jogo-er .passo-abre::after { border-radius: 0; transform: rotate(45deg) scale(0.86); background: linear-gradient(45deg, rgba(0, 0, 0, 0) 47%, var(--gold) 47% 53%, rgba(0, 0, 0, 0) 53%), linear-gradient(-45deg, rgba(0, 0, 0, 0) 47%, var(--gold) 47% 53%, rgba(0, 0, 0, 0) 53%); }
+  .jogo-kz .passo {
+    --passo-fundo: linear-gradient(90deg, rgba(var(--kz-sangue-rgb), 0.24), var(--kz-painel) 60%); --passo-rotulo: var(--kz-rotulo); --passo-raio: 0;
+    border: 0; border-left: 3px solid var(--kz-sangue); clip-path: polygon(0 0, calc(100% - var(--kz-corte)) 0, 100% var(--kz-corte), 100% 100%, 0 100%);
+  }
+  .jogo-kz .passo-rot { color: var(--kz-brasa); font-weight: 600; }
+  .jogo-kz .passo-nome, .jogo-kz .passo-item strong { font-family: var(--kz-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  /* Sekiro: o kanji de "caminho" ao fundo, como nos outros quadros. */
+  #passoSk { margin-bottom: 14px; }
+  #passoSk::before {
+    content: "道"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); pointer-events: none;
+    font-family: var(--font-display); font-size: 3.6rem; line-height: 1; color: var(--blood-bright); opacity: 0.14;
+  }
+  @media (min-width: 641px) and (min-height: 480px) {
+    .jogo-er .passo, .jogo-kz .passo, .jogo-lp .passo { flex: none; }
+    #passoSk { margin-bottom: clamp(6px, 1.4vh, 16px); }
+  }
+  @media (min-width: 641px) and (max-height: 699px) {
+    .passo { padding-block: 5px; }
+    .passo-como { -webkit-line-clamp: 1; }
+  }
+  @media (max-width: 640px) {
+    .passo { grid-template-columns: minmax(0, 1fr); padding: 7px 12px; }
+    .passo-depois { display: none; }
+    .passo-nome { font-size: 1rem; }
+    .passo-nome small { font-size: 0.72rem; }
+    .passo-como { font-size: 0.78rem; }
+    .jogo-er .passo-como, .jogo-kz .passo-como { -webkit-line-clamp: 1; }
+    .jogo-er .er-mortes-nota { display: none; }
+    #passoSk::before { display: none; }
+  }
+
+  /* ============================================================ Lies of P
+     Página própria do Lies of P: Belle Époque de Krat. Azul-noite, latão
+     envelhecido, marfim e o azul do Ergo. O nariz que sai do P do título é a
+     barra da platina; o relógio de bolso tem uma marca por conquista. A janela
+     de lista usa as classes kz-*, com as cores daqui. */
+  body.jogo-lp {
+    --lp-bg: #0a0d14;
+    --lp-painel: rgba(20, 25, 36, 0.72);
+    --lp-latao: #c5a466;
+    --lp-latao-rgb: 197, 164, 102;
+    --lp-ergo: #7fb9e6;
+    --lp-ergo-rgb: 96, 164, 220;
+    --lp-marfim: #ece6d8;
+    --lp-apagado: rgba(236, 230, 216, 0.62);
+    --lp-linha: rgba(197, 164, 102, 0.26);
+    --lp-falta: rgba(236, 230, 216, 0.2);
+    --lp-titulo: 'Bodoni Moda', 'Bodoni MT', Didot, 'Playfair Display', Georgia, serif;
+    --bg: var(--lp-bg);
+    --bg-panel: #10141e;
+    --text: var(--lp-marfim);
+    --text-dim: var(--lp-apagado);
+    --line: var(--lp-linha);
+    --gold: var(--lp-latao);
+    --font-display: var(--lp-titulo);
+    --font-body: 'EB Garamond', Garamond, Georgia, serif;
+    --kz-painel: rgba(255, 255, 255, 0.04);
+    --kz-painel-forte: #10141e;
+    --kz-osso: var(--lp-marfim);
+    --kz-apagado: var(--lp-apagado);
+    --kz-linha: var(--lp-linha);
+    --kz-sangue: var(--lp-latao);
+    --kz-sangue-rgb: var(--lp-latao-rgb);
+    --kz-brasa: #ecd6a0;
+    --kz-falta: var(--lp-falta);
+    --kz-rotulo: var(--font-body);
+    background: var(--lp-bg);
+    background-image:
+      radial-gradient(ellipse 46% 60% at 8% 46%, rgba(var(--lp-ergo-rgb), 0.17), rgba(var(--lp-ergo-rgb), 0) 70%),
+      radial-gradient(ellipse 60% 50% at 96% 0%, rgba(var(--lp-latao-rgb), 0.12), rgba(var(--lp-latao-rgb), 0) 70%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.4));
+    color: var(--lp-marfim);
+    font-family: var(--font-body);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] body.jogo-lp {
+    --lp-bg: #eae5da;
+    --lp-painel: rgba(250, 247, 240, 0.78);
+    --lp-latao: #7d5f24;
+    --lp-latao-rgb: 125, 95, 36;
+    --lp-ergo: #245f8c;
+    --lp-ergo-rgb: 54, 116, 164;
+    --lp-marfim: #1a1e29;
+    --lp-apagado: rgba(26, 30, 41, 0.66);
+    --lp-linha: rgba(125, 95, 36, 0.32);
+    --lp-falta: rgba(26, 30, 41, 0.2);
+    --bg-panel: #f5f1e8;
+    --kz-painel: rgba(0, 0, 0, 0.03);
+    --kz-painel-forte: #f5f1e8;
+    --kz-brasa: #a37c2f;
+    background-image:
+      radial-gradient(ellipse 46% 60% at 8% 46%, rgba(var(--lp-ergo-rgb), 0.16), rgba(var(--lp-ergo-rgb), 0) 70%),
+      radial-gradient(ellipse 60% 50% at 96% 0%, rgba(var(--lp-latao-rgb), 0.14), rgba(var(--lp-latao-rgb), 0) 70%);
+    color-scheme: light;
+  }
+  body.jogo-lp::before, body.jogo-lp::after, .jogo-lp .topbar::before, .jogo-lp .kaiden-cena { display: none !important; }
+  .jogo-lp .wrap > :not(.topbar):not(#lp):not(.made-by) { display: none !important; }
+  .jogo-lp .wrap { max-width: 82rem; }
+  .jogo-lp ::selection { background: var(--lp-latao); color: var(--lp-bg); }
+
+  .lp { display: flex; flex-direction: column; gap: 14px; }
+  .lp-topo { display: grid; grid-template-columns: auto minmax(2rem, 1fr) auto; align-items: center; column-gap: 0; }
+  body.jogo-lp .lp h1.lp-titulo {
+    margin: 0; font-family: var(--lp-titulo); font-weight: 500; text-transform: none; text-align: left; text-indent: 0;
+    font-size: clamp(2.2rem, 7vh, 3.9rem); letter-spacing: 0.01em; line-height: 1; color: var(--lp-marfim); white-space: nowrap;
+    font-variation-settings: 'opsz' 20;
+  }
+  /* O nariz: sai do bojo do P e cresce com as conquistas. */
+  .lp-nariz { position: relative; height: 9px; margin: -0.55rem 16px 0 -2px; }
+  .lp-nariz::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--lp-linha); }
+  .lp-nariz > b {
+    position: absolute; inset: 0; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background: linear-gradient(180deg, var(--kz-brasa), var(--lp-latao)); clip-path: polygon(0 0, 100% 42%, 100% 58%, 0 100%);
+  }
+  .lp-platina { text-align: right; line-height: 1.1; }
+  .lp-platina b { display: block; font-family: var(--lp-titulo); font-weight: 500; font-size: 1.5rem; font-variant-numeric: lining-nums tabular-nums; }
+  .lp-platina span { font-size: 0.82rem; color: var(--lp-apagado); }
+
+  .lp-corpo-pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .lp-lado { display: flex; flex-direction: column; gap: 14px; min-width: 0; min-height: 0; }
+  .lp-lado, .lp-principal { position: relative; }
+  .lp-principal { display: flex; flex-direction: column; gap: 14px; min-width: 0; min-height: 0; }
+
+  /* Relógio de bolso das conquistas. */
+  .lp-relogio {
+    appearance: none; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0;
+  }
+  .lp-relogio svg { display: block; width: min(100%, 17rem); height: auto; min-height: 0; }
+  .lp-aro { fill: rgba(var(--lp-ergo-rgb), 0.05); stroke: var(--lp-latao); stroke-width: 0.9; }
+  .lp-aro.fino { fill: none; stroke-width: 0.3; opacity: 0.8; }
+  .lp-coroa { fill: none; stroke: var(--lp-latao); stroke-width: 1.2; }
+  .lp-marca { stroke: var(--lp-falta); stroke-width: 1; }
+  .lp-marca.sim { stroke: var(--lp-latao); stroke-width: 1.7; }
+  .lp-marca.dlc.sim { stroke: var(--lp-ergo); }
+  .lp-relogio text { fill: var(--lp-marfim); text-anchor: middle; font-family: var(--lp-titulo); }
+  .lp-relogio-num { font-size: 21px; font-weight: 500; font-variant-numeric: lining-nums; }
+  .lp-relogio .lp-relogio-de { font-size: 6.4px; fill: var(--lp-apagado); font-family: var(--font-body); }
+  .lp-relogio-rot { font-size: 1.02rem; display: flex; align-items: center; gap: 10px; }
+  .lp-relogio-rot::after, .lp-bloco::after {
+    content: ""; flex: none; width: 1.1rem; height: 1.1rem; border: 1px solid var(--lp-latao); border-radius: 50%;
+    background:
+      linear-gradient(var(--lp-latao), var(--lp-latao)) center / 46% 1px no-repeat,
+      linear-gradient(var(--lp-latao), var(--lp-latao)) center / 1px 46% no-repeat;
+  }
+  .lp-relogio:focus-visible, .lp-cap:focus-visible { outline: 1px solid var(--lp-latao); outline-offset: 4px; }
+  .lp-relogio:hover .lp-relogio-rot { color: var(--lp-latao); }
+
+  .lp-estado { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; margin: 0; border-top: 1px solid var(--lp-linha); padding-top: 10px; }
+  .lp-estado > div { min-width: 0; }
+  .lp-estado dt { font-size: 0.82rem; color: var(--lp-apagado); }
+  .lp-estado dd { margin: 0; font-family: var(--lp-titulo); font-size: 1.3rem; line-height: 1.2; font-variant-numeric: lining-nums tabular-nums; }
+  .lp-ciclo { appearance: none; cursor: pointer; font: inherit; font-size: 0.88rem; color: var(--lp-apagado); background: none; border: 0; padding: 0; text-align: left; display: flex; align-items: center; gap: 8px; }
+  .lp-ciclo::before { content: ""; width: 0.8rem; height: 0.8rem; border: 1px solid var(--lp-latao); border-radius: 50%; box-shadow: inset 0 0 0 3px var(--bg); }
+  .lp-ciclo[aria-pressed="true"] { color: var(--lp-marfim); }
+  .lp-ciclo[aria-pressed="true"]::before { background: var(--lp-latao); }
+  .lp-ciclo:disabled { cursor: default; }
+  .lp-ciclo:not(:disabled):hover, .lp-ciclo:focus-visible { color: var(--lp-latao); outline: none; }
+
+  /* Próximo passo, a peça maior da página. */
+  .jogo-lp .passo {
+    --passo-fundo: linear-gradient(90deg, rgba(var(--lp-ergo-rgb), 0.16), var(--lp-painel) 55%);
+    border-width: 1px 0; padding: clamp(8px, 1.8vh, 18px) 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  }
+  .jogo-lp .passo-rot { font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 0.95rem; color: var(--lp-ergo); }
+  .jogo-lp .passo-nome { font-size: clamp(1.2rem, 3.4vh, 1.8rem); font-weight: 500; }
+  .jogo-lp .passo-como { font-size: 0.98rem; color: var(--lp-marfim); }
+
+  /* Linha dos capítulos, em algarismos romanos. */
+  .lp-caps { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); }
+  .lp-cap {
+    appearance: none; cursor: pointer; font: inherit; color: var(--lp-apagado); background: none; border: 0; padding: 8px 2px 2px; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; border-top: 1px solid var(--lp-falta);
+  }
+  .lp-cap::before { content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--lp-bg); border: 1px solid var(--lp-falta); }
+  .lp-cap.feito { border-top-color: var(--lp-latao); color: var(--lp-marfim); }
+  .lp-cap.feito::before { background: var(--lp-latao); border-color: var(--lp-latao); }
+  .lp-cap.atual { color: var(--lp-ergo); }
+  .lp-cap.atual::before { background: var(--lp-ergo); border-color: var(--lp-ergo); box-shadow: 0 0 10px rgba(var(--lp-ergo-rgb), 0.9); }
+  .lp-cap b { font-family: var(--lp-titulo); font-weight: 500; font-size: 1rem; line-height: 1.2; }
+  .lp-cap span { font-size: 0.74rem; line-height: 1.15; text-align: center; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lp-cap:hover { color: var(--lp-latao); }
+
+  .lp-grupos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+  .lp-grupo { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .lp-grupo h2 { margin: 0; padding-bottom: 5px; font-family: var(--lp-titulo); font-weight: 500; font-size: 1.12rem; letter-spacing: 0; text-transform: none; color: var(--lp-latao); border-bottom: 1px solid var(--lp-linha); }
+  .lp-blocos { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .lp-bloco {
+    appearance: none; cursor: pointer; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--lp-falta);
+    padding: 7px 2px; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto 1.1rem; align-items: center; align-content: center; gap: 4px 10px; position: relative;
+  }
+  .lp-bloco:last-child { border-bottom: 0; }
+  .lp-bloco-nome { font-size: 1.04rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lp-bloco-num { font-size: 0.92rem; color: var(--lp-apagado); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .lp-bloco i { grid-column: 1 / 3; display: block; height: 2px; background: var(--lp-falta); overflow: hidden; }
+  .lp-bloco i > b { display: block; height: 100%; width: 0; background: var(--lp-latao); }
+  .lp-bloco::after { grid-column: 3; grid-row: 1 / span 2; }
+  .lp-bloco:hover, .lp-bloco:focus-visible { outline: none; background: linear-gradient(90deg, rgba(var(--lp-latao-rgb), 0.16), rgba(var(--lp-latao-rgb), 0)); }
+  .lp-bloco.cheio .lp-bloco-num { color: var(--lp-latao); }
+
+  .lp-janela { clip-path: none; border: 1px solid var(--lp-latao); border-radius: 2px; }
+  .lp-janela .janela-topo { border-bottom-width: 1px; }
+  .lp-janela .janela-titulo { font-family: var(--lp-titulo); font-weight: 500; font-size: 1.3rem; letter-spacing: 0; text-transform: none; }
+  .lp-janela .janela-titulo::before { display: none; }
+  .lp-janela .kz-chip, .lp-janela .kz-marcar, .lp-janela .kz-bt, .lp-janela .kz-det-sec h4 { letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 0.95rem; }
+  .lp-janela .kz-chip[aria-pressed="true"], .lp-janela .kz-marcar[aria-pressed="true"] { color: var(--lp-bg); }
+  .lp-janela .kz-marcar { clip-path: none; }
+  .lp-janela .kz-det-conteudo h3 { font-family: var(--lp-titulo); font-weight: 500; text-transform: none; letter-spacing: 0; }
+  .lp-janela .kz-det-meta { letter-spacing: 0; }
+  .lp-janela .kz-det-sec p, .lp-janela .kz-linha-nome { font-size: 1.02rem; }
+  .lp-janela .kz-feita { transform: none; width: 0.62rem; height: 0.62rem; border-radius: 50%; }
+  .lp-janela .kz-feita.sim { background: var(--lp-latao); border-color: var(--lp-latao); }
+
+  @media (min-width: 641px) and (min-height: 480px) {
+    body.jogo-lp:not(.vista-hub):not(.vista-bibli) .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+    body.jogo-lp:not(.vista-hub):not(.vista-bibli) .wrap > * { grid-row: 2; grid-column: 1; }
+    body.jogo-lp:not(.vista-hub):not(.vista-bibli) .wrap > .topbar { grid-row: 1; }
+    body.jogo-lp:not(.vista-hub):not(.vista-bibli) .wrap > .made-by { grid-row: 3; margin-top: clamp(4px, 1vh, 12px); }
+    .lp { min-height: 0; height: 100%; gap: clamp(6px, 1.8vh, 20px); }
+    .lp-corpo-pagina { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(11rem, 1fr) minmax(0, 4.2fr); grid-template-rows: minmax(0, 1fr); gap: clamp(12px, 2.2vw, 34px); }
+    .lp-lado { justify-content: center; gap: clamp(8px, 2.4vh, 24px); }
+    .lp-relogio { flex: 0 1 auto; }
+    .lp-relogio svg { height: min(17rem, 40vh); width: 100%; flex: 0 1 auto; }
+    .lp-principal { gap: clamp(8px, 2.2vh, 22px); }
+    .lp-caps { flex: none; }
+    .lp-grupos { flex: 1 1 auto; min-height: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: clamp(10px, 1.6vw, 26px); }
+    .lp-blocos { grid-auto-rows: minmax(0, 6rem); }
+    .lp-bloco { padding-block: 0; gap: clamp(1px, 0.7vh, 6px) 8px; }
+    .lp-bloco-nome { font-size: clamp(0.88rem, 2.2vh, 1.08rem); }
+  }
+  @media (min-width: 641px) and (min-height: 480px) and (max-width: 1099px) {
+    .lp-corpo-pagina { gap: 16px; }
+    .lp-cap span { display: none; }
+    .lp-grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
+    .lp-grupo h2 { font-size: 0.92rem; padding-bottom: 1px; }
+    .lp-bloco { padding-block: 0; }
+    .lp-bloco i { display: none; }
+    .lp-bloco-nome { font-size: 0.86rem; }
+    .lp-bloco::after, .lp-relogio-rot::after { width: 0.85rem; height: 0.85rem; }
+    .jogo-lp .passo { grid-template-columns: minmax(0, 1fr) minmax(0, 11rem); }
+  }
+  @media (min-width: 641px) and (min-height: 480px) and (max-height: 619px) {
+    .lp-relogio svg { height: 32vh; }
+    .lp-caps { display: none; }
+    .lp-estado dd { font-size: 1rem; }
+    .lp-grupo h2 { font-size: 0.92rem; padding-bottom: 1px; }
+    .lp-bloco i { display: none; }
+  }
+  @media (max-width: 640px) {
+    body.jogo-lp .wrap { padding-bottom: 1rem; }
+    .lp, .lp-corpo-pagina, .lp-principal { gap: 10px; }
+    body.jogo-lp .lp h1.lp-titulo { font-size: 2.1rem; }
+    .lp-nariz { margin: -0.3rem 10px 0 -1px; height: 7px; }
+    .lp-nariz::before { top: 3px; }
+    .lp-platina b { font-size: 1.15rem; }
+    .lp-platina span { font-size: 0.74rem; }
+    .lp-lado { flex-direction: row; align-items: center; gap: 16px; }
+    .lp-relogio { flex: 0 0 8.4rem; }
+    .lp-relogio-rot { font-size: 0.86rem; gap: 6px; }
+    .lp-estado { flex: 1 1 auto; border-top: 0; padding-top: 0; }
+    .lp-estado dd { font-size: 1.1rem; }
+    .jogo-lp .passo { padding: 8px 12px; grid-template-columns: minmax(0, 1fr); }
+    .jogo-lp .passo-nome { font-size: 1.2rem; }
+    .jogo-lp .passo-como { font-size: 0.86rem; }
+    .lp-cap span { display: none; }
+    .lp-cap { padding-bottom: 0; }
+    .lp-cap b { font-size: 0.8rem; }
+    .lp-grupos { gap: 8px 16px; }
+    .lp-grupo h2 { font-size: 0.98rem; padding-bottom: 2px; }
+    .lp-bloco { padding: 4px 0; }
+    .lp-bloco i { display: none; }
+    .lp-bloco-nome { font-size: 0.92rem; }
+    .lp-bloco-num { font-size: 0.8rem; }
+    .lp-bloco::after { width: 0.9rem; height: 0.9rem; }
+  }
 </style>
 </head>
 <body>
@@ -3548,6 +3879,14 @@
 <div class="ambiente" aria-hidden="true"><img id="ambienteImg" alt=""><div class="ambiente-nitida meia"><img alt=""></div><div class="ambiente-nitida"><img alt=""></div></div>
 <!-- Fundo da tela inicial: trama de "Trackeroao". -->
 <div class="oao-fundo" aria-hidden="true"></div>
+<!-- Lista completa dos passos até a platina, a mesma janela em todos os jogos. -->
+<dialog class="janela" id="passoJanela" aria-labelledby="passoJanelaTitulo">
+  <div class="janela-topo">
+    <span class="janela-titulo" id="passoJanelaTitulo" data-i18n="passo.rota">road to the platinum</span>
+    <button class="janela-fecha" type="button" aria-label="Close" data-i18n-aria="janela.fechar">✕</button>
+  </div>
+  <div class="janela-corpo"><div class="passo-lista" id="passoLista"></div></div>
+</dialog>
 <div class="wrap">
 
   <!-- Faixa do botão de tema, no topo à direita, fora do cabeçalho. -->
@@ -3647,6 +3986,7 @@
         <input id="erArquivo" type="file" accept=".sl2,.co2" hidden>
       </div>
     </div>
+    <section class="passo" id="passoEr" hidden></section>
     <div class="er-corpo-pagina">
       <div class="er-mortes">
         <span class="er-mortes-num" id="erMortesNum">—</span>
@@ -3684,6 +4024,7 @@
         <div class="kz-sub" id="kzSub"></div>
       </div>
     </div>
+    <section class="passo" id="passoKz" hidden></section>
     <div class="kz-corpo-pagina">
       <div class="kz-resumo">
         <div class="kz-missoes">
@@ -3713,6 +4054,56 @@
     </dialog>
   </section>
 
+  <!-- Lies of P: o save, as conquistas da Steam e o que fazer a seguir. -->
+  <section class="lp" id="lp" hidden>
+    <div class="lp-topo">
+      <h1 class="lp-titulo" translate="no">Lies of P</h1>
+      <div class="lp-nariz" aria-hidden="true"><b id="lpNariz"></b></div>
+      <div class="lp-platina"><b id="lpPct">—</b><span id="lpSub"></span></div>
+    </div>
+    <div class="lp-corpo-pagina">
+      <div class="lp-lado">
+        <button class="lp-relogio" id="lpRelogio" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 120 128" aria-hidden="true">
+            <circle class="lp-coroa" cx="60" cy="6" r="4.4"/>
+            <circle class="lp-aro" cx="60" cy="69" r="57"/>
+            <circle class="lp-aro fino" cx="60" cy="69" r="41"/>
+            <g id="lpMarcas"></g>
+            <text class="lp-relogio-num" id="lpConqNum" x="60" y="74">—</text>
+            <text class="lp-relogio-de" id="lpConqDe" x="60" y="85"></text>
+          </svg>
+          <span class="lp-relogio-rot" data-i18n="lp.conquistas">Steam achievements</span>
+        </button>
+        <dl class="lp-estado">
+          <div><dt data-i18n="lp.capitulo">Chapter</dt><dd id="lpCapitulo">—</dd></div>
+          <div><dt translate="no">Humanity</dt><dd id="lpHumanidade">—</dd></div>
+          <div><dt data-i18n="lp.tempo">Playtime</dt><dd id="lpTempo">—</dd></div>
+          <button class="lp-ciclo" id="lpCiclo" type="button" aria-pressed="false" translate="no">New Game+</button>
+        </dl>
+      </div>
+      <div class="lp-principal">
+        <section class="passo" id="passoLp" hidden></section>
+        <div class="lp-caps" id="lpCaps"></div>
+        <div class="lp-grupos" id="lpGrupos"></div>
+      </div>
+    </div>
+    <dialog class="janela kz-janela lp-janela" id="lpJanela" aria-labelledby="lpJanelaTitulo">
+      <div class="janela-topo">
+        <span class="janela-titulo" id="lpJanelaTitulo"></span>
+        <div class="janela-paginas" id="lpPaginas" hidden><button type="button" class="folha-antes" aria-label="Previous">‹</button><span class="folha-num"></span><button type="button" class="folha-depois" aria-label="Next">›</button></div>
+        <button class="janela-fecha" type="button" aria-label="Close" data-i18n-aria="janela.fechar">✕</button>
+      </div>
+      <div class="kz-ferramentas">
+        <input id="lpBusca" type="search" autocomplete="off" spellcheck="false" placeholder="Search by name" data-i18n-placeholder="er.busca" aria-label="Search by name" data-i18n-aria="er.busca">
+        <div class="kz-chips" id="lpChips"></div>
+      </div>
+      <div class="kz-miolo">
+        <ol class="kz-lista" id="lpLista"></ol>
+        <article class="kz-detalhe" id="lpDetalhe" aria-live="polite"></article>
+      </div>
+    </dialog>
+  </section>
+
   <header class="top">
     <div class="top-centro">
       <h1 translate="no">Sekiro<span> 進捗</span></h1>
@@ -3723,6 +4114,9 @@
   </header>
 
   <nav class="topics" id="topics" aria-label="Sections" data-i18n-aria="secoes.rotulo" hidden></nav>
+
+  <!-- O que fazer agora, rumo à platina. -->
+  <section class="passo" id="passoSk" hidden></section>
 
   <!-- Bloco 1: contagens de combate. -->
   <div class="dois-quadrados">
@@ -4305,6 +4699,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "Next step",
+    "passo.depois": "Then",
+    "passo.para": "for {nome}",
+    "passo.feito": "Already done",
+    "passo.detalhes": "Details",
+    "passo.ng": "Missed in this run, so it waits for New Game+.",
+    "passo.completo": "Every achievement is unlocked",
+    "passo.rota": "road to the platinum",
+    "lp.conquistas": "Steam achievements",
+    "lp.capitulo": "Chapter",
+    "lp.tempo": "Playtime",
+    "lp.ciclo": "Turn on if this save is in New Game+",
+    "lp.grupo.jornada": "Journey",
+    "lp.grupo.arsenal": "Arsenal",
+    "lp.bloco.capitulos": "Chapters",
+    "lp.bloco.historias": "Last stories",
+    "lp.bloco.especiais": "Special weapons",
+    "lp.bloco.discos": "Records",
+    "lp.bloco.gestos": "Gestures",
+    "lp.semSave": "No Lies of P save found on this computer",
+    "lp.origem.save": "Read from the save",
+    "lp.origem.steam": "Confirmed by the Steam achievement",
+    "lp.perde": "Can be missed: get it before chapter {n} ends.",
+    "lp.perdeOverture": "Can be missed: get it before the final boss of Overture.",
+    "lp.soNg": "Only available in New Game+.",
     "er.det.dlc": "Shadow of the Erdtree",
     "er.rota.cem": "100%",
     "nav.rotulo": "Navigation",
@@ -4697,6 +5116,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "Próximo passo",
+    "passo.depois": "Depois",
+    "passo.para": "para {nome}",
+    "passo.feito": "Já fiz",
+    "passo.detalhes": "Detalhes",
+    "passo.ng": "Perdido nesta jornada, fica para o New Game+.",
+    "passo.completo": "Todas as conquistas desbloqueadas",
+    "passo.rota": "rota da platina",
+    "lp.conquistas": "Conquistas da Steam",
+    "lp.capitulo": "Capítulo",
+    "lp.tempo": "Tempo de jogo",
+    "lp.ciclo": "Ligue se este save está no New Game+",
+    "lp.grupo.jornada": "Jornada",
+    "lp.grupo.arsenal": "Arsenal",
+    "lp.bloco.capitulos": "Capítulos",
+    "lp.bloco.historias": "Últimas histórias",
+    "lp.bloco.especiais": "Armas especiais",
+    "lp.bloco.discos": "Discos",
+    "lp.bloco.gestos": "Gestos",
+    "lp.semSave": "Nenhum save do Lies of P neste computador",
+    "lp.origem.save": "Lido do save",
+    "lp.origem.steam": "Confirmado pela conquista da Steam",
+    "lp.perde": "Dá para perder: pegue antes de o capítulo {n} acabar.",
+    "lp.perdeOverture": "Dá para perder: pegue antes do chefe final de Overture.",
+    "lp.soNg": "Só existe no New Game+.",
     "nav.rotulo": "Navegação",
     "nav.voltar": "Voltar",
     "nav.avancar": "Avançar",
@@ -5087,6 +5531,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "Próximo paso",
+    "passo.depois": "Después",
+    "passo.para": "para {nome}",
+    "passo.feito": "Ya lo hice",
+    "passo.detalhes": "Detalles",
+    "passo.ng": "Perdido en esta partida, queda para New Game+.",
+    "passo.completo": "Todos los logros desbloqueados",
+    "passo.rota": "ruta al platino",
+    "lp.conquistas": "Logros de Steam",
+    "lp.capitulo": "Capítulo",
+    "lp.tempo": "Tiempo de juego",
+    "lp.ciclo": "Actívalo si esta partida está en New Game+",
+    "lp.grupo.jornada": "Aventura",
+    "lp.grupo.arsenal": "Arsenal",
+    "lp.bloco.capitulos": "Capítulos",
+    "lp.bloco.historias": "Últimas historias",
+    "lp.bloco.especiais": "Armas especiales",
+    "lp.bloco.discos": "Discos",
+    "lp.bloco.gestos": "Gestos",
+    "lp.semSave": "No hay partida guardada de Lies of P en este equipo",
+    "lp.origem.save": "Leído de la partida guardada",
+    "lp.origem.steam": "Confirmado por el logro de Steam",
+    "lp.perde": "Se puede perder: consíguelo antes de que acabe el capítulo {n}.",
+    "lp.perdeOverture": "Se puede perder: consíguelo antes del jefe final de Overture.",
+    "lp.soNg": "Solo existe en New Game+.",
     "nav.rotulo": "Navegación",
     "nav.voltar": "Atrás",
     "nav.avancar": "Adelante",
@@ -5477,6 +5946,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "Prochaine étape",
+    "passo.depois": "Ensuite",
+    "passo.para": "pour {nome}",
+    "passo.feito": "Déjà fait",
+    "passo.detalhes": "Détails",
+    "passo.ng": "Manqué dans cette partie, à faire en New Game+.",
+    "passo.completo": "Tous les succès sont débloqués",
+    "passo.rota": "route du platine",
+    "lp.conquistas": "Succès Steam",
+    "lp.capitulo": "Chapitre",
+    "lp.tempo": "Temps de jeu",
+    "lp.ciclo": "À activer si cette sauvegarde est en New Game+",
+    "lp.grupo.jornada": "Aventure",
+    "lp.grupo.arsenal": "Arsenal",
+    "lp.bloco.capitulos": "Chapitres",
+    "lp.bloco.historias": "Dernières histoires",
+    "lp.bloco.especiais": "Armes spéciales",
+    "lp.bloco.discos": "Disques",
+    "lp.bloco.gestos": "Gestes",
+    "lp.semSave": "Aucune sauvegarde de Lies of P sur cet ordinateur",
+    "lp.origem.save": "Lu dans la sauvegarde",
+    "lp.origem.steam": "Confirmé par le succès Steam",
+    "lp.perde": "Peut être manqué : à prendre avant la fin du chapitre {n}.",
+    "lp.perdeOverture": "Peut être manqué : à prendre avant le boss final d'Overture.",
+    "lp.soNg": "Disponible seulement en New Game+.",
     "nav.rotulo": "Navigation",
     "nav.voltar": "Retour",
     "nav.avancar": "Suivant",
@@ -5867,6 +6361,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "Nächster Schritt",
+    "passo.depois": "Danach",
+    "passo.para": "für {nome}",
+    "passo.feito": "Schon erledigt",
+    "passo.detalhes": "Details",
+    "passo.ng": "In diesem Durchgang verpasst, erst im New Game+ möglich.",
+    "passo.completo": "Alle Errungenschaften freigeschaltet",
+    "passo.rota": "Weg zur Platin",
+    "lp.conquistas": "Steam-Errungenschaften",
+    "lp.capitulo": "Kapitel",
+    "lp.tempo": "Spielzeit",
+    "lp.ciclo": "Einschalten, wenn dieser Spielstand im New Game+ ist",
+    "lp.grupo.jornada": "Reise",
+    "lp.grupo.arsenal": "Arsenal",
+    "lp.bloco.capitulos": "Kapitel",
+    "lp.bloco.historias": "Letzte Geschichten",
+    "lp.bloco.especiais": "Spezialwaffen",
+    "lp.bloco.discos": "Schallplatten",
+    "lp.bloco.gestos": "Gesten",
+    "lp.semSave": "Kein Spielstand von Lies of P auf diesem Computer",
+    "lp.origem.save": "Aus dem Spielstand gelesen",
+    "lp.origem.steam": "Durch die Steam-Errungenschaft bestätigt",
+    "lp.perde": "Verpassbar: vor dem Ende von Kapitel {n} holen.",
+    "lp.perdeOverture": "Verpassbar: vor dem Endboss von Overture holen.",
+    "lp.soNg": "Nur im New Game+ verfügbar.",
     "nav.rotulo": "Navigation",
     "nav.voltar": "Zurück",
     "nav.avancar": "Vorwärts",
@@ -6257,6 +6776,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "Prossimo passo",
+    "passo.depois": "Poi",
+    "passo.para": "per {nome}",
+    "passo.feito": "Già fatto",
+    "passo.detalhes": "Dettagli",
+    "passo.ng": "Perso in questa partita, resta per il New Game+.",
+    "passo.completo": "Tutti gli obiettivi sbloccati",
+    "passo.rota": "strada per il platino",
+    "lp.conquistas": "Obiettivi di Steam",
+    "lp.capitulo": "Capitolo",
+    "lp.tempo": "Tempo di gioco",
+    "lp.ciclo": "Attiva se questo salvataggio è in New Game+",
+    "lp.grupo.jornada": "Viaggio",
+    "lp.grupo.arsenal": "Arsenale",
+    "lp.bloco.capitulos": "Capitoli",
+    "lp.bloco.historias": "Ultime storie",
+    "lp.bloco.especiais": "Armi speciali",
+    "lp.bloco.discos": "Dischi",
+    "lp.bloco.gestos": "Gesti",
+    "lp.semSave": "Nessun salvataggio di Lies of P su questo computer",
+    "lp.origem.save": "Letto dal salvataggio",
+    "lp.origem.steam": "Confermato dall'obiettivo di Steam",
+    "lp.perde": "Si può perdere: prendilo prima della fine del capitolo {n}.",
+    "lp.perdeOverture": "Si può perdere: prendilo prima del boss finale di Overture.",
+    "lp.soNg": "Disponibile solo in New Game+.",
     "nav.rotulo": "Navigazione",
     "nav.voltar": "Indietro",
     "nav.avancar": "Avanti",
@@ -6647,6 +7191,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "Следующий шаг",
+    "passo.depois": "Затем",
+    "passo.para": "для «{nome}»",
+    "passo.feito": "Уже сделано",
+    "passo.detalhes": "Подробнее",
+    "passo.ng": "Упущено в этом прохождении, доступно в New Game+.",
+    "passo.completo": "Все достижения получены",
+    "passo.rota": "путь к платине",
+    "lp.conquistas": "Достижения Steam",
+    "lp.capitulo": "Глава",
+    "lp.tempo": "Время в игре",
+    "lp.ciclo": "Включите, если это сохранение в New Game+",
+    "lp.grupo.jornada": "Путешествие",
+    "lp.grupo.arsenal": "Арсенал",
+    "lp.bloco.capitulos": "Главы",
+    "lp.bloco.historias": "Последние истории",
+    "lp.bloco.especiais": "Особое оружие",
+    "lp.bloco.discos": "Пластинки",
+    "lp.bloco.gestos": "Жесты",
+    "lp.semSave": "Сохранение Lies of P на этом компьютере не найдено",
+    "lp.origem.save": "Прочитано из сохранения",
+    "lp.origem.steam": "Подтверждено достижением Steam",
+    "lp.perde": "Можно упустить: заберите до конца главы {n}.",
+    "lp.perdeOverture": "Можно упустить: заберите до финального босса Overture.",
+    "lp.soNg": "Доступно только в New Game+.",
     "nav.rotulo": "Навигация",
     "nav.voltar": "Назад",
     "nav.avancar": "Вперёд",
@@ -7037,6 +7606,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "Następny krok",
+    "passo.depois": "Potem",
+    "passo.para": "do {nome}",
+    "passo.feito": "Już zrobione",
+    "passo.detalhes": "Szczegóły",
+    "passo.ng": "Przegapione w tym przejściu, zostaje na New Game+.",
+    "passo.completo": "Wszystkie osiągnięcia odblokowane",
+    "passo.rota": "droga do platyny",
+    "lp.conquistas": "Osiągnięcia Steam",
+    "lp.capitulo": "Rozdział",
+    "lp.tempo": "Czas gry",
+    "lp.ciclo": "Włącz, jeśli ten zapis jest w New Game+",
+    "lp.grupo.jornada": "Podróż",
+    "lp.grupo.arsenal": "Arsenał",
+    "lp.bloco.capitulos": "Rozdziały",
+    "lp.bloco.historias": "Ostatnie historie",
+    "lp.bloco.especiais": "Bronie specjalne",
+    "lp.bloco.discos": "Płyty",
+    "lp.bloco.gestos": "Gesty",
+    "lp.semSave": "Nie znaleziono zapisu Lies of P na tym komputerze",
+    "lp.origem.save": "Odczytano z zapisu",
+    "lp.origem.steam": "Potwierdzone osiągnięciem Steam",
+    "lp.perde": "Można przegapić: zdobądź przed końcem rozdziału {n}.",
+    "lp.perdeOverture": "Można przegapić: zdobądź przed ostatnim bossem Overture.",
+    "lp.soNg": "Dostępne tylko w New Game+.",
     "nav.rotulo": "Nawigacja",
     "nav.voltar": "Wstecz",
     "nav.avancar": "Dalej",
@@ -7427,6 +8021,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "Sıradaki adım",
+    "passo.depois": "Sonra",
+    "passo.para": "{nome} için",
+    "passo.feito": "Zaten yaptım",
+    "passo.detalhes": "Ayrıntılar",
+    "passo.ng": "Bu oyunda kaçırıldı, New Game+ için kaldı.",
+    "passo.completo": "Tüm başarımlar açıldı",
+    "passo.rota": "platin yolu",
+    "lp.conquistas": "Steam başarımları",
+    "lp.capitulo": "Bölüm",
+    "lp.tempo": "Oynama süresi",
+    "lp.ciclo": "Bu kayıt New Game+ içindeyse açın",
+    "lp.grupo.jornada": "Yolculuk",
+    "lp.grupo.arsenal": "Cephanelik",
+    "lp.bloco.capitulos": "Bölümler",
+    "lp.bloco.historias": "Son hikâyeler",
+    "lp.bloco.especiais": "Özel silahlar",
+    "lp.bloco.discos": "Plaklar",
+    "lp.bloco.gestos": "Hareketler",
+    "lp.semSave": "Bu bilgisayarda Lies of P kaydı bulunamadı",
+    "lp.origem.save": "Kayıttan okundu",
+    "lp.origem.steam": "Steam başarımıyla doğrulandı",
+    "lp.perde": "Kaçırılabilir: {n}. bölüm bitmeden alın.",
+    "lp.perdeOverture": "Kaçırılabilir: Overture'ın son boss'undan önce alın.",
+    "lp.soNg": "Yalnızca New Game+ içinde var.",
     "nav.rotulo": "Gezinme",
     "nav.voltar": "Geri",
     "nav.avancar": "İleri",
@@ -7817,6 +8436,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "次の一歩",
+    "passo.depois": "その次",
+    "passo.para": "「{nome}」のため",
+    "passo.feito": "達成済み",
+    "passo.detalhes": "詳細",
+    "passo.ng": "この周回では逃したため、New Game+で。",
+    "passo.completo": "すべての実績を解除済み",
+    "passo.rota": "プラチナへの道",
+    "lp.conquistas": "Steam実績",
+    "lp.capitulo": "チャプター",
+    "lp.tempo": "プレイ時間",
+    "lp.ciclo": "このセーブがNew Game+ならオンに",
+    "lp.grupo.jornada": "旅路",
+    "lp.grupo.arsenal": "武器庫",
+    "lp.bloco.capitulos": "チャプター",
+    "lp.bloco.historias": "最後の物語",
+    "lp.bloco.especiais": "特殊武器",
+    "lp.bloco.discos": "レコード",
+    "lp.bloco.gestos": "ジェスチャー",
+    "lp.semSave": "このコンピューターにLies of Pのセーブがありません",
+    "lp.origem.save": "セーブから読み取り",
+    "lp.origem.steam": "Steam実績で確認済み",
+    "lp.perde": "取り逃し注意：チャプター{n}が終わる前に入手。",
+    "lp.perdeOverture": "取り逃し注意：Overtureの最終ボスの前に入手。",
+    "lp.soNg": "New Game+でのみ入手可能。",
     "nav.rotulo": "ナビゲーション",
     "nav.voltar": "戻る",
     "nav.avancar": "進む",
@@ -8207,6 +8851,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "다음 단계",
+    "passo.depois": "그다음",
+    "passo.para": "{nome} 달성용",
+    "passo.feito": "이미 완료",
+    "passo.detalhes": "자세히",
+    "passo.ng": "이번 회차에서는 놓쳤으니 New Game+에서 가능합니다.",
+    "passo.completo": "모든 도전 과제 달성",
+    "passo.rota": "플래티넘으로 가는 길",
+    "lp.conquistas": "Steam 도전 과제",
+    "lp.capitulo": "챕터",
+    "lp.tempo": "플레이 시간",
+    "lp.ciclo": "이 세이브가 New Game+이면 켜세요",
+    "lp.grupo.jornada": "여정",
+    "lp.grupo.arsenal": "무기고",
+    "lp.bloco.capitulos": "챕터",
+    "lp.bloco.historias": "마지막 이야기",
+    "lp.bloco.especiais": "특수 무기",
+    "lp.bloco.discos": "레코드",
+    "lp.bloco.gestos": "제스처",
+    "lp.semSave": "이 컴퓨터에서 Lies of P 세이브를 찾지 못했습니다",
+    "lp.origem.save": "세이브에서 읽음",
+    "lp.origem.steam": "Steam 도전 과제로 확인됨",
+    "lp.perde": "놓칠 수 있음: 챕터 {n}이 끝나기 전에 얻으세요.",
+    "lp.perdeOverture": "놓칠 수 있음: Overture 최종 보스 전에 얻으세요.",
+    "lp.soNg": "New Game+에서만 얻을 수 있습니다.",
     "nav.rotulo": "탐색",
     "nav.voltar": "뒤로",
     "nav.avancar": "앞으로",
@@ -8597,6 +9266,31 @@ const I18N = {
     "kz.fonte.scroll": "Scroll",
     "kz.fonte.ultimate-challenge": "Ultimate Challenge",
     "kz.cat.crevice": "The Crevice",
+    "passo.titulo": "下一步",
+    "passo.depois": "然后",
+    "passo.para": "为了“{nome}”",
+    "passo.feito": "已完成",
+    "passo.detalhes": "详情",
+    "passo.ng": "本周目已错过，留待 New Game+。",
+    "passo.completo": "所有成就均已解锁",
+    "passo.rota": "白金之路",
+    "lp.conquistas": "Steam 成就",
+    "lp.capitulo": "章节",
+    "lp.tempo": "游戏时间",
+    "lp.ciclo": "如果此存档处于 New Game+，请开启",
+    "lp.grupo.jornada": "旅程",
+    "lp.grupo.arsenal": "武器库",
+    "lp.bloco.capitulos": "章节",
+    "lp.bloco.historias": "最后的故事",
+    "lp.bloco.especiais": "特殊武器",
+    "lp.bloco.discos": "唱片",
+    "lp.bloco.gestos": "动作",
+    "lp.semSave": "这台电脑上没有找到 Lies of P 存档",
+    "lp.origem.save": "读取自存档",
+    "lp.origem.steam": "已由 Steam 成就确认",
+    "lp.perde": "可能错过：请在第 {n} 章结束前获取。",
+    "lp.perdeOverture": "可能错过：请在 Overture 最终首领之前获取。",
+    "lp.soNg": "仅在 New Game+ 中可获取。",
     "nav.rotulo": "导航",
     "nav.voltar": "后退",
     "nav.avancar": "前进",
@@ -10007,7 +10701,7 @@ function renderJogos() {
     linha.appendChild(estado);
 
     // Ressalva no hover.
-    linha.title = g.leitura === "pagina" ? t("jogos.soMarcas") : g.leitura !== "completa" ? t("jogos.soAbertura") : g.chave === CHAVE_ER ? t("jogos.soSave") : t("jogos.completa");
+    linha.title = g.leitura === "pagina" ? t("jogos.soMarcas") : g.leitura !== "completa" ? t("jogos.soAbertura") : g.chave === CHAVE_ER || g.chave === CHAVE_LP ? t("jogos.soSave") : t("jogos.completa");
 
     if (daMaquina) {
       linha.addEventListener("click", () => {
@@ -10358,7 +11052,12 @@ function renderSyncLine() {
   const aberto = dot.getAttribute("aria-expanded") === "true";
   dot.className = "sync-dot";
   dot.setAttribute("aria-expanded", aberto ? "true" : "false");
-  // Na página do Khazan a linha diz onde ficam as marcas.
+  // Lies of P: o estado da leitura; Khazan: onde ficam as marcas.
+  if (naPaginaLp()) {
+    dot.classList.add(lpSync && lpSync.ok && !lpSync.stale ? "on" : "off");
+    text.textContent = lpLegenda();
+    return;
+  }
   if (naPaginaKz()) {
     dot.classList.add(kzOrigem === "pc" ? "on" : "off");
     text.textContent = kzLegenda();
@@ -10550,12 +11249,14 @@ function aplicarVista() {
     const antes = naTelaDeJogos();
     const eraEr = corpo.classList.contains("jogo-er");
     const eraKz = corpo.classList.contains("jogo-kz");
+    const eraLp = corpo.classList.contains("jogo-lp");
     corpo.classList.toggle("vista-hub", v === "hub");
     corpo.classList.toggle("vista-bibli", v === "bibli");
     corpo.classList.toggle("jogo-er", naPaginaEr());
     corpo.classList.toggle("jogo-kz", naPaginaKz());
+    corpo.classList.toggle("jogo-lp", naPaginaLp());
     // Cada lado guarda o próprio tema.
-    if ((antes !== naTelaDeJogos() || eraEr !== naPaginaEr() || eraKz !== naPaginaKz()) && typeof applyTheme === "function" && document.getElementById("themeToggle")) {
+    if ((antes !== naTelaDeJogos() || eraEr !== naPaginaEr() || eraKz !== naPaginaKz() || eraLp !== naPaginaLp()) && typeof applyTheme === "function" && document.getElementById("themeToggle")) {
       applyTheme(guardado(chaveDoTema()));
     }
   }
@@ -10567,6 +11268,8 @@ function aplicarVista() {
   if (er) er.hidden = !naPaginaEr();
   const kz = document.getElementById("kz");
   if (kz) kz.hidden = !naPaginaKz();
+  const lp = document.getElementById("lp");
+  if (lp) lp.hidden = !naPaginaLp();
   atualizarNavegacao(v);
   const lugar = v + "|" + (typeof location !== "undefined" ? location.hash : "");
   if (aplicarVista.lugar !== undefined && aplicarVista.lugar !== lugar) {
@@ -10681,6 +11384,7 @@ function fazerPinos(g) {
 /* Sincronizado: o tracker lê este jogo e a leitura é recente. */
 function sincronizado(g) {
   if (g && g.chave === CHAVE_ER) return !!(erSync && erSync.ok && !erSync.stale);
+  if (g && g.chave === CHAVE_LP) return !!(lpSync && lpSync.ok && !lpSync.stale);
   if (g && g.chave === CHAVE_KZ) return false;
   return !!(g && g.leitura === "completa" && sync && sync.ok && !sync.stale);
 }
@@ -10819,7 +11523,7 @@ function vistos() {
   try { const v = JSON.parse(guardado(VISTO_CHAVE) || "null"); return Array.isArray(v) ? v : null; } catch (e) { return null; }
 }
 function temNovidade(g) {
-  if (!g || g.leitura !== "completa" || g.chave === CHAVE_ER) return false;
+  if (!g || g.leitura !== "completa" || g.chave === CHAVE_ER || g.chave === CHAVE_LP) return false;
   const agora = desbloqueados();
   if (!agora) return false;
   const antes = vistos();
@@ -11006,7 +11710,7 @@ function renderHub() {
   if (!lista) return;
   // Só redesenha quando algo mudou, para não recarregar artes nem perder a rolagem do trilho.
   // O idioma faz parte da assinatura.
-  const assinatura = v + "|" + JSON.stringify(lista) + "|" + daMaquinaLocal() + "|" + idiomaAtual + "|" + sincronizado({ chave: CHAVE_ER });
+  const assinatura = v + "|" + JSON.stringify(lista) + "|" + daMaquinaLocal() + "|" + idiomaAtual + "|" + sincronizado({ chave: CHAVE_ER }) + sincronizado({ chave: CHAVE_LP });
   if (renderHub.ultima === assinatura) return;
   renderHub.ultima = assinatura;
 
@@ -11403,7 +12107,7 @@ function atualizarNavegacao(v) {
   liga("navAvancar", () => { if (typeof history !== "undefined") history.forward(); });
   liga("navInicio", () => irPara(""));
   if (typeof window !== "undefined" && window.addEventListener) {
-    const trocou = () => { aplicarVista(); renderHub(); renderEr(); renderKz(); renderSyncLine(); };
+    const trocou = () => { aplicarVista(); renderHub(); renderEr(); renderKz(); renderLp(); renderPassoSekiro(); renderSyncLine(); };
     window.addEventListener("hashchange", trocou);
     window.addEventListener("popstate", trocou);
   }
@@ -11722,6 +12426,7 @@ function renderEr() {
   if (num) num.textContent = ok && typeof erSync.mortes === "number" ? decimal(erSync.mortes, 0) : "—";
   const nota = document.getElementById("erMortesNota");
   if (nota) nota.textContent = ok ? t("er.mortes.nota") : erLegenda();
+  renderPassoElden();
   for (const h of document.querySelectorAll(".er-grupo-titulo")) h.textContent = t("er.grupo." + h.dataset.erGrupo);
   for (const bt of document.querySelectorAll(".er-bloco")) {
     const b = bt.dataset.er;
@@ -12314,6 +13019,735 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
   });
 }
 
+/* ============================================================ próximo passo
+   O que fazer agora rumo à platina, em todas as páginas de jogo. Cada página
+   monta a própria lista, já sem o que foi feito e na ordem sugerida:
+   { id, nome, conquista, onde, como, ng, marcar, abrir }. */
+const PASSOS_NA_JANELA = 24;
+let passosDados = null;
+let passosPedido = null;
+const passosDaTela = {};
+let passoAberto = null;
+
+/** Tabela de passos do Sekiro e do Elden Ring. */
+function passosCarregar() {
+  if (passosDados) return Promise.resolve(passosDados);
+  if (passosPedido) return passosPedido;
+  if (typeof fetch !== "function") return Promise.resolve(null);
+  passosPedido = fetch("app/passos.json")
+    .then((r) => (r && r.ok ? r.json() : null))
+    .then((j) => (j && j.formato === 1 ? j : null))
+    .catch(() => null)
+    .then((j) => { passosPedido = null; if (j) passosDados = j; return j; });
+  return passosPedido;
+}
+
+/* Marcas do jogador para o que o save não prova. Com o serviço, ficam no
+   computador (rota /marcas); sem ele, neste navegador. */
+const marcasDe = {};
+function marcasDoJogo(jogo) {
+  return marcasDe[jogo] || (marcasDe[jogo] = { conj: new Set(), origem: null, consulta: 0 });
+}
+async function lerMarcas(jogo, depois) {
+  const m = marcasDoJogo(jogo);
+  if (m.origem !== null && Date.now() - m.consulta < 15000) return;
+  m.consulta = Date.now();
+  let lista = null;
+  if (!NO_NAVEGADOR && typeof fetch === "function") {
+    try {
+      const r = await fetch("/marcas?jogo=" + jogo + "&t=" + Date.now(), { cache: "no-store" });
+      const j = r.ok ? await r.json() : null;
+      if (j && Array.isArray(j.marcas)) lista = j.marcas;
+    } catch (e) { lista = null; }
+  }
+  const antes = JSON.stringify([m.origem, [...m.conj]]);
+  if (lista) { m.origem = "pc"; m.conj = new Set(lista); }
+  else if (m.origem !== "pc") {
+    m.origem = "aqui";
+    try { m.conj = new Set(JSON.parse(guardado(jogo + "-marcas") || "[]")); } catch (e) { m.conj = new Set(); }
+  }
+  if (antes !== JSON.stringify([m.origem, [...m.conj]])) depois();
+}
+function podeMarcar(jogo) {
+  const o = marcasDoJogo(jogo).origem;
+  return o !== null && (o !== "pc" || daMaquinaLocal());
+}
+function marcar(jogo, chave, depois) {
+  if (!podeMarcar(jogo)) return;
+  const m = marcasDoJogo(jogo);
+  if (m.conj.has(chave)) m.conj.delete(chave); else m.conj.add(chave);
+  const lista = [...m.conj];
+  if (m.origem === "pc") {
+    fetch("/marcas", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jogo, marcas: lista }) })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); })
+      .catch(() => { m.consulta = 0; m.origem = null; lerMarcas(jogo, depois); });
+  } else {
+    guardar(jogo + "-marcas", JSON.stringify(lista));
+  }
+  depois();
+}
+
+/** Desenha a faixa. `passos` nulo: ainda não há leitura, e a faixa some. */
+function desenharPasso(id, passos) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.hidden = !passos;
+  if (!passos) return;
+  passosDaTela[id] = passos;
+  if (passoAberto === id) listarPassos();
+  const p = passos[0];
+  const seguintes = passos.slice(1, 3);
+  const cara = JSON.stringify([idiomaAtual, passos.length, p, seguintes]);
+  if (el.dataset.cara === cara) return;
+  el.dataset.cara = cara;
+  el.classList.toggle("completo", !p);
+  const conquista = p && p.conquista && p.conquista !== p.nome ? "<b>" + erEsc(t("passo.para", { nome: p.conquista })) + "</b>" : "";
+  el.innerHTML = '<button type="button" class="passo-abre"' + (p ? ' aria-haspopup="dialog" aria-expanded="false"' : " disabled") + ">" +
+    '<span class="passo-rot">' + erEsc(t("passo.titulo")) + conquista + "</span>" +
+    (p
+      ? '<span class="passo-nome" translate="no">' + erEsc(p.nome) + (p.onde ? "<small>" + erEsc(p.onde) + "</small>" : "") + "</span>" +
+        '<span class="passo-como">' + erEsc((p.ng ? t("passo.ng") + " " : "") + erTexto(p.como)) + "</span>"
+      : '<span class="passo-nome">' + erEsc(t("passo.completo")) + "</span>") + "</button>";
+  if (!p) return;
+  const abre = el.querySelector(".passo-abre");
+  abre.addEventListener("click", () => abrirPassos(id, abre));
+  if (!seguintes.length) return;
+  const d = document.createElement("div");
+  d.className = "passo-depois";
+  d.innerHTML = '<span class="passo-depois-rot">' + erEsc(t("passo.depois")) + "</span>";
+  for (const s of seguintes) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "passo-seguinte";
+    b.setAttribute("translate", "no");
+    b.textContent = s.nome;
+    b.title = s.nome;
+    b.addEventListener("click", () => { if (s.abrir) s.abrir(); else abrirPassos(id, null); });
+    d.appendChild(b);
+  }
+  el.appendChild(d);
+}
+
+function listarPassos() {
+  const caixa = document.getElementById("passoLista");
+  if (!caixa) return;
+  caixa.innerHTML = "";
+  (passosDaTela[passoAberto] || []).slice(0, PASSOS_NA_JANELA).forEach((p, i) => {
+    const el = document.createElement("div");
+    el.className = "passo-item";
+    el.innerHTML = "<i>" + (i + 1) + '</i><strong translate="no">' + erEsc(p.nome) + "</strong>" +
+      (p.onde ? '<span translate="no">' + erEsc(p.onde) + "</span>" : "") +
+      "<p>" + erEsc((p.ng ? t("passo.ng") + " " : "") + erTexto(p.como)) + "</p>" +
+      (p.conquista && p.conquista !== p.nome ? "<span><em>" + erEsc(t("passo.para", { nome: p.conquista })) + "</em></span>" : "");
+    const acoes = document.createElement("div");
+    acoes.className = "passo-item-acoes";
+    const botao = (texto, fn) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = texto;
+      b.addEventListener("click", fn);
+      acoes.appendChild(b);
+    };
+    if (p.marcar) botao(t("passo.feito"), p.marcar);
+    if (p.abrir) botao(t("passo.detalhes"), () => { document.getElementById("passoJanela").close(); p.abrir(); });
+    if (acoes.children.length) el.appendChild(acoes);
+    caixa.appendChild(el);
+  });
+}
+
+function abrirPassos(id, botao) {
+  const j = document.getElementById("passoJanela");
+  if (!j) return;
+  if (!j.dataset.ligada) j.addEventListener("close", () => { passoAberto = null; });
+  ligarJanela(j, botao);
+  passoAberto = id;
+  listarPassos();
+  abrirJanela(j, botao);
+}
+
+/* ------------------------------------------------------------ Sekiro */
+
+/** O que falta das conquistas, na ordem de uma jornada; nas coleções, o próximo item que falta. */
+function passosSekiro() {
+  const c = temSync() && sync.achievements;
+  if (!c || !Array.isArray(c.lista) || !passosDados) return null;
+  const feita = new Set(c.lista.filter((a) => a.conquistada).map((a) => a.nome));
+  const abrir = () => { const b = document.getElementById("anelHead"); if (b) b.click(); };
+  return passosDados.sekiro.filter((p) => !p.ultima && !feita.has(p.c)).map((p) => {
+    const passo = { id: p.c, nome: p.c, conquista: p.c, onde: p.onde, como: p.como, abrir };
+    const falta = p.lista && Array.isArray(sync[p.lista]) ? sync[p.lista].find((x) => !(x.collected || x.defeated)) : null;
+    if (falta) {
+      passo.nome = p.item ? p.item + ": " + falta.label : falta.label;
+      passo.onde = falta.area || p.onde;
+      if (falta.where) passo.como = falta.where;
+    }
+    return passo;
+  });
+}
+function renderPassoSekiro() {
+  if (vistaAtual() !== "jogo" || naPaginaEr() || naPaginaKz() || naPaginaLp()) return;
+  if (!passosDados) passosCarregar().then((j) => { if (j) renderPassoSekiro(); });
+  desenharPasso("passoSk", passosSekiro());
+}
+
+/* ------------------------------------------------------------ Elden Ring */
+
+/** Chefes, itens lendários e finais que faltam, na ordem das regiões. O que o save não prova é marcado pelo jogador. */
+function passosElden() {
+  const s = erTem();
+  if (!s || !passosDados) return null;
+  const marcas = marcasDoJogo("eldenring").conj;
+  const feito = (p) => (p.tem ? s[p.tem[0]].has(p.tem[1]) : marcas.has("passos:" + p.id) || (p.depois || []).some((f) => s.flags.has(f)));
+  const perdido = (p) => !!p.perde && s.flags.has(p.perde);
+  const faltam = passosDados.eldenring.filter((p) => !p.ultima && !feito(p));
+  // Na frente, um passo que o save confirma sozinho.
+  const lidos = faltam.filter((p) => p.tem && !perdido(p));
+  const ordem = [...new Set([...lidos.slice(0, 1), ...faltam.filter((p) => !perdido(p)), ...faltam])];
+  return ordem.map((p) => ({
+    id: p.id, nome: p.n || p.c, conquista: p.c, onde: p.onde, como: p.como, ng: perdido(p),
+    marcar: !p.tem && podeMarcar("eldenring") ? () => marcar("eldenring", "passos:" + p.id, renderPassoElden) : null,
+    abrir: p.abrir ? () => erAbrir(p.abrir[0], p.abrir[1]) : null,
+  }));
+}
+function renderPassoElden() {
+  if (!naPaginaEr()) return;
+  if (!passosDados) passosCarregar().then((j) => { if (j) renderPassoElden(); });
+  lerMarcas("eldenring", renderPassoElden);
+  desenharPasso("passoEr", passosElden());
+}
+
+/* ------------------------------------------------------------ Khazan */
+
+/** A missão seguinte, as bônus já liberadas, o que ficou nas missões feitas e as conquistas avulsas. */
+function passosKhazan() {
+  const d = kzDados;
+  if (!d) return null;
+  const conquista = (id) => (id && d.conquistas.find((c) => c.id === id)) || null;
+  const daMissao = (m) => conquista(m.conquista) || (m.chefes || []).map((c) => d.chefes.find((x) => x.id === c)).map((c) => c && conquista(c.conquista)).find(Boolean) || null;
+  const passo = (bloco, r, o) => Object.assign({
+    id: bloco + ":" + r.id, nome: r.n, conquista: r.n, onde: "", como: r.como || r.d,
+    marcar: kzPodeMarcar() ? () => kzMarcar(bloco + ":" + r.id) : null, abrir: () => kzAbrir(bloco, bloco + ":" + r.id),
+  }, o);
+  const missao = (bloco) => (m) => {
+    const c = daMissao(m);
+    return passo(bloco, m, { conquista: c ? c.n : "", onde: m.area || m.regiao, como: c ? c.como || c.d : m.d });
+  };
+  const campanha = d.missoes.slice().sort((a, b) => a.ordem - b.ordem).filter((m) => !kzFeito("missoes:" + m.id)).map(missao("missoes"));
+  const bonus = d.secundarias.filter((m) => !kzFeito("secundarias:" + m.id) && conquista(m.conquista));
+  const liberada = (m) => !m.desbloqueia || !m.desbloqueia.apos || kzFeito("missoes:" + m.desbloqueia.apos) || kzFeito("secundarias:" + m.desbloqueia.apos);
+  const dourada = kzColecao("golden-collection");
+  const dourados = (dourada.itens || []).filter((i) => !kzFeito("dourados:" + i.id) && i.onde && kzFeito(kzBlocoDaMissao(i.onde) + ":" + i.onde))
+    .map((i) => { const m = kzMissao(i.onde), c = conquista(dourada.conquista); return passo("dourados", i, { conquista: c ? c.n : "", onde: m ? m.n : "", como: dourada.d }); });
+  // Conquistas já cobertas por uma missão, um chefe ou um final não se repetem.
+  const cobertas = new Set([...d.missoes, ...d.secundarias, ...d.chefes].map((x) => x.conquista).filter(Boolean));
+  const soltas = d.conquistas.filter((c) => !kzFeito("conquistas:" + c.id) && !cobertas.has(c.id));
+  const cedo = ["combate", "crevice", "progresso"];
+  const rapidas = soltas.filter((c) => cedo.includes(c.categoria)).map((c) => passo("conquistas", c));
+  const resto = soltas.filter((c) => !cedo.includes(c.categoria)).map((c) => passo("conquistas", c));
+  return [
+    ...campanha.slice(0, 1), ...bonus.filter(liberada).map(missao("secundarias")), ...dourados, ...rapidas,
+    ...campanha.slice(1), ...bonus.filter((m) => !liberada(m)).map(missao("secundarias")), ...resto,
+  ];
+}
+
+/* ============================================================ Lies of P
+   Página do Lies of P. O liesofp.json traz do save os itens reconhecidos e a
+   Humanidade, e da Steam as conquistas e o tempo. O que o save não prova é
+   marcado pelo jogador (rota /marcas). */
+const CHAVE_LP = "steam-1627720";
+const LP_GRUPOS = [
+  ["jornada", ["chefes", "finais", "historias"]],
+  ["arsenal", ["armas", "especiais", "legiao"]],
+  ["hotel", ["discos", "gestos", "vasos", "santuarios"]],
+  ["overture", ["dlc-armas", "dlc-gestos", "dlc-discos", "dlc-chefes"]],
+];
+const LP_NOMES = { legiao: "Legion Arms", vasos: "Cryptic Vessels", santuarios: "Trinity Sanctums", hotel: "Hotel Krat", overture: "Overture" };
+const LP_ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
+const LP_NG = "ciclo:ng-mais";
+// Capítulo a partir do qual a expansão fica acessível.
+const LP_OVERTURE = 9;
+let lpDados = null;
+let lpPedido = null;
+let lpSync = null;
+let lpConsulta = 0;
+let lpCarimbo = "";
+const lpJ = { bloco: null, filtro: "todos", busca: "", pagina: 0, sel: null, folhas: 1, porFolha: 12, detPag: 0, detFolhas: 1 };
+
+function naPaginaLp() { return jogoAtual() === CHAVE_LP; }
+function listaTemLp() {
+  const l = listaDeJogos();
+  return !!(l && l.some((g) => g.chave === CHAVE_LP));
+}
+
+function lpCarregar() {
+  if (lpDados) return Promise.resolve(lpDados);
+  if (lpPedido) return lpPedido;
+  if (typeof fetch !== "function") return Promise.resolve(null);
+  lpPedido = fetch("app/liesofp/dados.json")
+    .then((r) => (r && r.ok ? r.json() : null))
+    .then((j) => (j && j.formato === 1 ? j : null))
+    .catch(() => null)
+    .then((j) => { lpPedido = null; if (j) lpDados = j; return j; });
+  return lpPedido;
+}
+
+async function lpLer() {
+  if (NO_NAVEGADOR || typeof fetch !== "function") return;
+  lpConsulta = Date.now();
+  let j = null;
+  try {
+    const r = await fetch("liesofp.json?t=" + Date.now(), { cache: "no-store" });
+    j = await r.json();
+  } catch (e) {
+    j = null;
+  }
+  if (j && j.jogo === "liesofp") lpAplicar(j);
+  else if (j && j.ok === false) lpAplicar({ jogo: "liesofp", ok: false, error: j.error || "not-generated-yet" });
+  // Serviço fora do ar: a última leitura fica, marcada como antiga.
+  else if (!j && lpSync && lpSync.ok && !lpSync.stale) lpAplicar(Object.assign({}, lpSync, { stale: { copia: true } }));
+}
+function lpAplicar(j) {
+  const c = JSON.stringify([j.ok, j.generatedAt, j.error, !!j.stale]);
+  if (c === lpCarimbo) return;
+  lpCarimbo = c;
+  lpSync = j;
+  renderLp();
+  renderSyncLine();
+  if (vistaAtual() === "hub") renderHub();
+}
+
+/* ------------------------------------------------------------ progresso */
+
+function lpMarcas() { return marcasDoJogo("liesofp").conj; }
+function lpNoNg() { return lpMarcas().has(LP_NG); }
+function lpCodigos() { return new Set((lpSync && lpSync.ok && lpSync.codigos) || []); }
+/** Chaves das conquistas da Steam; nulo sem a Steam. */
+function lpSteam() {
+  const c = lpSync && lpSync.conquistas;
+  return c && Array.isArray(c.lista) ? new Map(c.lista.map((a) => [a.chave, a.em])) : null;
+}
+function lpLista(b) { return b === "conquistas" ? lpDados.conquistas : lpDados.listas[b] || []; }
+function lpConquista(id) { return lpDados.conquistas.find((c) => c.id === id) || null; }
+
+/** O estado de tudo de uma vez: { "<bloco>:<id>": "save" | "steam" | "marca" }, mais o capítulo atual. */
+function lpEstado() {
+  const codigos = lpCodigos(), steam = lpSteam(), marcas = lpMarcas();
+  const feitos = new Map();
+  const por = (b, r) => {
+    if (r.codigo && [].concat(r.codigo).some((c) => codigos.has(c))) return "save";
+    const c = r.conquista && lpConquista(r.conquista);
+    if (c && steam && steam.has(c.chave)) return "steam";
+    return marcas.has(b + ":" + r.id) ? "marca" : null;
+  };
+  for (const b of Object.keys(lpDados.listas)) {
+    for (const r of lpDados.listas[b]) { const e = por(b, r); if (e) feitos.set(b + ":" + r.id, e); }
+  }
+  // Uma arma especial prova o chefe que dá o ergo dela.
+  for (const w of lpDados.listas.especiais) {
+    if (w.chefe && feitos.get("especiais:" + w.id) === "save" && !feitos.has("chefes:" + w.chefe)) feitos.set("chefes:" + w.chefe, "save");
+  }
+  let capitulo = 1;
+  if (!lpNoNg()) {
+    for (const c of lpDados.listas.chefes) if (c.tipo === "principal" && feitos.has("chefes:" + c.id)) capitulo = Math.max(capitulo, c.cap + 1);
+    for (const b of ["armas", "legiao", "vasos", "gestos"]) for (const r of lpDados.listas[b]) if (feitos.get(b + ":" + r.id) === "save") capitulo = Math.max(capitulo, r.cap);
+    capitulo = Math.min(11, capitulo);
+    // Os chefes principais dos capítulos anteriores ficaram para trás.
+    for (const c of lpDados.listas.chefes) if (c.tipo === "principal" && c.cap < capitulo && !feitos.has("chefes:" + c.id)) feitos.set("chefes:" + c.id, "save");
+  }
+  for (const c of lpDados.listas.capitulos) if (c.cap < capitulo || (c.cap === 11 && feitos.has("chefes:nameless-puppet"))) feitos.set("capitulos:" + c.id, "save");
+  for (const c of lpDados.conquistas) {
+    const k = "conquistas:" + c.id;
+    if (steam) { if (steam.has(c.chave)) feitos.set(k, "steam"); }
+    else if (marcas.has(k)) feitos.set(k, "marca");
+  }
+  return { feitos, capitulo, steam };
+}
+
+/** Só o que nem o save nem a Steam respondem aceita a marca do jogador. */
+function lpMarcavel(e, b, r) {
+  if (!podeMarcar("liesofp") || b === "capitulos") return false;
+  if (b === "conquistas") return !e.steam;
+  const de = e.feitos.get(b + ":" + r.id);
+  return !de || de === "marca";
+}
+function lpMarcar(chave) { marcar("liesofp", chave, renderLp); }
+
+/* ------------------------------------------------------------ próximo passo */
+
+/** Monta a rota da platina: o que se perde neste capítulo, o que ficou para trás, o chefe da vez e o resto. */
+function lpPassos(e) {
+  const ng = lpNoNg(), cap = e.capitulo;
+  const pendente = (id) => { const c = id && lpConquista(id); return c && !e.feitos.has("conquistas:" + c.id) ? c : null; };
+  const passos = [];
+  const por = (b, r, c, peso, soNg) => passos.push({
+    peso, id: b + ":" + r.id, nome: r.n, conquista: c.n, onde: r.onde || "", como: r.como || (b.indexOf("chefes") >= 0 ? c.como : r.d), ng: !!soNg,
+    marcar: lpMarcavel(e, b, r) ? () => lpMarcar(b + ":" + r.id) : null,
+    abrir: () => lpAbrir(b, b + ":" + r.id),
+  });
+  const peso = (r, chefe) => {
+    if (r.dlc) return [(cap >= LP_OVERTURE || ng ? 500 : 800) + r.cap * 10 + (chefe ? 9 : 0) + (r.ng && !ng ? 200 : 0), r.ng && !ng];
+    if (!ng && (r.ng || (r.ate && r.ate < cap))) return [700 + r.cap, true];
+    if (!ng && r.ate === cap && r.cap <= cap) return [r.cap, false];
+    if (r.cap < cap) return [100 + r.cap, false];
+    if (r.cap === cap) return [chefe ? 200 : 120, false];
+    return [300 + r.cap * 5 + (chefe ? 4 : 0), false];
+  };
+  const cobertas = new Set();
+  for (const b of Object.keys(lpDados.listas)) {
+    if (b === "capitulos") continue;
+    for (const r of lpDados.listas[b]) {
+      if (r.conquista) cobertas.add(r.conquista);
+      const c = pendente(r.conquista);
+      if (!c || e.feitos.has(b + ":" + r.id)) continue;
+      const [p, soNg] = b === "finais" ? [400 + r.ordem, r.id === "free-from-the-puppet-string" && !!(lpSync && lpSync.pazDeSophia)] : peso(r, b.indexOf("chefes") >= 0);
+      por(b, r, c, p, soNg);
+    }
+  }
+  for (const c of lpDados.conquistas) {
+    if (e.feitos.has("conquistas:" + c.id)) continue;
+    const semItem = cobertas.has(c.id) && !passos.some((p) => p.conquista === c.n);
+    if (cobertas.has(c.id) && !semItem) continue;
+    const [p, soNg] = c.categoria === "final" && !c.dlc ? [410, false] : peso(c, false);
+    // As mais comuns primeiro, dentro do mesmo capítulo.
+    por("conquistas", c, c, p + (100 - (c.raridade || 0)) / 200, soNg);
+  }
+  passos.sort((a, b) => a.peso - b.peso);
+  // Os seguintes à mostra servem a conquistas diferentes.
+  const vistos = new Set(), frente = [];
+  for (const p of passos) { if (frente.length === 3) break; if (!vistos.has(p.conquista)) { vistos.add(p.conquista); frente.push(p); } }
+  return [...frente, ...passos.filter((p) => !frente.includes(p))];
+}
+
+/* ------------------------------------------------------------ página */
+
+function lpNomeBloco(b) {
+  if (LP_NOMES[b]) return LP_NOMES[b];
+  if (b === "chefes" || b === "dlc-chefes") return t("er.bloco.chefes");
+  if (b === "finais") return t("er.bloco.finais");
+  if (b === "armas" || b === "dlc-armas") return t("er.bloco.armas");
+  if (b === "conquistas") return t("lp.conquistas");
+  return t("lp.bloco." + b.replace("dlc-", ""));
+}
+
+function lpMontar() {
+  const caixa = document.getElementById("lpGrupos");
+  if (!caixa || caixa.dataset.montado) return;
+  caixa.dataset.montado = "1";
+  for (const [grupo, blocos] of LP_GRUPOS) {
+    const sec = document.createElement("section");
+    sec.className = "lp-grupo";
+    sec.innerHTML = '<h2 class="lp-grupo-titulo" data-lp-grupo="' + grupo + '"' + (LP_NOMES[grupo] ? ' translate="no"' : "") + '></h2><div class="lp-blocos"></div>';
+    for (const b of blocos) {
+      const bt = document.createElement("button");
+      bt.type = "button";
+      bt.className = "lp-bloco";
+      bt.dataset.lp = b;
+      bt.setAttribute("aria-haspopup", "dialog");
+      bt.setAttribute("aria-expanded", "false");
+      bt.innerHTML = '<span class="lp-bloco-nome"></span><span class="lp-bloco-num"></span><i><b></b></i>';
+      bt.addEventListener("click", () => lpAbrir(b, null, bt));
+      sec.querySelector(".lp-blocos").appendChild(bt);
+    }
+    caixa.appendChild(sec);
+  }
+  const caps = document.getElementById("lpCaps");
+  LP_ROMANOS.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "lp-cap";
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("translate", "no");
+    b.innerHTML = "<b>" + r + "</b><span></span>";
+    b.addEventListener("click", () => lpAbrir("capitulos", "capitulos:capitulo-" + (i + 1), b));
+    caps.appendChild(b);
+  });
+  const relogio = document.getElementById("lpRelogio");
+  relogio.addEventListener("click", () => lpAbrir("conquistas", null, relogio));
+  document.getElementById("lpCiclo").addEventListener("click", () => lpMarcar(LP_NG));
+}
+
+/** Uma marca por conquista em volta do mostrador; as da expansão fecham a volta, em azul. */
+function lpMostrador(e) {
+  const g = document.getElementById("lpMarcas");
+  const feita = (c) => e.feitos.has("conquistas:" + c.id);
+  const base = lpDados.conquistas.filter((c) => !c.dlc), dlc = lpDados.conquistas.filter((c) => c.dlc);
+  const ordem = [...base, ...dlc].map((c) => ({ dlc: !!c.dlc, sim: feita(c) }));
+  // Dentro de cada parte, as obtidas primeiro.
+  ordem.sort((a, b) => a.dlc - b.dlc || b.sim - a.sim);
+  g.innerHTML = ordem.map((m, i) => {
+    const a = (i / ordem.length) * 2 * Math.PI - Math.PI / 2;
+    const x = (r) => (60 + r * Math.cos(a)).toFixed(2), y = (r) => (69 + r * Math.sin(a)).toFixed(2);
+    return '<line class="lp-marca' + (m.dlc ? " dlc" : "") + (m.sim ? " sim" : "") + '" x1="' + x(45) + '" y1="' + y(45) + '" x2="' + x(53) + '" y2="' + y(53) + '"/>';
+  }).join("");
+}
+
+function lpLegenda() {
+  const s = lpSync;
+  if (!s) return t("er.estado.semLeitura");
+  if (s.ok && s.stale) return t("er.estado.antigo");
+  if (s.ok) return t("er.estado.lido", { slot: s.fonte && typeof s.fonte.slot === "number" ? s.fonte.slot : "?" });
+  return t(s.error === "no-save-found" ? "lp.semSave" : "er.estado.semLeitura");
+}
+
+function renderLp() {
+  if (typeof document === "undefined") return;
+  const sec = document.getElementById("lp");
+  if (!sec) return;
+  sec.hidden = !naPaginaLp();
+  if (sec.hidden) return;
+  lpMontar();
+  if (Date.now() - lpConsulta > 4000) lpLer();
+  lerMarcas("liesofp", renderLp);
+  document.getElementById("lpSub").textContent = lpLegenda();
+  if (!lpDados) { lpCarregar().then((j) => { if (j) renderLp(); }); return; }
+  const e = lpEstado();
+  const n = lpDados.conquistas.filter((c) => e.feitos.has("conquistas:" + c.id)).length;
+  const total = lpDados.conquistas.length;
+  document.getElementById("lpPct").textContent = Math.floor((100 * n) / total) + "%";
+  document.getElementById("lpNariz").style.transform = "scaleX(" + (n / total).toFixed(4) + ")";
+  document.getElementById("lpConqNum").textContent = decimal(n, 0);
+  document.getElementById("lpConqDe").textContent = "/ " + decimal(total, 0);
+  lpMostrador(e);
+  document.getElementById("lpCapitulo").textContent = LP_ROMANOS[e.capitulo - 1];
+  const s = lpSync || {};
+  document.getElementById("lpHumanidade").textContent = typeof s.humanidade === "number" ? decimal(s.humanidade, 0) : "—";
+  document.getElementById("lpTempo").textContent = typeof s.horas === "number" ? decimal(s.horas, s.horas < 100 ? 1 : 0) + " h" : "—";
+  const ciclo = document.getElementById("lpCiclo");
+  ciclo.setAttribute("aria-pressed", lpNoNg() ? "true" : "false");
+  ciclo.disabled = !podeMarcar("liesofp");
+  ciclo.title = t("lp.ciclo");
+  desenharPasso("passoLp", lpPassos(e));
+  document.querySelectorAll(".lp-cap").forEach((b, i) => {
+    const c = lpDados.listas.capitulos[i];
+    const feito = e.feitos.has("capitulos:" + c.id);
+    b.classList.toggle("feito", feito);
+    b.classList.toggle("atual", !feito && c.cap === e.capitulo);
+    b.querySelector("span").textContent = c.n;
+    b.title = c.n;
+  });
+  for (const h of document.querySelectorAll(".lp-grupo-titulo")) h.textContent = LP_NOMES[h.dataset.lpGrupo] || t("lp.grupo." + h.dataset.lpGrupo);
+  for (const bt of document.querySelectorAll(".lp-bloco")) {
+    const b = bt.dataset.lp, l = lpLista(b);
+    const tem = l.filter((r) => e.feitos.has(b + ":" + r.id)).length;
+    bt.classList.toggle("cheio", tem === l.length);
+    bt.querySelector(".lp-bloco-nome").textContent = lpNomeBloco(b);
+    bt.querySelector(".lp-bloco-num").textContent = decimal(tem, 0) + " / " + decimal(l.length, 0);
+    bt.querySelector("i > b").style.width = (100 * tem) / l.length + "%";
+  }
+  const j = document.getElementById("lpJanela");
+  if (j.open && lpJ.bloco) { lpFerramentas(); lpDesenharLista(e); lpDesenharDetalhe(e, true); }
+}
+
+/* ------------------------------------------------------------ janela */
+
+function lpSub(b, r) {
+  if (b === "conquistas") return typeof r.raridade === "number" ? decimal(r.raridade, 1) + "%" : "";
+  if (b === "capitulos") return "";
+  return r.onde || "";
+}
+function lpFerramentas() {
+  document.getElementById("lpJanelaTitulo").textContent = lpJ.bloco === "capitulos" ? t("lp.bloco.capitulos") : lpNomeBloco(lpJ.bloco) + (lpJ.bloco.indexOf("dlc-") === 0 ? " · Overture" : "");
+  const chips = document.getElementById("lpChips");
+  chips.innerHTML = "";
+  for (const id of ["todos", "feitos", "faltam"]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "kz-chip";
+    b.textContent = t("kz.filtro." + id);
+    b.setAttribute("aria-pressed", lpJ.filtro === id ? "true" : "false");
+    b.addEventListener("click", () => { lpJ.filtro = id; lpJ.pagina = 0; lpFerramentas(); lpDesenharLista(lpEstado()); });
+    chips.appendChild(b);
+  }
+}
+function lpLinhas(e) {
+  const q = erSemAcento(lpJ.busca.trim()), b = lpJ.bloco;
+  return lpLista(b).filter((r) => (lpJ.filtro === "todos" || e.feitos.has(b + ":" + r.id) === (lpJ.filtro === "feitos")) &&
+    (!q || erSemAcento(r.n).indexOf(q) >= 0 || erSemAcento(lpSub(b, r)).indexOf(q) >= 0));
+}
+function lpDesenharLista(e) {
+  const ol = document.getElementById("lpLista"), b = lpJ.bloco;
+  const linhas = lpLinhas(e);
+  const altura = Number(ol.clientHeight) || 0;
+  lpJ.porFolha = altura > 0 ? Math.max(1, Math.floor((altura - 16) / (erRem() * 2.35 + 2))) : 12;
+  lpJ.folhas = Math.max(1, Math.ceil(linhas.length / lpJ.porFolha));
+  lpJ.pagina = Math.max(0, Math.min(lpJ.folhas - 1, lpJ.pagina));
+  ol.innerHTML = linhas.length ? "" : '<li class="kz-vazio">' + erEsc(t("er.vazio")) + "</li>";
+  for (const r of linhas.slice(lpJ.pagina * lpJ.porFolha, (lpJ.pagina + 1) * lpJ.porFolha)) {
+    const id = b + ":" + r.id, feito = e.feitos.has(id);
+    const li = document.createElement("li");
+    const bt = document.createElement("button");
+    bt.type = "button";
+    bt.className = "kz-linha" + (feito ? " feita" : "");
+    if (lpJ.sel === id) bt.setAttribute("aria-current", "true");
+    bt.innerHTML = '<i class="kz-feita' + (feito ? " sim" : "") + '"></i><span class="kz-linha-nome" translate="no">' + erEsc((b === "capitulos" ? LP_ROMANOS[r.cap - 1] + ". " : "") + r.n) +
+      '</span><span class="kz-linha-sub" translate="no">' + erEsc(lpSub(b, r)) + "</span>";
+    bt.addEventListener("click", () => { lpJ.sel = id; const x = lpEstado(); lpDesenharLista(x); lpDesenharDetalhe(x, false); });
+    li.appendChild(bt);
+    ol.appendChild(li);
+  }
+  const pag = document.getElementById("lpPaginas");
+  pag.hidden = lpJ.folhas < 2;
+  pag.querySelector(".folha-num").textContent = (lpJ.pagina + 1) + " / " + lpJ.folhas;
+  pag.querySelector(".folha-antes").disabled = lpJ.pagina === 0;
+  pag.querySelector(".folha-depois").disabled = lpJ.pagina >= lpJ.folhas - 1;
+  document.getElementById("lpJanela").classList.toggle("vendo-detalhe", lpJ.sel !== null && !naMesa());
+}
+function lpFolhear(d) {
+  const p = Math.max(0, Math.min(lpJ.folhas - 1, lpJ.pagina + d));
+  if (p === lpJ.pagina) return;
+  lpJ.pagina = p;
+  lpDesenharLista(lpEstado());
+}
+
+function lpDesenharDetalhe(e, manter) {
+  const caixa = document.getElementById("lpDetalhe"), b = lpJ.bloco;
+  caixa.innerHTML = "";
+  const r = lpLista(b).find((x) => b + ":" + x.id === lpJ.sel);
+  if (!r) { caixa.innerHTML = '<p class="kz-det-vazio">' + erEsc(t("er.det.escolha")) + "</p>"; return; }
+  const voltar = document.createElement("button");
+  voltar.type = "button";
+  voltar.className = "kz-bt kz-det-voltar";
+  voltar.textContent = "‹ " + t("er.det.voltar");
+  voltar.addEventListener("click", () => { lpJ.sel = null; const x = lpEstado(); lpDesenharLista(x); lpDesenharDetalhe(x, false); });
+  caixa.appendChild(voltar);
+  const c = document.createElement("div");
+  c.className = "kz-det-conteudo";
+  const de = e.feitos.get(lpJ.sel);
+  const cap = r.dlc ? "Overture" : r.cap ? t("lp.capitulo") + " " + LP_ROMANOS[r.cap - 1] : "";
+  c.innerHTML = '<h3 translate="no">' + erEsc(r.n) + '</h3><div class="kz-det-meta">' + [cap, b === "chefes" ? t("kz.chefe." + (r.tipo === "principal" ? "principal" : "secundario")) : "",
+    typeof r.raridade === "number" ? t("conq.raridade", { p: decimal(r.raridade, 1) }) : "",
+    de && de !== "marca" && b !== "capitulos" ? t("lp.origem." + de) : ""].filter(Boolean).map((x) => "<span>" + erEsc(x) + "</span>").join("") + "</div>";
+  caixa.appendChild(c);
+  const verbo = b.indexOf("chefes") >= 0 ? "derrotar" : b === "conquistas" ? "desbloquear" : b === "finais" || b === "historias" ? "concluir" : "obter";
+  const add = (titulo, conteudo) => { if (conteudo) c.appendChild(kzSecao(conteudo, titulo)); };
+  const elo = (bloco, x) => {
+    const bt = document.createElement("button");
+    bt.type = "button";
+    bt.className = "kz-elo" + (e.feitos.has(bloco + ":" + x.id) ? " feito" : "");
+    bt.setAttribute("translate", "no");
+    bt.textContent = x.n;
+    bt.addEventListener("click", () => lpAbrir(bloco, bloco + ":" + x.id));
+    return bt;
+  };
+  const elos = (l) => (l.length ? kzElos(l) : null);
+  if (lpMarcavel(e, b, r)) {
+    const bt = document.createElement("button");
+    bt.type = "button";
+    bt.className = "kz-marcar";
+    bt.setAttribute("aria-pressed", de ? "true" : "false");
+    bt.textContent = t((de ? "kz.feito." : "kz.marcar.") + verbo);
+    bt.addEventListener("click", () => lpMarcar(lpJ.sel));
+    c.appendChild(bt);
+  }
+  if (b === "capitulos") {
+    add(t("er.det.areas"), r.lugares.join(" · "));
+    for (const x of ["chefes", "armas", "legiao", "gestos", "discos", "vasos", "santuarios"]) add(lpNomeBloco(x), elos(lpLista(x).filter((y) => y.cap === r.cap && !y.ng).map((y) => elo(x, y))));
+  } else {
+    add(t("kz.det.sobre"), erTexto(r.d));
+    add(t("kz.det.onde"), r.onde);
+    add(t("kz.det.como"), erTexto(r.como));
+    if (r.ng) add(t("er.det.aviso"), t("lp.soNg"));
+    else if (r.ate) add(t("er.det.aviso"), r.dlc ? t("lp.perdeOverture") : t("lp.perde", { n: LP_ROMANOS[r.ate - 1] }));
+    add(t("kz.det.recompensa"), r.recompensa);
+    const conquista = b !== "conquistas" && lpConquista(r.conquista);
+    if (conquista) add(t("kz.det.conquista"), elos([elo("conquistas", conquista)]));
+    const ligados = [];
+    if (r.chefe) ligados.push(...lpLista("chefes").filter((x) => x.id === r.chefe).map((x) => elo("chefes", x)));
+    if (b === "chefes") ligados.push(...lpLista("especiais").filter((x) => x.chefe === r.id).map((x) => elo("especiais", x)));
+    if (b === "conquistas") for (const x of Object.keys(lpDados.listas)) ligados.push(...lpLista(x).filter((y) => y.conquista === r.id && !e.feitos.has(x + ":" + y.id)).map((y) => elo(x, y)));
+    add(t(b === "conquistas" ? "kz.filtro.faltam" : "kz.det.ligados"), elos(ligados));
+  }
+  lpPaginarDetalhe(manter);
+}
+
+/** O detalhe que não cabe vira páginas no computador; no celular ele rola. */
+function lpPaginarDetalhe(manter) {
+  const caixa = document.getElementById("lpDetalhe");
+  const c = caixa.querySelector(".kz-det-conteudo");
+  if (!c) return;
+  if (!manter) lpJ.detPag = 0;
+  c.style.maxHeight = "";
+  c.scrollTop = 0;
+  const alto = Number(c.clientHeight) || 0;
+  const quebras = naMesa() && alto > 0 && Number(c.scrollHeight) > alto + 1 ? erQuebras(c, alto) : [0];
+  lpJ.detFolhas = quebras.length;
+  lpJ.detPag = Math.max(0, Math.min(lpJ.detPag, quebras.length - 1));
+  const ini = quebras[lpJ.detPag];
+  if (quebras.length > 1) c.style.maxHeight = Math.max(1, Math.min(alto, (lpJ.detPag + 1 < quebras.length ? quebras[lpJ.detPag + 1] : ini + alto) - ini)) + "px";
+  c.scrollTop = ini;
+  let f = caixa.querySelector(".kz-det-folhas");
+  if (quebras.length < 2) { if (f) f.remove(); return; }
+  if (!f) {
+    f = document.createElement("div");
+    f.className = "kz-det-folhas";
+    f.innerHTML = '<button type="button" class="det-antes" aria-label="Previous">‹</button><span class="det-num"></span><button type="button" class="det-depois" aria-label="Next">›</button>';
+    f.querySelector(".det-antes").addEventListener("click", () => { lpJ.detPag--; lpPaginarDetalhe(true); });
+    f.querySelector(".det-depois").addEventListener("click", () => { lpJ.detPag++; lpPaginarDetalhe(true); });
+    caixa.appendChild(f);
+  }
+  f.querySelector(".det-num").textContent = (lpJ.detPag + 1) + " / " + quebras.length;
+  f.querySelector(".det-antes").disabled = lpJ.detPag === 0;
+  f.querySelector(".det-depois").disabled = lpJ.detPag >= quebras.length - 1;
+}
+
+function lpLigarJanela(j) {
+  if (j.dataset.lpLigada) return;
+  j.dataset.lpLigada = "1";
+  ligarJanela(j, null);
+  const pag = document.getElementById("lpPaginas");
+  pag.querySelector(".folha-antes").addEventListener("click", () => lpFolhear(-1));
+  pag.querySelector(".folha-depois").addEventListener("click", () => lpFolhear(1));
+  let ultima = 0;
+  j.addEventListener("wheel", (ev) => {
+    if (!naMesa()) return;
+    const noDetalhe = ev.target && ev.target.closest && ev.target.closest(".kz-detalhe");
+    if (noDetalhe ? lpJ.detFolhas < 2 : lpJ.folhas < 2) return;
+    ev.preventDefault();
+    const agora = Date.now();
+    if (agora - ultima < 350 || !ev.deltaY) return;
+    ultima = agora;
+    const d = ev.deltaY > 0 ? 1 : -1;
+    if (noDetalhe) { lpJ.detPag = Math.max(0, Math.min(lpJ.detFolhas - 1, lpJ.detPag + d)); lpPaginarDetalhe(true); } else lpFolhear(d);
+  }, { passive: false });
+  j.addEventListener("keydown", (ev) => {
+    if (ev.target && ev.target.tagName === "INPUT") return;
+    if (ev.key === "ArrowRight" || ev.key === "PageDown") { ev.preventDefault(); lpFolhear(1); }
+    else if (ev.key === "ArrowLeft" || ev.key === "PageUp") { ev.preventDefault(); lpFolhear(-1); }
+  });
+  const busca = document.getElementById("lpBusca");
+  let espera = null;
+  busca.addEventListener("input", () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => { lpJ.busca = busca.value || ""; lpJ.pagina = 0; lpDesenharLista(lpEstado()); }, 220);
+  });
+  j.addEventListener("close", () => { lpJ.sel = null; j.classList.remove("vendo-detalhe"); });
+}
+
+/** Abre a janela de um bloco; com `id`, já mostra o registro (elos entre blocos). */
+async function lpAbrir(bloco, id, botao) {
+  const j = document.getElementById("lpJanela");
+  if (!j || !(await lpCarregar())) return;
+  lpLigarJanela(j);
+  lpJ.bloco = bloco;
+  lpJ.sel = id || null;
+  lpJ.filtro = "todos"; lpJ.busca = ""; lpJ.pagina = 0;
+  document.getElementById("lpBusca").value = "";
+  if (!j.open) abrirJanela(j, botao || null);
+  lpFerramentas();
+  const e = lpEstado();
+  lpDesenharLista(e);
+  const k = lpLinhas(e).findIndex((r) => bloco + ":" + r.id === lpJ.sel);
+  if (k >= lpJ.porFolha) { lpJ.pagina = Math.floor(k / lpJ.porFolha); lpDesenharLista(e); }
+  lpDesenharDetalhe(e, false);
+}
+
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("resize", () => {
+    const j = typeof document !== "undefined" && document.getElementById("lpJanela");
+    if (j && j.open && lpJ.bloco && lpDados) { lpDesenharLista(lpEstado()); lpPaginarDetalhe(true); }
+  });
+}
+
 /* ============================================================ Khazan
    Página do The First Berserker: Khazan. O save do jogo ainda não tem leitura
    conferida, então o progresso é marcado pelo jogador. As marcas ficam no
@@ -12547,6 +13981,7 @@ function renderKz() {
     c.querySelector(".kz-coleta-num").textContent = m ? decimal(m.tem, 0) + " / " + decimal(m.total, 0) : "";
     c.querySelector(".kz-barra > b").style.width = pct(m);
   }
+  desenharPasso("passoKz", passosKhazan());
   for (const h of document.querySelectorAll(".kz-grupo-titulo")) h.textContent = t("kz.grupo." + h.dataset.kzGrupo);
   for (const bt of document.querySelectorAll(".kz-bloco")) {
     const b = bt.dataset.kz;
@@ -13070,10 +14505,12 @@ function render() {
   renderEstados();
   renderJogos();
   // Com a página do jogo visível, o conteúdo conta como visto.
-  if (vistaAtual() === "jogo" && !naPaginaEr() && !naPaginaKz()) marcarDesbloqueiosVistos();
+  if (vistaAtual() === "jogo" && !naPaginaEr() && !naPaginaKz() && !naPaginaLp()) marcarDesbloqueiosVistos();
   renderHub();
   renderEr();
   renderKz();
+  renderLp();
+  renderPassoSekiro();
   renderDeaths();
   renderTempo();
   renderBossKills();
@@ -13488,7 +14925,7 @@ function applyTheme(t) {
   botao.title = efetivo === "light" ? tr("tema.paraEscuro") : tr("tema.paraClaro");
   botao.setAttribute("aria-label", botao.title);
   const cor = document.querySelector('meta[name="theme-color"]');
-  if (cor) cor.setAttribute("content", naTelaDeJogos() ? (efetivo === "light" ? "#f2f3f9" : "#090b12") : naPaginaEr() ? (efetivo === "light" ? "#ebe3d1" : "#070605") : naPaginaKz() ? (efetivo === "light" ? "#e9e4da" : "#0c0b0d") : (efetivo === "light" ? "#ece4d3" : "#16130f"));
+  if (cor) cor.setAttribute("content", naTelaDeJogos() ? (efetivo === "light" ? "#f2f3f9" : "#090b12") : naPaginaEr() ? (efetivo === "light" ? "#ebe3d1" : "#070605") : naPaginaKz() ? (efetivo === "light" ? "#e9e4da" : "#0c0b0d") : naPaginaLp() ? (efetivo === "light" ? "#eae5da" : "#0a0d14") : (efetivo === "light" ? "#ece4d3" : "#16130f"));
 }
 let savedTheme = null;
 savedTheme = guardado(chaveDoTema());
@@ -13601,14 +15038,16 @@ if (NO_NAVEGADOR) {
   pollProgress();
   pedirJogos();
   erLer();
+  if (listaTemLp()) lpLer();
   // Sem lista na leitura (sem save), a lista avulsa se renova sozinha.
   setInterval(() => { if (!(temSync() && sync.jogosVigiados)) pedirJogos(); }, 15000);
 }
-// Elden Ring: a cada 5 s com a página dele aberta; na tela de jogos, a cada minuto.
+// Elden Ring e Lies of P: a cada 5 s com a página aberta; na tela de jogos, a cada minuto.
 setInterval(() => {
   if (document.hidden) return;
   if (NO_NAVEGADOR) { if (naPaginaEr()) erReler(); return; }
   if (naPaginaEr() || (vistaAtual() === "hub" && listaTemEr() && Date.now() - erConsulta > 60000)) erLer();
+  if (naPaginaLp() || (vistaAtual() === "hub" && listaTemLp() && Date.now() - lpConsulta > 60000)) lpLer();
 }, 5000);
 /* Sem escolha local, vale a guardada pelo serviço (outro navegador ou bandeja).
    No link público a rota não existe e o idioma do sistema continua valendo. */

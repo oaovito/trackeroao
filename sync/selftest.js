@@ -1986,7 +1986,7 @@ check('o Elden Ring é lido só pelo save, sem abrir o processo do jogo', () => 
   assert(/require\('\.\/elden'\)/.test(main) && /function syncElden/.test(main), 'o serviço não lê o Elden Ring');
   const serve = fs.readFileSync(path.join(__dirname, 'serve.js'), 'utf8');
   assert(/elden\\\.json/.test(serve), 'o servidor não entrega o elden.json');
-  assert(/\(progress\|elden\)\\\.json/.test(serve), 'sem elden.json, o servidor não responde em JSON');
+  assert(/\(progress\|elden\|liesofp\)\\\.json/.test(serve), 'sem elden.json, o servidor não responde em JSON');
   const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'jogos.json'), 'utf8'));
   const lista = j.lista || [];
   const er = lista.find((g) => g.chave === 'steam-1245620');
@@ -2184,6 +2184,156 @@ check('a página do Khazan tem os textos nos doze idiomas', () => {
   // Nomes do jogo ficam em inglês em todos os idiomas.
   for (const tabela of Object.values(I18N)) assert(tabela['kz.bloco.soulstones'] === 'Soulstones' && tabela['kz.bloco.dourados'] === 'Golden Collection', 'nome do jogo traduzido');
   return chaves.length + ' textos em ' + Object.keys(I18N).length + ' idiomas';
+});
+
+console.log('\n  === 27. Lies of P e próximo passo ===');
+const LP_DADOS = path.join(RAIZ_PROJETO, 'docs', 'app', 'liesofp', 'dados.json');
+
+/** Save GVAS mínimo, com os três trechos que o leitor consulta. */
+function saveLiesDeTeste(codigos, humanidade, cenas) {
+  const i32 = (n) => { const b = Buffer.alloc(4); b.writeInt32LE(n); return b; };
+  const texto = (t) => Buffer.concat([i32(t.length + 1), Buffer.from(t + '\0', 'latin1')]);
+  const prop = (nome, tipo, extra, valor) => Buffer.concat([texto(nome), texto(tipo), i32(valor.length), i32(0), ...extra, Buffer.alloc(1), valor]);
+  const estrutura = (nome, valor) => prop(nome, 'StructProperty', [texto('Trecho'), Buffer.alloc(16)], valor);
+  const nomes = (l) => Buffer.concat(l.map((c) => prop('FirstCodeName', 'NameProperty', [], texto(c))));
+  const fim = texto('None');
+  const cabeca = Buffer.concat([Buffer.from('GVAS'), i32(2), i32(522), Buffer.alloc(10), texto('++UE4+Release-4.27'), i32(3), i32(1), Buffer.alloc(20), texto('/Script/LOP.Save')]);
+  return Buffer.concat([
+    cabeca,
+    prop('Versao', 'IntProperty', [], i32(7)),
+    prop('Ativo', 'BoolProperty', [Buffer.from([1])], Buffer.alloc(0)),
+    estrutura('CharacterSaveData', Buffer.concat([nomes(codigos), prop('AcquisitionHumanity', 'IntProperty', [], i32(humanidade)), fim])),
+    estrutura('CinematicSaveData', Buffer.concat([nomes(cenas), fim])),
+    estrutura('ShopSaveData', Buffer.concat([nomes(['WP_PC_BLD_Dagger']), fim])),
+    fim, i32(0),
+  ]);
+}
+
+check('os dados do Lies of P se conferem: 53 conquistas e todos os elos', () => {
+  const d = JSON.parse(fs.readFileSync(LP_DADOS, 'utf8'));
+  assert(d.formato === 1 && d.conquistas.length === 53, 'conquistas: ' + d.conquistas.length);
+  assert(d.conquistas.filter((c) => c.dlc).length === 11, 'conquistas da expansão');
+  const ids = new Set(d.conquistas.map((c) => c.id));
+  assert(ids.size === 53 && new Set(d.conquistas.map((c) => c.chave)).size === 53, 'conquista repetida');
+  const chefes = new Set(d.listas.chefes.map((c) => c.id));
+  const codigos = [];
+  for (const [nome, l] of Object.entries(d.listas)) {
+    assert(new Set(l.map((x) => x.id)).size === l.length, 'id repetido em ' + nome);
+    for (const x of l) {
+      assert(!x.conquista || ids.has(x.conquista), nome + ': ' + x.id + ' cita a conquista ' + x.conquista);
+      assert(!x.chefe || chefes.has(x.chefe), nome + ': ' + x.id + ' cita o chefe ' + x.chefe);
+      if (x.como) assert(x.como.en && x.como.pt, nome + ': ' + x.id + ' sem texto');
+      if (x.codigo) codigos.push(...[].concat(x.codigo));
+    }
+  }
+  assert(new Set(codigos).size === codigos.length, 'código do save repetido entre itens');
+  for (const c of d.conquistas) assert(c.como.en && c.como.pt && c.d.en && c.d.pt, 'conquista sem texto: ' + c.id);
+  return Object.values(d.listas).reduce((n, l) => n + l.length, 0) + ' itens, ' + codigos.length + ' conferidos no save';
+});
+
+check('o save do Lies of P dá itens, Humanidade e a escolha de Sophia', () => {
+  const lies = require('./liesofp');
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'trackeroao-lp-'));
+  const antes = process.env.LIESOFP_SAVE;
+  try {
+    delete process.env.LIESOFP_SAVE;
+    const pasta = path.join(tmp, 'steamapps', 'common', 'Lies of P', 'LiesofP', 'Saved', 'SaveGames', '7656119' + '8000000001');
+    fs.mkdirSync(pasta, { recursive: true });
+    const velho = path.join(pasta, 'SaveData-1_Character_1.sav'), novo = path.join(pasta, 'SaveData-1_Character_2.sav');
+    fs.writeFileSync(velho, saveLiesDeTeste([], 1, []));
+    fs.utimesSync(velho, new Date(1e12), new Date(1e12));
+    fs.writeFileSync(novo, saveLiesDeTeste(['WP_PC_BLD_Saber', 'CH01_Boss_Ergo', 'Outra_Coisa'], 23, ['Sequence_Monastery_Sophia_Room']));
+    fs.writeFileSync(path.join(pasta, 'SaveData-1_Outro.sav'), 'x');
+    const file = lies.acharSave({ bibliotecas: [tmp], pastas: [] });
+    assert(file === novo, 'escolheu ' + file);
+    const r = lies.construir({ file, steam: path.join(tmp, 'sem-steam') });
+    assert(r.ok && r.fonte.slot === 1, JSON.stringify(r));
+    assert(r.codigos.join() === 'CH01_Boss_Ergo,WP_PC_BLD_Saber', 'itens: ' + r.codigos);
+    assert(r.humanidade === 23 && r.pazDeSophia === true, 'Humanidade ' + r.humanidade);
+    assert(!JSON.stringify(r).includes(tmp), 'o caminho do save vazou para o JSON');
+    fs.writeFileSync(novo, 'GVAS estragado, mas com tamanho para o cabeçalho');
+    const ruim = lies.construir({ file, steam: path.join(tmp, 'sem-steam') });
+    assert(ruim.ok === false && ruim.error === 'parse-failed', 'save ilegível: ' + JSON.stringify(ruim));
+    const nenhum = lies.construir({ file: null, steam: path.join(tmp, 'sem-steam') });
+    assert(nenhum.error === 'no-save-found', 'sem save: ' + JSON.stringify(nenhum));
+    const c = lies.completar({ conquistas: 1, horas: 1 }, { conquistas: null, horas: 9 }, { conquistas: 7, horas: 2 });
+    assert(c.conquistas === 7 && c.horas === 9, 'a leitura da Steam se perdeu: ' + JSON.stringify(c));
+  } finally {
+    if (antes !== undefined) process.env.LIESOFP_SAVE = antes;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  return 'arquivo mais recente do personagem, loja fora da conta, erro sem caminho';
+});
+
+check('as conquistas do Lies of P saem do cache da Steam pelo appId', () => {
+  const lies = require('./liesofp');
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'trackeroao-lps-'));
+  const s = (t) => Buffer.from(t + '\0');
+  const obj = (nome, ...filhos) => Buffer.concat([Buffer.from([0]), s(nome), ...filhos, Buffer.from([8])]);
+  const str = (nome, v) => Buffer.concat([Buffer.from([1]), s(nome), s(v)]);
+  const int = (nome, v) => { const b = Buffer.alloc(4); b.writeInt32LE(v); return Buffer.concat([Buffer.from([2]), s(nome), b]); };
+  try {
+    const stats = path.join(tmp, 'appcache', 'stats');
+    fs.mkdirSync(stats, { recursive: true });
+    const def = (i, chave) => obj(String(i), str('name', chave), obj('display', obj('name', str('english', chave))));
+    fs.writeFileSync(path.join(stats, 'UserGameStatsSchema_1627720.bin'), obj('1627720', obj('stats', obj('1', obj('bits', def(0, 'LOP_122'), def(1, 'LOP_119'))))));
+    fs.writeFileSync(path.join(stats, 'UserGameStats_77_1627720.bin'), obj('cache', obj('1', obj('AchievementTimes', int('1', 1700000000)))));
+    const r = lies.construir({ file: null, steam: tmp });
+    assert(r.conquistas && r.conquistas.total === 2 && r.conquistas.desbloqueadas === 1, JSON.stringify(r.conquistas));
+    assert(r.conquistas.lista[0].chave === 'LOP_119', 'chave: ' + JSON.stringify(r.conquistas.lista));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  return 'só as obtidas, com a chave interna, mesmo sem save';
+});
+
+check('o Lies of P está ligado de ponta a ponta, sem tocar na memória do jogo', () => {
+  for (const f of ['liesofp.js', 'gvas.js']) {
+    const fonte = fs.readFileSync(path.join(__dirname, f), 'utf8');
+    assert(!/require\(['"]\.\/(memoria|deathsmem|bosskills)['"]\)|mem\.ps1|ReadProcessMemory|OpenProcess/.test(fonte), f + ' toca na memória do jogo');
+  }
+  const ler = (...p) => fs.readFileSync(path.join(RAIZ_PROJETO, ...p), 'utf8');
+  const lp = JSON.parse(ler('sync', 'jogos.json')).lista.find((g) => g.chave === 'steam-1627720');
+  assert(lp && lp.leitura === 'completa' && lp.progresso === 'liesofp.json', 'fora do catálogo: ' + JSON.stringify(lp));
+  assert(/\[liesofp\.CHAVE\]: \{/.test(ler('sync', 'main.js')), 'o serviço não acompanha o Lies of P');
+  assert(/\|liesofp\\\.json\|/.test(ler('sync', 'serve.js')), 'o servidor não entrega o liesofp.json');
+  assert(/^\/liesofp\.json$/m.test(ler('.gitignore')), 'liesofp.json não está no .gitignore');
+  assert(/'liesofp\.json'/.test(ler('windows', 'instalador', 'desinstalar.ps1')), 'o desinstalador deixa o liesofp.json');
+  assert(/const CHAVE_LP = "steam-1627720";/.test(ler('trackeroao.html')), 'a página não conhece o Lies of P');
+  return 'catálogo, leitura, servidor, desinstalador e página';
+});
+
+check('o próximo passo cobre todas as conquistas do Sekiro e do Elden Ring', () => {
+  const p = JSON.parse(fs.readFileSync(path.join(RAIZ_PROJETO, 'docs', 'app', 'passos.json'), 'utf8'));
+  const sekiro = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'docs', 'progress.json'), 'utf8')).achievements.lista.map((a) => a.nome);
+  const passos = p.sekiro.map((x) => x.c);
+  assert(p.formato === 1 && passos.length === 34 && sekiro.every((n) => passos.includes(n)), 'Sekiro sem passo: ' + sekiro.filter((n) => !passos.includes(n)));
+  const er = p.eldenring;
+  assert(new Set(er.map((x) => x.c)).size === 42, 'Elden Ring cobre ' + new Set(er.map((x) => x.c)).size + ' conquistas');
+  assert(new Set(er.map((x) => x.id)).size === er.length, 'passo repetido');
+  const lidas = JSON.parse(fs.readFileSync(path.join(ER_DADOS, 'geral.json'), 'utf8')).leitura;
+  for (const x of er) if (x.tem && x.tem[0] === 'flags') assert(lidas.flags.includes(x.tem[1]), 'marca que o save não lê: ' + x.id);
+  for (const x of er) if (x.tem && x.tem[0] === 'bens') assert(lidas.bens.includes(x.tem[1]), 'item que o save não lê: ' + x.id);
+  for (const x of p.sekiro.concat(er)) assert(x.como.en && x.como.pt, 'passo sem texto: ' + x.c);
+  for (const jogo of ['eldenring', 'liesofp']) assert(Array.isArray(require('./marcas').ler(jogo, path.join(RAIZ_PROJETO, 'nada.json'))), jogo + ' sem marcas');
+  return p.sekiro.length + ' passos no Sekiro, ' + er.length + ' no Elden Ring';
+});
+
+check('a página do Lies of P e o próximo passo têm os textos nos doze idiomas', () => {
+  const html = fs.readFileSync(path.join(RAIZ_PROJETO, 'trackeroao.html'), 'utf8');
+  const ini = html.indexOf('const I18N = {');
+  const I18N = require('vm').runInNewContext('(' + html.slice(ini + 'const I18N = '.length, html.indexOf('\n};\n', ini) + 2) + ')');
+  const chaves = Object.keys(I18N.en).filter((k) => /^(lp|passo)\./.test(k));
+  assert(chaves.length === 25, 'textos: ' + chaves.length);
+  for (const [idioma, tabela] of Object.entries(I18N)) {
+    const faltam = chaves.filter((k) => !tabela[k]);
+    assert(!faltam.length, idioma + ' sem ' + faltam.join(', '));
+    assert(tabela['passo.para'].includes('{nome}') && tabela['lp.perde'].includes('{n}'), idioma + ' perdeu um campo do texto');
+  }
+  const usados = [...html.matchAll(/(?:t\(|data-i18n=)"((?:lp|passo)\.[\w.-]*\w)"/g)].map((m) => m[1]);
+  assert(usados.length > 15 && usados.every((k) => I18N.en[k]), 'texto usado e não definido: ' + usados.filter((k) => !I18N.en[k]));
+  for (const id of ['passoSk', 'passoEr', 'passoKz', 'passoLp']) assert(html.includes('id="' + id + '"') && html.includes('desenharPasso("' + id + '"'), 'sem próximo passo em ' + id);
+  return chaves.length + ' textos em 12 idiomas; a faixa nas quatro páginas';
 });
 
 /*

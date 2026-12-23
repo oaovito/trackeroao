@@ -47,10 +47,10 @@ function contasDisponiveis(steam) {
  * Lê Playtime e LastPlayed do bloco do app. O id aparece mais de uma vez no
  * arquivo; vale a ocorrência seguida dos campos de tempo.
  */
-function lerLocalConfig(arquivo) {
+function lerLocalConfig(arquivo, appId) {
   let txt;
   try { txt = fs.readFileSync(arquivo, 'utf8'); } catch (e) { return null; }
-  const alvo = `"${APP_ID}"`;
+  const alvo = `"${appId || APP_ID}"`;
   let i = -1;
   while ((i = txt.indexOf(alvo, i + 1)) !== -1) {
     const trecho = txt.slice(i, i + 400);
@@ -99,7 +99,7 @@ function tempoDeJogo(opts) {
 
   for (const conta of contas) {
     const arquivo = path.join(steam, 'userdata', String(conta), 'config', 'localconfig.vdf');
-    const r = lerLocalConfig(arquivo);
+    const r = lerLocalConfig(arquivo, o.appId);
     if (r && r.minutos > 0) {
       return {
         minutos: r.minutos,

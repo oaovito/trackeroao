@@ -21,6 +21,7 @@ const hibernar = require('./hibernar');
 const jogos = require('./jogos');
 const atualizar = require('./atualizar');
 const elden = require('./elden');
+const liesofp = require('./liesofp');
 
 // --------------------------------------------------------------------- log
 // Como tarefa agendada o processo roda oculto; o log espelha o console em arquivo.
@@ -448,10 +449,90 @@ function pararElden() {
   eldenTimer = null;
 }
 
-/** Jogos vigiados com leitor próprio, pela chave do catálogo. */
-function eElden(chave) {
-  return chave === 'steam-' + sl2.ELDEN.appId;
+// ----------------------------------------------------------- Lies of P
+/*
+ * Mesmo ritmo do Elden Ring. A Steam grava as conquistas alguns segundos
+ * depois de o jogo fechar, por isso há mais uma leitura nesse momento.
+ */
+const LIES_STEAM_MS = 20000;
+let liesHash = null;
+let liesUltima = 0;
+let watcherLies = null;
+let liesTimer = null;
+
+function lerJson(arquivo) {
+  try { return JSON.parse(fs.readFileSync(arquivo, 'utf8')); } catch (e) { return null; }
 }
+
+function syncLies(reason) {
+  liesUltima = Date.now();
+  const anterior = lerJson(liesofp.SAIDA);
+  const lido = liesofp.construir({ file: liesofp.acharSave() });
+  const r = liesofp.completar(parse.finalizeProgress(liesofp.SAIDA, lido, () => []), lido, anterior);
+  const hash = crypto.createHash('md5').update(JSON.stringify(r).replace(/"(generatedAt|desde)":"[^"]*"/g, '')).digest('hex');
+  if (hash === liesHash) return;
+  try {
+    parse.writeProgress(liesofp.SAIDA, r);
+  } catch (e) {
+    console.log('  [aviso] nao consegui gravar o liesofp.json: ' + e.message);
+    return;
+  }
+  liesHash = hash;
+  const stamp = new Date().toLocaleTimeString();
+  const c = r.conquistas ? `, ${r.conquistas.desbloqueadas}/${r.conquistas.total} conquistas` : '';
+  if (r.ok && !r.stale) console.log(`  [${stamp}] Lies of P, ${reason}: slot ${r.fonte.slot}, ${r.codigos.length} item(ns)${c}`);
+  else console.log(`  [${stamp}] Lies of P, ${reason}: ${(r.stale && r.stale.error) || r.message || r.error}${c}`);
+}
+
+function agendarLies(espera, reason) {
+  clearTimeout(liesTimer);
+  liesTimer = setTimeout(() => { liesTimer = null; syncLies(reason); }, espera);
+}
+
+function vigiarLies() {
+  if (watcherLies) return;
+  const file = liesofp.acharSave();
+  if (!file) {
+    console.log('  [watch] Lies of P aberto, mas não achei o save ainda');
+    return;
+  }
+  try {
+    watcherLies = fs.watch(path.dirname(file), { persistent: true }, (eventType, filename) => {
+      if (filename && !liesofp.ARQUIVO.test(path.basename(filename))) return;
+      agendarLies(Math.max(ELDEN_DEBOUNCE_MS, liesUltima + ELDEN_INTERVALO_MS - Date.now()), 'autosave');
+    });
+    watcherLies.on('error', () => pararLies());
+    console.log('  [watch] monitorando o save do Lies of P');
+  } catch (err) {
+    console.log(`  [watch] não consegui monitorar o Lies of P: ${err.message}`);
+    watcherLies = null;
+  }
+}
+
+function pararLies() {
+  clearTimeout(liesTimer);
+  liesTimer = null;
+  if (!watcherLies) return;
+  try {
+    watcherLies.close();
+  } catch (e) {
+    /* already gone */
+  }
+  watcherLies = null;
+}
+
+/** Jogos vigiados com leitor próprio, pela chave do catálogo. */
+const LEITORES = {
+  ['steam-' + sl2.ELDEN.appId]: { vigiar: vigiarElden, parar: pararElden, ler: syncElden },
+  [liesofp.CHAVE]: {
+    vigiar: vigiarLies,
+    parar: pararLies,
+    ler: (reason) => {
+      syncLies(reason);
+      if (reason === 'jogo fechado') agendarLies(LIES_STEAM_MS, 'conquistas');
+    },
+  },
+};
 
 // -------------------------------------------------------------- the watcher
 let watcher = null;
@@ -559,9 +640,10 @@ async function pollOnce() {
     if (!running) console.log('\n  >> jogo fechado - só o poll leve continua rodando');
     // Fecha a sessão do jogo anterior com uma última leitura.
     if (antes !== null) {
-      if (eElden(antes)) {
-        pararElden();
-        syncElden('jogo fechado');
+      const leitor = LEITORES[antes];
+      if (leitor) {
+        leitor.parar();
+        leitor.ler('jogo fechado');
       } else {
         stopWatching();
         syncNow('jogo fechado');
@@ -572,9 +654,10 @@ async function pollOnce() {
       if (g) jogos.marcarAberto(g.chave);
       console.log('\n  >> ' + nome + ' aberto - sincronização ativa');
       abrirBandeja(nome);
-      if (eElden(chave)) {
-        vigiarElden();
-        syncElden('jogo aberto');
+      const leitor = LEITORES[chave];
+      if (leitor) {
+        leitor.vigiar();
+        leitor.ler('jogo aberto');
       } else {
         startWatching();
         syncNow('jogo aberto');
@@ -741,6 +824,7 @@ async function run() {
   // Elden Ring: só relê se o save mudou desde a última leitura gravada.
   const saveElden = sl2.acharSave(sl2.ELDEN);
   if (saveElden && elden.precisaLer(saveElden)) syncElden('leitura inicial');
+  if (liesofp.acharSave()) syncLies('leitura inicial');
 
   // As duas portas atendem as mesmas ações locais.
   const acoes = {
@@ -842,4 +926,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { isGameRunning, jogoAberto, alvos, learnActiveSlot, syncNow, syncElden, vigiarRede, vigiarInstalacao };
+module.exports = { isGameRunning, jogoAberto, alvos, learnActiveSlot, syncNow, syncElden, syncLies, vigiarRede, vigiarInstalacao };
