@@ -2227,6 +2227,7 @@ check('os dados do Lies of P se conferem: 53 conquistas e todos os elos', () => 
     }
   }
   assert(new Set(codigos).size === codigos.length, 'código do save repetido entre itens');
+  for (const l of ['armas', 'especiais', 'legiao', 'discos', 'gestos', 'vasos', 'dlc-discos', 'dlc-gestos']) for (const y of d.listas[l]) assert(y.codigo, l + ': ' + y.id + ' não é lido do save');
   for (const c of d.conquistas) assert(c.como.en && c.como.pt && c.d.en && c.d.pt, 'conquista sem texto: ' + c.id);
   return Object.values(d.listas).reduce((n, l) => n + l.length, 0) + ' itens, ' + codigos.length + ' conferidos no save';
 });
@@ -2242,13 +2243,13 @@ check('o save do Lies of P dá itens, Humanidade e a escolha de Sophia', () => {
     const velho = path.join(pasta, 'SaveData-1_Character_1.sav'), novo = path.join(pasta, 'SaveData-1_Character_2.sav');
     fs.writeFileSync(velho, saveLiesDeTeste([], 1, []));
     fs.utimesSync(velho, new Date(1e12), new Date(1e12));
-    fs.writeFileSync(novo, saveLiesDeTeste(['WP_PC_BLD_Saber', 'CH01_Boss_Ergo', 'Outra_Coisa'], 23, ['Sequence_Monastery_Sophia_Room']));
+    fs.writeFileSync(novo, saveLiesDeTeste(['WP_PC_BLD_Saber', 'CH01_Boss_Ergo', 'Collection_Record_10_Normal', 'Outra_Coisa'], 23, ['Sequence_Monastery_Sophia_Room']));
     fs.writeFileSync(path.join(pasta, 'SaveData-1_Outro.sav'), 'x');
     const file = lies.acharSave({ bibliotecas: [tmp], pastas: [] });
     assert(file === novo, 'escolheu ' + file);
     const r = lies.construir({ file, steam: path.join(tmp, 'sem-steam') });
     assert(r.ok && r.fonte.slot === 1, JSON.stringify(r));
-    assert(r.codigos.join() === 'CH01_Boss_Ergo,WP_PC_BLD_Saber', 'itens: ' + r.codigos);
+    assert(r.codigos.join() === 'CH01_Boss_Ergo,Collection_Record_10_Normal,WP_PC_BLD_Saber', 'itens: ' + r.codigos);
     assert(r.humanidade === 23 && r.pazDeSophia === true, 'Humanidade ' + r.humanidade);
     assert(!JSON.stringify(r).includes(tmp), 'o caminho do save vazou para o JSON');
     fs.writeFileSync(novo, 'GVAS estragado, mas com tamanho para o cabeçalho');
@@ -2325,12 +2326,12 @@ check('a rota do Lies of P reconhece o New Game+ e explica cada passo', () => {
   const d = JSON.parse(fs.readFileSync(LP_DADOS, 'utf8'));
   const final = d.conquistas.find((c) => c.id === 'free-from-the-puppet-string').chave;
   const armas = d.listas.armas.filter((a) => a.codigo).map((a) => [].concat(a.codigo)[0]).slice(2);
-  const rota = (conquistas, marcas) => {
+  const rota = (conquistas, marcas, itens) => {
     const m = { conj: new Set(marcas) };
     const fonte = 'let lpDados = D, lpSync = S;' + corte('const LP_ROMANOS', 'let lpDados') + corte('function lpMarcas()', '/* ------------------------------------------------------------ página') +
       ';const e = lpEstado(); ({ ng: lpNoNg(), cap: e.capitulo, sem: e.semCapitulo, passos: lpPassos(e) })';
     return require('vm').runInNewContext(fonte, {
-      D: d, S: { ok: true, codigos: armas, conquistas: { lista: conquistas.map((chave) => ({ chave, em: null })) } },
+      D: d, S: { ok: true, codigos: armas.concat(itens || []), conquistas: { lista: conquistas.map((chave) => ({ chave, em: null })) } },
       marcasDoJogo: () => m, podeMarcar: () => true, marcar: () => {}, renderLp: () => {}, lpAbrir: () => {},
     });
   };
@@ -2339,6 +2340,12 @@ check('a rota do Lies of P reconhece o New Game+ e explica cada passo', () => {
   assert(auto.ng && auto.sem, 'final na Steam não indicou New Game+');
   assert(!corrigida.ng, 'a correção do jogador não valeu');
   assert(noCap.ng && noCap.cap === 7 && !noCap.sem, 'capítulo marcado: ' + noCap.cap);
+  // Sem código não há como provar pelo save: o passo precisa avisar.
+  const santuarios = rota([], []).passos.filter((p) => p.id.startsWith('santuarios:'));
+  assert(santuarios.length === 5 && santuarios.every((p) => p.porque[0] === 'marca'), 'santuário pendente sem avisar que o save não o guarda');
+  const comDisco = rota([], [], ['Collection_Record_10']);
+  assert(comDisco.ng && !comDisco.passos.some((p) => p.id === 'discos:proposal-flower-wolf-part-1-golden'), 'disco dourado do save não tirou o passo');
+  assert(comDisco.passos.some((p) => p.id === 'discos:proposal-flower-wolf-part-1'), 'o disco dourado marcou também o comum');
   const dourado = (r) => r.passos.find((p) => p.id === 'discos:quixotic-golden');
   assert(dourado(primeira).ng && !dourado(auto).ng && dourado(auto).porque[0] === 'ng', 'disco do New Game+ fora do lugar');
   assert(noCap.passos.find((p) => p.id === 'gestos:fear').porque[0] === 'atras', 'passo de capítulo anterior sem motivo');

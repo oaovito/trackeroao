@@ -327,19 +327,19 @@ da Steam e a indicação do que fazer a seguir. Os blocos são estes:
 
 O serviço lê somente o arquivo do save, na pasta do jogo ou em
 `%LOCALAPPDATA%\LiesofP`, e grava o resultado em `liesofp.json`: armas, armas
-especiais, Legion Arms, gestos, Cryptic Vessels, os ergos deixados pelos chefes,
-a Humanity e a escolha feita com Sophia. Cada autosave provoca nova leitura, no
-máximo uma a cada dez segundos. As conquistas e o tempo de jogo vêm do cache
+especiais, Legion Arms, discos, gestos, Cryptic Vessels, os ergos deixados pelos
+chefes, a Humanity e a escolha feita com Sophia. Cada autosave provoca nova
+leitura, no máximo uma a cada dez segundos. As conquistas e o tempo de jogo vêm do cache
 local da Steam, relido também alguns segundos depois de o jogo fechar. O
 capítulo é estimado pelos chefes e itens encontrados no save.
 
-Um final já obtido na Steam indica que a jornada está no New Game+, e a rota
-passa a contar com o que só existe nele, como os discos dourados. O botão New
-Game+ corrige a indicação quando necessário. Como o arsenal passa de uma jornada
+Um item que só existe no New Game+, presente no save, ou um final já obtido na
+Steam indica que a jornada está no New Game+, e a rota passa a contar com o que
+só existe nele, como os discos dourados. O botão New Game+ corrige a indicação quando necessário. Como o arsenal passa de uma jornada
 para a outra e deixa de revelar o capítulo, no New Game+ o capítulo atual é
 escolhido pelo jogador, ao abri-lo na linha dos capítulos.
 
-O que o save não comprova, como discos e santuários, pode ser marcado pelo
+O que o save não comprova, como os Trinity Sanctums, pode ser marcado pelo
 jogador; sem a Steam, também as conquistas. O visual parte da Belle Époque de
 Krat: azul-noite, latão e o azul do Ergo, com títulos em Bodoni. O nariz que sai
 do P do título cresce com as conquistas. Os dados de referência ficam em

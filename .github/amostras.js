@@ -60,8 +60,8 @@ function leituraElden() {
 function leituraLies() {
   const d = JSON.parse(fs.readFileSync(path.join(RAIZ, 'docs', 'app', 'liesofp', 'dados.json'), 'utf8'));
   const codigos = [];
-  for (const b of ['chefes', 'armas', 'especiais', 'legiao', 'gestos', 'vasos']) {
-    d.listas[b].filter((i) => i.codigo && i.cap < 7).forEach((i, n) => { if (b === 'chefes' || n % 5 !== 3) codigos.push([].concat(i.codigo)[0]); });
+  for (const b of ['chefes', 'armas', 'especiais', 'legiao', 'discos', 'gestos', 'vasos']) {
+    d.listas[b].filter((i) => i.codigo && !i.ng && i.cap < 7).forEach((i, n) => { if (b === 'chefes' || n % 5 !== 3) codigos.push([].concat(i.codigo)[0]); });
   }
   const feitas = d.conquistas.filter((c) => !c.dlc && c.cap < 7 && c.id !== 'bear-gold-coin-fruit');
   return {
@@ -71,7 +71,7 @@ function leituraLies() {
   };
 }
 const marcasDe = (jogo) => jogo === 'khazan' ? marcasKhazan()
-  : jogo === 'liesofp' ? ['discos:feel', 'discos:divine-service', 'santuarios:workshop-union-culvert', 'santuarios:st-frangelico-cathedral'] : ['passos:runa'];
+  : jogo === 'liesofp' ? ['santuarios:workshop-union-culvert', 'santuarios:st-frangelico-cathedral'] : ['passos:runa'];
 
 // O computador abre por 127.0.0.1; o celular, pelo endereço da rede.
 const PC = 'http://127.0.0.1:8777/';
