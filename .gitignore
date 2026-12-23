@@ -7,6 +7,8 @@
 /elden.json
 # Leitura do save do Lies of P.
 /liesofp.json
+# Leitura do save do Alice: Madness Returns.
+/alice.json
 # Estado dos contadores (com horários de jogo; refeitos se apagados).
 /deaths.json
 /deaths-mem.json

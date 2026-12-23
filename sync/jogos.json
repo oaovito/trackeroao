@@ -53,6 +53,14 @@
       "appId": "1627720",
       "leitura": "completa",
       "progresso": "liesofp.json"
+    },
+    {
+      "chave": "steam-19680",
+      "nome": "Alice: Madness Returns",
+      "processos": ["AliceMadnessReturns.exe"],
+      "appId": "19680",
+      "leitura": "completa",
+      "progresso": "alice.json"
     }
   ]
 }

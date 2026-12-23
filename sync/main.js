@@ -22,6 +22,7 @@ const jogos = require('./jogos');
 const atualizar = require('./atualizar');
 const elden = require('./elden');
 const liesofp = require('./liesofp');
+const alice = require('./alice');
 
 // --------------------------------------------------------------------- log
 // Como tarefa agendada o processo roda oculto; o log espelha o console em arquivo.
@@ -521,6 +522,63 @@ function pararLies() {
   watcherLies = null;
 }
 
+// ------------------------------------------- Alice: Madness Returns
+// Mesmo ritmo do Elden Ring. O jogo grava o perfil a cada checkpoint.
+let aliceHash = null;
+let aliceUltima = 0;
+let watcherAlice = null;
+let aliceTimer = null;
+
+function syncAlice(reason) {
+  aliceUltima = Date.now();
+  const r = parse.finalizeProgress(alice.SAIDA, alice.construir({ file: alice.acharSave() }), () => []);
+  const hash = crypto.createHash('md5').update(JSON.stringify(r).replace(/"(generatedAt|desde)":"[^"]*"/g, '')).digest('hex');
+  if (hash === aliceHash) return;
+  try {
+    parse.writeProgress(alice.SAIDA, r);
+  } catch (e) {
+    console.log('  [aviso] nao consegui gravar o alice.json: ' + e.message);
+    return;
+  }
+  aliceHash = hash;
+  const stamp = new Date().toLocaleTimeString();
+  if (r.ok && !r.stale) console.log(`  [${stamp}] Alice, ${reason}: ${r.lembrancas.length} lembrança(s), ${r.garrafas.length} garrafa(s), ${r.focinhos.length} focinho(s)`);
+  else console.log(`  [${stamp}] Alice, ${reason}: ${(r.stale && r.stale.error) || r.message || r.error}`);
+}
+
+function vigiarAlice() {
+  if (watcherAlice) return;
+  const file = alice.acharSave();
+  if (!file) {
+    console.log('  [watch] Alice aberto, mas não achei o save ainda');
+    return;
+  }
+  try {
+    watcherAlice = fs.watch(path.dirname(file), { persistent: true }, (eventType, filename) => {
+      if (filename && ![alice.ARQUIVO, alice.EXTRA].includes(path.basename(filename))) return;
+      clearTimeout(aliceTimer);
+      aliceTimer = setTimeout(() => { aliceTimer = null; syncAlice('autosave'); }, Math.max(ELDEN_DEBOUNCE_MS, aliceUltima + ELDEN_INTERVALO_MS - Date.now()));
+    });
+    watcherAlice.on('error', () => pararAlice());
+    console.log('  [watch] monitorando o save do Alice');
+  } catch (err) {
+    console.log(`  [watch] não consegui monitorar o Alice: ${err.message}`);
+    watcherAlice = null;
+  }
+}
+
+function pararAlice() {
+  clearTimeout(aliceTimer);
+  aliceTimer = null;
+  if (!watcherAlice) return;
+  try {
+    watcherAlice.close();
+  } catch (e) {
+    /* already gone */
+  }
+  watcherAlice = null;
+}
+
 /** Jogos vigiados com leitor próprio, pela chave do catálogo. */
 const LEITORES = {
   ['steam-' + sl2.ELDEN.appId]: { vigiar: vigiarElden, parar: pararElden, ler: syncElden },
@@ -532,6 +590,7 @@ const LEITORES = {
       if (reason === 'jogo fechado') agendarLies(LIES_STEAM_MS, 'conquistas');
     },
   },
+  [alice.CHAVE]: { vigiar: vigiarAlice, parar: pararAlice, ler: syncAlice },
 };
 
 // -------------------------------------------------------------- the watcher
@@ -825,6 +884,7 @@ async function run() {
   const saveElden = sl2.acharSave(sl2.ELDEN);
   if (saveElden && elden.precisaLer(saveElden)) syncElden('leitura inicial');
   if (liesofp.acharSave()) syncLies('leitura inicial');
+  if (alice.acharSave()) syncAlice('leitura inicial');
 
   // As duas portas atendem as mesmas ações locais.
   const acoes = {
@@ -926,4 +986,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { isGameRunning, jogoAberto, alvos, learnActiveSlot, syncNow, syncElden, syncLies, vigiarRede, vigiarInstalacao };
+module.exports = { isGameRunning, jogoAberto, alvos, learnActiveSlot, syncNow, syncElden, syncLies, syncAlice, vigiarRede, vigiarInstalacao };

@@ -1,7 +1,8 @@
 'use strict';
 /*
  * marcas.js - progresso marcado pelo jogador nas páginas de jogos sem leitura
- * do save (o Khazan) ou do que o save não prova (Elden Ring e Lies of P).
+ * do save (o Khazan) ou do que o save não prova (Elden Ring, Lies of P e
+ * Alice: Madness Returns).
  *
  * Gravado em marcas.json, na raiz da instalação, como { "<jogo>": [chaves] }.
  * A página só manda chaves curtas ("missoes:banished-hero"); nada do jogo nem
@@ -12,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ARQUIVO = path.join(__dirname, '..', 'marcas.json');
-const JOGOS = new Set(['khazan', 'eldenring', 'liesofp']);
+const JOGOS = new Set(['khazan', 'eldenring', 'liesofp', 'alice']);
 const CHAVE = /^[a-z][a-z-]{1,24}:[a-z0-9][a-z0-9-]{0,80}$/;
 const MAXIMO = 2000;
 

@@ -51,6 +51,10 @@ progresso de `docs/progress.json` e uma lista fixa de jogos populares.
 
 ![A rota da platina do Lies of P, com os passos que faltam em ordem](docs/amostras/computador/proximo-passo.png)
 
+![A página do Alice: Madness Returns, com o sorriso das conquistas, o próximo passo e uma carta por capítulo](docs/amostras/computador/alice.png)
+
+![A lista de lembranças do Alice: Madness Returns, com o detalhe da lembrança escolhida](docs/amostras/computador/alice-lista.png)
+
 ![A lista completa de jogos, dividida entre os que estão no computador e os que não estão](docs/amostras/computador/todos.png)
 
 ![A janela do código QR para levar o Trackeroao ao celular](docs/amostras/computador/qr.png)
@@ -59,7 +63,7 @@ No celular, as mesmas telas em pé:
 
 <img src="docs/amostras/celular/inicio.png" alt="A tela inicial no celular" width="240"> <img src="docs/amostras/celular/inicio-pequeno.png" alt="A tela inicial num celular de tela pequena" width="240"> <img src="docs/amostras/celular/todos.png" alt="A lista completa de jogos no celular" width="240">
 
-<img src="docs/amostras/celular/sekiro.png" alt="A página de progresso do Sekiro no celular" width="240"> <img src="docs/amostras/celular/eldenring.png" alt="A página do Elden Ring no celular" width="240"> <img src="docs/amostras/celular/khazan.png" alt="A página do Khazan no celular" width="240"> <img src="docs/amostras/celular/liesofp.png" alt="A página do Lies of P no celular" width="240">
+<img src="docs/amostras/celular/sekiro.png" alt="A página de progresso do Sekiro no celular" width="240"> <img src="docs/amostras/celular/eldenring.png" alt="A página do Elden Ring no celular" width="240"> <img src="docs/amostras/celular/khazan.png" alt="A página do Khazan no celular" width="240"> <img src="docs/amostras/celular/liesofp.png" alt="A página do Lies of P no celular" width="240"> <img src="docs/amostras/celular/alice.png" alt="A página do Alice: Madness Returns no celular" width="240">
 
 <img src="docs/amostras/celular/ios.png" alt="O passo a passo para instalar o aplicativo de iOS" width="240">
 
@@ -346,6 +350,39 @@ Krat: azul-noite, latão e o azul do Ergo, com títulos em Bodoni. O nariz que s
 do P do título cresce com as conquistas. Os dados de referência ficam em
 `docs/app/liesofp/dados.json`.
 
+## Alice: Madness Returns
+
+A página do Alice reúne o que o save informa e a rota até a platina. Os blocos
+são estes:
+
+- **Próximo passo:** o que fazer agora, com o lugar, o modo e a conquista a que
+  serve.
+- **Conquistas:** o sorriso do Cheshire Cat, com um dente aceso para cada uma das
+  44 já obtidas.
+- **Estado da jornada:** capítulo, dentes, tempo de jogo e a porcentagem que o
+  próprio jogo calcula.
+- **Capítulos:** seis cartas de baralho. A do capítulo atual fica destacada, e as
+  dos seguintes aparecem viradas; cada uma abre as áreas e o que falta nelas.
+- **Coletáveis:** as 94 lembranças, as 83 garrafas, os 59 focinhos e as 16 Radula
+  Rooms, na ordem em que surgem no caminho.
+- **Arsenal:** as quatro armas, com o nível e o custo em dentes de cada melhoria.
+
+O serviço lê somente o arquivo do save, em `Documentos\My Games\Alice Madness
+Returns\AliceGame\CheckPoint`, e grava o resultado em `alice.json`. Havendo mais
+de um perfil, vale o gravado por último. O arquivo não traz nomes de campo; por
+isso, a leitura só é aceita quando percorre o arquivo inteiro sem sobra.
+
+A versão de PC não tem conquistas na Steam. A página adota a lista dos consoles
+(44, além da platina) e confere no save as que ele comprova; as demais são
+marcadas pelo jogador. Quem usa o MadnessPatch tem também as conquistas que ele
+registra. O save identifica os coletáveis por códigos internos, e alguns pares
+vizinhos não puderam ser distinguidos com certeza; o detalhe de cada um deles traz
+esse aviso.
+
+O visual parte do próprio jogo: o papel envelhecido e o vermelho das cartas, o
+azul do vestido de Alice e títulos em IM Fell Double Pica, de feição vitoriana. Os
+dados de referência ficam em `docs/app/alice/dados.json`.
+
 ## Próximo passo
 
 Todas as páginas de jogo trazem uma faixa com o passo seguinte rumo à platina e
@@ -362,6 +399,7 @@ serve; nas coleções, também quanto já foi reunido.
 | ELDEN RING | chefes, graças e itens lendários lidos do save; finais e melhorias, marcados na página |
 | The First Berserker: Khazan | missões, chefes e conquistas marcados na página |
 | Lies of P | itens lidos do save e conquistas da Steam; o restante, marcado na página |
+| Alice: Madness Returns | coletáveis, armas, capítulos e contadores lidos do save; golpes e feitos avulsos, marcados na página |
 
 A tabela de passos do Sekiro e do Elden Ring fica em `docs/app/passos.json`.
 
@@ -496,7 +534,9 @@ trackeroao/
     elden.js            leitura do save do Elden Ring (elden.json)
     ersave.js           formato do save do Elden Ring
     liesofp.js          leitura do save do Lies of P (liesofp.json)
-    gvas.js             formato de save da Unreal Engine
+    gvas.js             formato de save da Unreal Engine 4
+    alice.js            leitura do save do Alice: Madness Returns (alice.json)
+    psd.js              formato do save do Alice: Madness Returns
     offsets.json        IDs e offsets
     mem.ps1             leitor de memória (somente leitura)
     serve.js            servidor local

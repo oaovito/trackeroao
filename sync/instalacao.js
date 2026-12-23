@@ -120,7 +120,7 @@ function semSteam(opts) {
   return { instalado: null, checagemValida: false, evidencias: ['sem Steam e sem pasta conhecida do jogo'] };
 }
 
-module.exports = { estado, semSteam, steamPath, bibliotecas, APP_ID };
+module.exports = { estado, semSteam, regQuery, steamPath, bibliotecas, APP_ID };
 
 if (require.main === module) {
   const e = estado();

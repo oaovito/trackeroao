@@ -1986,7 +1986,7 @@ check('o Elden Ring é lido só pelo save, sem abrir o processo do jogo', () => 
   assert(/require\('\.\/elden'\)/.test(main) && /function syncElden/.test(main), 'o serviço não lê o Elden Ring');
   const serve = fs.readFileSync(path.join(__dirname, 'serve.js'), 'utf8');
   assert(/elden\\\.json/.test(serve), 'o servidor não entrega o elden.json');
-  assert(/\(progress\|elden\|liesofp\)\\\.json/.test(serve), 'sem elden.json, o servidor não responde em JSON');
+  assert(/\(progress\|elden\|liesofp\|alice\)\\\.json/.test(serve), 'sem elden.json, o servidor não responde em JSON');
   const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'jogos.json'), 'utf8'));
   const lista = j.lista || [];
   const er = lista.find((g) => g.chave === 'steam-1245620');
@@ -2388,8 +2388,145 @@ check('a página do Lies of P e o próximo passo têm os textos nos doze idiomas
   }
   const usados = [...html.matchAll(/(?:t\(|data-i18n=)"((?:lp|passo)\.[\w.-]*\w)"/g)].map((m) => m[1]);
   assert(usados.length > 15 && usados.every((k) => I18N.en[k]), 'texto usado e não definido: ' + usados.filter((k) => !I18N.en[k]));
-  for (const id of ['passoSk', 'passoEr', 'passoKz', 'passoLp']) assert(html.includes('id="' + id + '"') && html.includes('desenharPasso("' + id + '"'), 'sem próximo passo em ' + id);
-  return chaves.length + ' textos em 12 idiomas; a faixa nas quatro páginas';
+  for (const id of ['passoSk', 'passoEr', 'passoKz', 'passoLp', 'passoAl']) assert(html.includes('id="' + id + '"') && html.includes('desenharPasso("' + id + '"'), 'sem próximo passo em ' + id);
+  return chaves.length + ' textos em 12 idiomas; a faixa nas cinco páginas';
+});
+
+console.log('\n  === 28. Alice: Madness Returns ===');
+const AL_DADOS = path.join(RAIZ_PROJETO, 'docs', 'app', 'alice', 'dados.json');
+
+/** Save mínimo na ordem que o jogo grava; os campos vêm de `o`. */
+function saveAliceDeTeste(o) {
+  const v = Object.assign({ revisao: 49, mapa: 'Chapter4_P', lembrancas: [], focinhos: [], garrafas: [], armas: [1, 0, 0, 0], radula: 0, capitulos: 0, dificuldades: [0, 0, 0, 0, 0, 0], contadores: [0, 0, 0, 0, 0, 0], tintas: 2, histeria: 3, maiores: 1 }, o);
+  const ints = (...l) => { const b = Buffer.alloc(l.length * 4); l.forEach((n, i) => b.writeInt32LE(n, i * 4)); return b; };
+  const zeros = (n) => Buffer.alloc(n * 4);
+  const reais = (...l) => { const b = Buffer.alloc(l.length * 4); l.forEach((n, i) => b.writeFloatLE(n, i * 4)); return b; };
+  const texto = (t) => (/[^\0-\xff]/.test(t) ? Buffer.concat([ints(-(t.length + 1)), Buffer.from(t + '\0', 'utf16le')]) : Buffer.concat([ints(t.length + 1), Buffer.from(t + '\0', 'latin1')]));
+  const textos = (l) => Buffer.concat([ints(l.length), ...l.map(texto)]);
+  const primeiros = (n, total) => ints(...Array.from({ length: total }, (_, i) => (i < n ? 1 : 0)));
+  return Buffer.concat([
+    ints(v.revisao, 0xf223), ints(1), texto('Chapter1_P'), ints(1), texto('Porta \u2660'), zeros(6),
+    ints(0), texto(v.mapa), ints(v.tintas), zeros(3 + 18 + 3), textos(['Extra']), zeros(9), ints(v.completo ? 1 : 0, 0, v.histeria, 0), zeros(12),
+    ints(1284, 40), ints(...v.armas), ints(0), primeiros(v.radula, 16), primeiros(v.maiores, 5), primeiros(v.capitulos, 6), ints(...v.dificuldades), zeros(27),
+    textos(['Intro']), textos(['Glide']), textos(v.lembrancas), textos(v.focinhos), textos(v.garrafas),
+    ints(...v.contadores, 0), reais(0.52, 41400), Buffer.alloc(17), primeiros(12, 70),
+  ]);
+}
+
+check('os dados do Alice se conferem: 44 conquistas e todos os elos', () => {
+  const d = JSON.parse(fs.readFileSync(AL_DADOS, 'utf8')), l = d.listas;
+  const total = { lembrancas: 94, garrafas: 83, focinhos: 59, radula: 16, capitulos: 6, armas: 4 };
+  for (const [b, n] of Object.entries(total)) assert(l[b].length === n && new Set(l[b].map((x) => x.id)).size === n, b + ': ' + l[b].length);
+  assert(d.conquistas.length === 44 && d.conquistas.every((c, k) => c.i === k + 1) && new Set(d.conquistas.map((c) => c.id)).size === 44, 'conquistas fora da ordem do jogo');
+  const ids = new Set(d.conquistas.map((c) => c.id));
+  const chaves = new Set(Object.entries(l).flatMap(([b, x]) => x.map((r) => b + ':' + r.id)));
+  const codigos = [];
+  for (const [b, x] of Object.entries(l)) for (const r of x) {
+    assert(!r.conquista || ids.has(r.conquista), b + ': ' + r.id + ' cita a conquista ' + r.conquista);
+    for (const k of ['antes', 'depois']) assert(!r[k] || chaves.has(r[k]), b + ': ' + r.id + ' cita ' + r[k]);
+    assert(!r.par || x.find((y) => y.id === r.par).par === r.id, b + ': ' + r.id + ' sem par recíproco');
+    if (r.codigo) codigos.push(r.codigo);
+  }
+  assert(new Set(codigos).size === codigos.length, 'código do save repetido entre itens');
+  for (const b of ['garrafas', 'focinhos']) assert(l[b].every((r) => r.codigo), b + ' sem código do save');
+  assert(l.lembrancas.every((r) => r.codigo || r.maior >= 1 && r.maior <= 5), 'lembrança que o save não prova');
+  assert(l.radula.map((r) => r.sala).sort((a, b) => a - b).every((n, k) => n === k), 'Radula Rooms fora de ordem');
+  for (const c of d.conquistas) assert(c.d.en && c.d.pt && c.como.en && c.como.pt, 'conquista sem texto: ' + c.id);
+  return chaves.size + ' itens, ' + codigos.length + ' com código do save';
+});
+
+check('o save do Alice é lido inteiro ou recusado, e o resultado não leva caminhos', () => {
+  const alice = require('./alice'), psd = require('./psd');
+  const d = JSON.parse(fs.readFileSync(AL_DADOS, 'utf8'));
+  const cod = (b, n) => d.listas[b].filter((r) => r.codigo).slice(0, n).map((r) => r.codigo);
+  const save = saveAliceDeTeste({ lembrancas: cod('lembrancas', 5).concat('Desconhecida'), garrafas: cod('garrafas', 3), focinhos: cod('focinhos', 2), armas: [4, 3, 1, 2], radula: 6, capitulos: 3, contadores: [4, 18, 37, 11, 0, 2] });
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'trackeroao-al-'));
+  const antes = process.env.ALICE_SAVE;
+  delete process.env.ALICE_SAVE;
+  try {
+    const base = path.join(tmp, alice.PERFIS);
+    for (const [perfil, idade] of [['PerfilVelho', 100], ['PerfilNovo', 0]]) {
+      fs.mkdirSync(path.join(base, perfil), { recursive: true });
+      const f = path.join(base, perfil, alice.ARQUIVO);
+      fs.writeFileSync(f, idade ? saveAliceDeTeste() : save);
+      const q = Date.now() / 1000 - idade; fs.utimesSync(f, q, q);
+    }
+    fs.writeFileSync(path.join(base, 'PerfilNovo', alice.EXTRA), '[Achievements]\r\nUnlockFlag=10\r\n');
+    const file = alice.acharSave({ documentos: [tmp], bibliotecas: [] });
+    assert(file && file.includes('PerfilNovo'), 'não escolheu o perfil mais recente');
+    const r = alice.construir({ file });
+    assert(r.ok && r.lembrancas.length === 5 && r.garrafas.length === 3 && r.focinhos.length === 2, JSON.stringify(r).slice(0, 300));
+    assert(r.dentes === 1284 && r.armas.VorpalBlade === 4 && r.armas.PepperGrinder === 2 && r.capituloDoMapa === 4, 'campos fora do lugar');
+    assert(r.radula.join('') === '1111110000000000' && r.capitulos.join('') === '111000' && r.contadores.cartas === 11 && r.contadores.bebes === 2, 'marcas ou contadores fora do lugar');
+    assert(r.avanco === 0.52 && r.segundos === 41400 && r.histeria === 3 && r.completo === false, 'fecho do arquivo');
+    assert(r.anotadas.join() === '1,3', 'conquistas anotadas: ' + r.anotadas);
+    assert(!/Perfil|trackeroao-al|CheckPoint|Desconhecida/.test(JSON.stringify(r)), 'o resultado leva dados do computador');
+    const recusa = (buf) => { try { psd.lerPsd(buf); return false; } catch (e) { return e instanceof psd.PsdErro; } };
+    for (let n = 0; n < save.length; n += 7) assert(recusa(save.subarray(0, n)), 'aceitou o arquivo cortado em ' + n);
+    assert(recusa(Buffer.concat([save, Buffer.alloc(4)])) && recusa(saveAliceDeTeste({ revisao: 50 })) && recusa(saveAliceDeTeste({ armas: [9, 0, 0, 0] })), 'aceitou um arquivo desconhecido');
+    fs.writeFileSync(file, saveAliceDeTeste({ revisao: 50 }));
+    const ruim = alice.construir({ file });
+    assert(!ruim.ok && ruim.error === 'parse-failed' && !ruim.message.includes(tmp), JSON.stringify(ruim));
+    assert(alice.construir({ file: null }).error === 'no-save-found', 'sem save');
+  } finally {
+    if (antes !== undefined) process.env.ALICE_SAVE = antes;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  return 'perfil mais recente, campos no lugar, cortes e revisões novas recusados';
+});
+
+check('o Alice está ligado de ponta a ponta, sem tocar na memória do jogo', () => {
+  for (const f of ['alice.js', 'psd.js']) assert(!/require\(['"]\.\/(memoria|deathsmem|bosskills)['"]\)|mem\.ps1|ReadProcessMemory|OpenProcess/.test(fs.readFileSync(path.join(__dirname, f), 'utf8')), f + ' toca na memória do jogo');
+  const ler = (...p) => fs.readFileSync(path.join(RAIZ_PROJETO, ...p), 'utf8');
+  const g = JSON.parse(ler('sync', 'jogos.json')).lista.find((x) => x.chave === 'steam-19680');
+  assert(g && g.leitura === 'completa' && g.progresso === 'alice.json', 'fora do catálogo: ' + JSON.stringify(g));
+  assert(/\[alice\.CHAVE\]: \{/.test(ler('sync', 'main.js')), 'o serviço não acompanha o Alice');
+  assert(/^\/alice\.json$/m.test(ler('.gitignore')) && /'alice\.json'/.test(ler('windows', 'instalador', 'desinstalar.ps1')), 'alice.json sobra no repositório ou na desinstalação');
+  assert(/const CHAVE_AL = "steam-19680";/.test(ler('trackeroao.html')), 'a página não conhece o Alice');
+  assert(Array.isArray(require('./marcas').ler('alice', path.join(RAIZ_PROJETO, 'nada.json'))), 'sem marcas');
+  return 'catálogo, leitura, servidor, desinstalador e página';
+});
+
+check('a rota do Alice cobre as 44 conquistas e segue o save', () => {
+  const html = fs.readFileSync(path.join(RAIZ_PROJETO, 'trackeroao.html'), 'utf8');
+  const corte = (de, ate) => html.slice(html.indexOf(de), html.indexOf(ate, html.indexOf(de)));
+  const d = JSON.parse(fs.readFileSync(AL_DADOS, 'utf8')), alice = require('./alice');
+  const rota = (save, marcas) => require('vm').runInNewContext(
+    corte('const AL_COLETAS', '/* ------------------------------------------------------------ página') + corte('function alNomeBloco', 'function alNaipe') +
+      ';alDados = D; alSync = S; const e = alEstado(); ({ cap: e.capitulo, feitos: [...e.feitos.keys()], passos: alPassos(e) })', {
+      D: d, S: save && Object.assign({ ok: true }, alice.interpretar(saveAliceDeTeste(save))),
+      marcasDoJogo: () => ({ conj: new Set(marcas) }), podeMarcar: () => true, marcar: () => {}, renderAl: () => {}, alAbrir: () => {},
+      t: (k, v) => k + (v ? JSON.stringify(v) : ''), tr: (k) => k, erTexto: (x) => (x && x.en) || '', IDIOMA: 'en',
+    });
+  const todos = (b) => d.listas[b].map((r) => r.codigo).filter(Boolean);
+  const vazio = rota(null, []), meio = rota({ capitulos: 3, armas: [2, 1, 1, 1] }, []);
+  const manuais = d.conquistas.filter((c) => !c.prova);
+  const fim = rota({ completo: true, tintas: 4, histeria: 0, maiores: 5, capitulos: 6, armas: [4, 4, 4, 4], radula: 16, lembrancas: todos('lembrancas'), focinhos: todos('focinhos'), garrafas: todos('garrafas'), dificuldades: [4, 4, 4, 4, 4, 4], contadores: [99, 99, 100, 99, 0, 99] },
+    manuais.map((c) => 'conquistas:' + c.id));
+  assert(vazio.cap === 1 && meio.cap === 4, 'capítulo atual: ' + vazio.cap + ' e ' + meio.cap);
+  for (const r of [vazio, meio]) for (const p of r.passos) assert(p.como && p.pede && p.conquista && p.porque, 'passo sem explicação: ' + p.id);
+  assert(meio.passos.some((p) => p.id === 'lembrancas:4') && meio.passos[0].porque[0] === 'agora', 'a rota não começa no capítulo atual: ' + meio.passos[0].id);
+  const citadas = new Set(vazio.passos.map((p) => p.conquista));
+  const agrupadas = d.conquistas.filter((c) => !citadas.has(c.n));
+  const cobertas = new Set(['jogo', 'conta', 'focinhos']);
+  assert(agrupadas.every((c) => c.prova && cobertas.has(c.prova[0])), 'conquista fora da rota: ' + agrupadas.map((c) => c.n));
+  const abertas = d.conquistas.filter((c) => !fim.feitos.includes('conquistas:' + c.id));
+  assert(!abertas.length && !fim.passos.length, 'com tudo feito, sobrou: ' + abertas.map((c) => c.id).concat(fim.passos.map((p) => p.id)));
+  return vazio.passos.length + ' passos no começo, nenhum com tudo feito';
+});
+
+check('a página do Alice tem os textos nos doze idiomas', () => {
+  const html = fs.readFileSync(path.join(RAIZ_PROJETO, 'trackeroao.html'), 'utf8');
+  const ini = html.indexOf('const I18N = {');
+  const I18N = require('vm').runInNewContext('(' + html.slice(ini + 'const I18N = '.length, html.indexOf('\n};\n', ini) + 2) + ')');
+  const chaves = Object.keys(I18N.en).filter((k) => k.startsWith('al.'));
+  assert(chaves.length === 15, 'textos: ' + chaves.length);
+  for (const [idioma, tabela] of Object.entries(I18N)) {
+    for (const k of chaves) assert(tabela[k] && String(I18N.en[k].match(/\{\w+\}/g)) === String(tabela[k].match(/\{\w+\}/g)), idioma + ': ' + k);
+  }
+  const usados = [...html.matchAll(/(?:t\(|data-i18n=)"(al\.[\w.-]*\w)"/g)].map((m) => m[1]);
+  assert(usados.length && usados.every((k) => I18N.en[k]), 'texto usado e não definido: ' + usados.filter((k) => !I18N.en[k]));
+  return chaves.length + ' textos em ' + Object.keys(I18N).length + ' idiomas';
 });
 
 /*

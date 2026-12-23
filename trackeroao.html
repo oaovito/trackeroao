@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Trackeroao">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Cinzel:wght@900&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Unbounded:wght@500;600;700;800&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+Double+Pica:ital@0;1&family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Cinzel:wght@900&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Unbounded:wght@500;600;700;800&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #16130f;
@@ -3614,7 +3614,7 @@
     font-family: var(--font-display); font-size: 3.6rem; line-height: 1; color: var(--blood-bright); opacity: 0.14;
   }
   @media (min-width: 641px) and (min-height: 480px) {
-    .jogo-er .passo, .jogo-kz .passo, .jogo-lp .passo { flex: none; }
+    .jogo-er .passo, .jogo-kz .passo, .jogo-lp .passo, .jogo-al .passo { flex: none; }
     #passoSk { margin-bottom: clamp(6px, 1.4vh, 16px); }
   }
   @media (min-width: 641px) and (max-height: 699px) {
@@ -3881,6 +3881,268 @@
     .lp-bloco-num { font-size: 0.8rem; }
     .lp-bloco::after { width: 0.9rem; height: 0.9rem; }
   }
+  /* ============================================ Alice: Madness Returns
+     Página própria do Alice: gótico vitoriano. Fumaça de Londres, sangue, osso
+     e o azul do vestido. O sorriso do Cheshire tem um dente por conquista, e
+     cada capítulo é uma carta: virada para baixo até ser alcançada. A janela
+     de lista usa as classes kz-*, com as cores daqui. */
+  body.jogo-al {
+    --al-bg: #0e0b0f;
+    --al-painel: rgba(33, 24, 31, 0.72);
+    --al-sangue: #c9262f;
+    --al-sangue-rgb: 178, 24, 34;
+    --al-azul: #86b3d8;
+    --al-azul-rgb: 74, 122, 168;
+    --al-osso: #ece4d2;
+    --al-apagado: rgba(236, 228, 210, 0.64);
+    --al-linha: rgba(236, 228, 210, 0.2);
+    --al-falta: rgba(236, 228, 210, 0.16);
+    --al-carta: #e7dcc3;
+    --al-carta-fim: #cdbd9b;
+    --al-tinta: #1d1418;
+    --al-titulo: 'IM Fell Double Pica', 'IM FELL Double Pica', 'Libre Baskerville', Baskerville, Georgia, serif;
+    --bg: var(--al-bg);
+    --bg-panel: #171116;
+    --text: var(--al-osso);
+    --text-dim: var(--al-apagado);
+    --line: var(--al-linha);
+    --gold: var(--al-azul);
+    --font-display: var(--al-titulo);
+    --font-body: 'EB Garamond', Garamond, Georgia, serif;
+    --kz-painel: rgba(255, 255, 255, 0.04);
+    --kz-painel-forte: #171116;
+    --kz-osso: var(--al-osso);
+    --kz-apagado: var(--al-apagado);
+    --kz-linha: var(--al-linha);
+    --kz-sangue: var(--al-sangue);
+    --kz-sangue-rgb: var(--al-sangue-rgb);
+    --kz-brasa: var(--al-azul);
+    --kz-falta: var(--al-falta);
+    --kz-rotulo: var(--font-body);
+    background: var(--al-bg);
+    background-image:
+      radial-gradient(ellipse 44% 62% at 10% 40%, rgba(var(--al-azul-rgb), 0.2), rgba(var(--al-azul-rgb), 0) 72%),
+      radial-gradient(ellipse 70% 46% at 74% 106%, rgba(var(--al-sangue-rgb), 0.26), rgba(var(--al-sangue-rgb), 0) 72%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0) 30%);
+    color: var(--al-osso);
+    font-family: var(--font-body);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] body.jogo-al {
+    --al-bg: #ddd8d0;
+    --al-painel: rgba(244, 240, 232, 0.76);
+    --al-sangue: #9c1620;
+    --al-sangue-rgb: 156, 22, 32;
+    --al-azul: #23527c;
+    --al-azul-rgb: 60, 104, 146;
+    --al-osso: #1d1418;
+    --al-apagado: rgba(29, 20, 24, 0.7);
+    --al-linha: rgba(29, 20, 24, 0.26);
+    --al-falta: rgba(29, 20, 24, 0.18);
+    --al-carta: #f6efdf;
+    --al-carta-fim: #e4d8bd;
+    --bg-panel: #f1ece2;
+    --kz-painel: rgba(0, 0, 0, 0.03);
+    --kz-painel-forte: #f1ece2;
+    background-image:
+      radial-gradient(ellipse 44% 62% at 10% 40%, rgba(var(--al-azul-rgb), 0.24), rgba(var(--al-azul-rgb), 0) 72%),
+      radial-gradient(ellipse 70% 46% at 74% 106%, rgba(var(--al-sangue-rgb), 0.2), rgba(var(--al-sangue-rgb), 0) 72%);
+    color-scheme: light;
+  }
+  body.jogo-al::before, body.jogo-al::after, .jogo-al .topbar::before, .jogo-al .kaiden-cena { display: none; }
+  .jogo-al .wrap > :not(.topbar):not(#al):not(.made-by) { display: none; }
+  .jogo-al .wrap { max-width: 82rem; }
+  .jogo-al ::selection { background: var(--al-sangue); color: #fff; }
+
+  .al { display: flex; flex-direction: column; gap: 14px; }
+  .al-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; }
+  body.jogo-al .al h1.al-titulo {
+    margin: 0; font-family: var(--al-titulo); font-weight: 400; text-transform: none; text-align: left; text-indent: 0; letter-spacing: 0;
+    font-size: clamp(2.6rem, 8.4vh, 4.6rem); line-height: 0.9; color: var(--al-osso); white-space: nowrap; display: flex; align-items: baseline; gap: 0.24em;
+  }
+  body.jogo-al .al h1.al-titulo i { font-size: 0.5em; line-height: 1; color: var(--al-sangue); }
+  .al-total { text-align: right; line-height: 1.1; }
+  .al-total b { display: block; font-weight: 400; font-size: 1.7rem; font-variant-numeric: lining-nums tabular-nums; }
+  .al-total span { font-size: 0.86rem; color: var(--al-apagado); }
+
+  .al-corpo-pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .al-lado, .al-principal { position: relative; display: flex; flex-direction: column; gap: 14px; min-width: 0; min-height: 0; }
+
+  /* O sorriso do Cheshire: um dente por conquista. */
+  .al-sorriso {
+    appearance: none; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; min-height: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .al-sorriso svg { display: block; width: min(100%, 21rem); height: auto; min-height: 0; overflow: visible; }
+  .al-olho { fill: #e3c64b; }
+  .al-iris { fill: #120c10; }
+  .al-boca { fill: #3a0b11; stroke: var(--al-sangue); stroke-width: 1.2; }
+  .al-dente { fill: rgba(236, 228, 210, 0.13); }
+  .al-dente.sim { fill: #f3ead6; }
+  .al-sorriso-num { font-size: 2.1rem; line-height: 1; font-variant-numeric: lining-nums; }
+  .al-sorriso-num small { font-size: 1.05rem; color: var(--al-apagado); }
+  .al-sorriso-rot { font-size: 1.02rem; display: flex; align-items: center; gap: 10px; }
+  .al-sorriso-rot::after, .al-bloco::after, .al-carta::after {
+    content: ""; flex: none; width: 1.1rem; height: 1.1rem; border: 1px solid var(--al-mais, var(--al-sangue)); border-radius: 50%;
+    background:
+      linear-gradient(var(--al-mais, var(--al-sangue)), var(--al-mais, var(--al-sangue))) center / 46% 1px no-repeat,
+      linear-gradient(var(--al-mais, var(--al-sangue)), var(--al-mais, var(--al-sangue))) center / 1px 46% no-repeat;
+  }
+  .al-sorriso:focus-visible, .al-carta:focus-visible { outline: 2px solid var(--al-azul); outline-offset: 3px; }
+  .al-sorriso:hover .al-sorriso-rot { color: var(--al-sangue); }
+
+  .al-estado { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; margin: 0; border-top: 1px solid var(--al-linha); padding-top: 10px; }
+  .al-estado > div { min-width: 0; }
+  .al-estado dt { font-size: 0.86rem; line-height: 1.2; color: var(--al-apagado); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .al-estado dd { margin: 0; font-variant-numeric: lining-nums tabular-nums; font-size: 1.4rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .jogo-al .passo {
+    --passo-fundo: linear-gradient(90deg, rgba(var(--al-azul-rgb), 0.24), var(--al-painel) 60%);
+    border: 0; border-radius: 3px; padding: clamp(8px, 1.7vh, 16px) 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  }
+  .jogo-al .passo-rot { font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 0.95rem; color: var(--al-azul); }
+  .jogo-al .passo-nome { font-size: clamp(1.25rem, 3.5vh, 1.9rem); font-weight: 400; }
+  .jogo-al .passo-como { font-size: 0.98rem; color: var(--al-osso); }
+  .jogo-al .passo-porque { font-size: 0.9rem; }
+  .jogo-al .passo-item strong { font-weight: 400; font-size: 1.16rem; }
+
+  /* Uma carta por capítulo. */
+  .al-cartas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 0.9vw, 14px); }
+  .al-carta {
+    --al-mais: currentColor;
+    appearance: none; cursor: pointer; font: inherit; text-align: left; position: relative; min-width: 0; min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column; gap: 4px; padding: 10px 11px 9px; border: 0; border-radius: 9px; color: var(--al-tinta);
+    background: radial-gradient(ellipse at 50% 34%, var(--al-carta) 40%, var(--al-carta-fim));
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.42); transition: transform 0.18s ease;
+  }
+  .al-carta::after { position: absolute; right: 9px; top: 9px; width: 1rem; height: 1rem; opacity: 0.75; }
+  .al-carta:hover { transform: translateY(-4px); }
+  .al-canto { font-family: var(--al-titulo); font-size: 1.45rem; line-height: 1; display: flex; align-items: center; gap: 0.18em; }
+  .al-canto svg { width: 0.68em; height: 0.68em; fill: currentColor; }
+  .al-carta.vermelha .al-canto, .al-carta.vermelha .al-figura { color: #a5121c; }
+  .al-carta-nome { font-family: var(--al-titulo); font-size: 1.12rem; line-height: 1.08; }
+  .al-contas { flex: none; display: grid; gap: clamp(2px, 0.7vh, 7px); }
+  .al-conta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 6px; font-size: 0.88rem; line-height: 1.2; }
+  .al-conta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .al-conta b { font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
+  .al-conta i { grid-column: 1 / 3; height: 3px; margin-top: 1px; background: linear-gradient(90deg, #a5121c var(--al-parte), rgba(29, 20, 24, 0.17) var(--al-parte)); }
+  .al-figura { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6px 0; }
+  .al-figura svg { display: block; width: min(74%, 6.4rem); height: 100%; max-height: 8rem; fill: currentColor; opacity: 0.86; }
+  /* Verso: capítulo ainda não alcançado. */
+  .al-carta.verso {
+    color: #ece4d2; box-shadow: inset 0 0 0 1px rgba(236, 228, 210, 0.3), inset 0 0 0 5px #2b1219, inset 0 0 0 6px rgba(236, 228, 210, 0.2);
+    background: repeating-linear-gradient(45deg, rgba(236, 228, 210, 0.06) 0 1px, rgba(0, 0, 0, 0) 1px 9px), repeating-linear-gradient(-45deg, rgba(236, 228, 210, 0.06) 0 1px, rgba(0, 0, 0, 0) 1px 9px), #3a1720;
+  }
+  .al-carta.verso .al-canto, .al-carta.verso .al-figura { color: inherit; }
+  .al-carta.verso .al-conta i { background: linear-gradient(90deg, #ece4d2 var(--al-parte), rgba(236, 228, 210, 0.2) var(--al-parte)); }
+  .al-carta.atual { box-shadow: 0 0 0 2px var(--al-sangue), 0 8px 26px rgba(var(--al-sangue-rgb), 0.55); }
+
+  .al-grupos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 26px; }
+  .al-grupo { min-width: 0; min-height: 0; }
+  .al-grupo h2 { margin: 0; padding-bottom: 4px; font-family: var(--al-titulo); font-weight: 400; font-size: 1.24rem; letter-spacing: 0; text-transform: none; color: var(--al-osso); border-bottom: 1px solid var(--al-linha); }
+  .al-blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+  .al-bloco {
+    appearance: none; cursor: pointer; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--al-falta);
+    padding: clamp(4px, 1vh, 10px) 2px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto 1.1rem; align-items: center; gap: 0 10px;
+  }
+  .al-bloco-nome { font-size: 1.04rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .al-bloco-num { font-size: 0.94rem; color: var(--al-apagado); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .al-bloco:hover, .al-bloco:focus-visible { outline: none; background: linear-gradient(90deg, rgba(var(--al-sangue-rgb), 0.24), rgba(var(--al-sangue-rgb), 0)); }
+  .al-bloco.cheio .al-bloco-num { color: var(--al-sangue); }
+  .al-niveis { display: inline-flex; gap: 4px; }
+  .al-niveis u { width: 0.62rem; height: 0.62rem; transform: rotate(45deg) scale(0.86); border: 1px solid var(--al-apagado); }
+  .al-niveis u.sim { background: var(--al-sangue); border-color: var(--al-sangue); }
+
+  .al-janela { clip-path: none; border: 1px solid var(--al-linha); border-radius: 9px; }
+  .al-janela .janela-topo { border-bottom-width: 1px; }
+  .al-janela .janela-titulo { font-family: var(--al-titulo); font-weight: 400; font-size: 1.45rem; letter-spacing: 0; text-transform: none; }
+  .al-janela .janela-titulo::before { display: none; }
+  .al-janela .kz-chip, .al-janela .kz-marcar, .al-janela .kz-bt, .al-janela .kz-det-sec h4 { letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 0.95rem; }
+  .al-janela .kz-chip[aria-pressed="true"], .al-janela .kz-marcar[aria-pressed="true"] { color: #fff; }
+  .al-janela .kz-marcar { clip-path: none; }
+  .al-janela .kz-det-conteudo h3 { font-family: var(--al-titulo); font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .al-janela .kz-det-meta { letter-spacing: 0; }
+  .al-janela .kz-det-sec p, .al-janela .kz-linha-nome { font-size: 1.02rem; }
+  .al-janela .kz-feita.sim { background: var(--al-sangue); border-color: var(--al-sangue); }
+
+  @media (min-width: 641px) and (min-height: 480px) {
+    body.jogo-al:not(.vista-hub):not(.vista-bibli) .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+    body.jogo-al:not(.vista-hub):not(.vista-bibli) .wrap > * { grid-row: 2; grid-column: 1; }
+    body.jogo-al:not(.vista-hub):not(.vista-bibli) .wrap > .topbar { grid-row: 1; }
+    body.jogo-al:not(.vista-hub):not(.vista-bibli) .wrap > .made-by { grid-row: 3; margin-top: clamp(4px, 1vh, 12px); }
+    .al { min-height: 0; height: 100%; gap: clamp(6px, 1.8vh, 20px); }
+    .al-corpo-pagina { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3.7fr); grid-template-rows: minmax(0, 1fr); gap: clamp(14px, 2.4vw, 38px); }
+    .al-lado { justify-content: center; gap: clamp(8px, 2.6vh, 26px); }
+    .al-sorriso svg { max-height: 34vh; }
+    .al-principal { gap: clamp(8px, 2vh, 20px); }
+    .al-cartas { flex: 1 1 auto; min-height: 0; max-height: 25rem; grid-template-rows: minmax(0, 1fr); padding-top: 4px; }
+    .al-grupos { flex: none; }
+    .jogo-al .passo { flex: none; }
+  }
+  @media (min-width: 641px) and (min-height: 480px) and (max-width: 1099px) {
+    .al-corpo-pagina { gap: 16px; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3.7fr); }
+    .al-carta { padding: 7px 8px; }
+    .al-carta-nome { font-size: 0.92rem; padding-right: 1.5rem; }
+    .al-conta { font-size: 0.76rem; }
+    .al-grupos { gap: 6px 14px; }
+    .al-blocos { gap: 0 10px; }
+    .al-bloco { grid-template-columns: minmax(0, 1fr) auto; gap: 0 6px; }
+    .al-bloco::after { display: none; }
+    .al-bloco-nome { font-size: 0.86rem; }
+    .al-bloco-num { font-size: 0.78rem; }
+    .al-niveis { gap: 2px; }
+    .al-niveis u { width: 0.46rem; height: 0.46rem; }
+    .al-estado dd { font-size: 1.15rem; }
+    .jogo-al .passo { grid-template-columns: minmax(0, 1fr) minmax(0, 11rem); }
+  }
+  @media (min-width: 641px) and (min-height: 480px) and (max-height: 699px) {
+    .al-sorriso svg { max-height: 26vh; }
+    .al-conta i { display: none; }
+    .al-carta { padding-block: 6px; gap: 2px; }
+    .al-canto { font-size: 1.1rem; }
+    .al-carta-nome { font-size: 0.95rem; }
+    .al-conta { font-size: 0.8rem; line-height: 1.12; }
+    .al-grupo h2 { font-size: 1rem; padding-bottom: 1px; }
+    .al-bloco { padding-block: 2px; }
+    .al-estado dd { font-size: 1.1rem; }
+  }
+  @media (max-width: 640px) {
+    body.jogo-al .wrap { padding-bottom: 1rem; }
+    .al, .al-corpo-pagina, .al-principal { gap: 10px; }
+    .al-topo { align-items: center; gap: 10px; }
+    body.jogo-al .al h1.al-titulo { font-size: 2.5rem; flex-direction: column; gap: 0; }
+    body.jogo-al .al h1.al-titulo i { font-size: 0.48em; }
+    .al-total b { font-size: 1.3rem; }
+    .al-total span { font-size: 0.76rem; }
+    .al-lado { flex-direction: row; align-items: center; gap: 16px; }
+    .al-sorriso { flex: 0 0 9.6rem; }
+    .al-sorriso-num { font-size: 1.5rem; }
+    .al-sorriso-rot { font-size: 0.88rem; gap: 6px; }
+    .al-estado { flex: 1 1 auto; border-top: 0; padding-top: 0; }
+    .al-estado dd { font-size: 1.16rem; }
+    .jogo-al .passo { padding: 8px 12px; grid-template-columns: minmax(0, 1fr); }
+    .jogo-al .passo-nome { font-size: 1.2rem; }
+    .jogo-al .passo-como { font-size: 0.88rem; }
+    .al-cartas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .al-carta { padding: 8px 9px; gap: 3px; min-height: 6.1rem; }
+    .al-canto { font-size: 1.2rem; }
+    .al-carta-nome { font-size: 0.96rem; }
+    .al-figura { display: none; }
+    .al-conta { font-size: 0.76rem; }
+    .al-conta:not(.total) { display: none; }
+    .al-contas { margin-top: auto; }
+    .al-grupos { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .al-grupo h2 { font-size: 1.05rem; padding-bottom: 2px; }
+    .al-bloco { padding: 4px 0; gap: 0 6px; }
+    .al-bloco-nome { font-size: 0.92rem; }
+    .al-bloco-num { font-size: 0.8rem; }
+    .al-bloco::after { width: 0.9rem; height: 0.9rem; }
+    .al-blocos { gap: 0 14px; }
+    .al-niveis { gap: 2px; }
+    .al-niveis u { width: 0.44rem; height: 0.44rem; }
+  }
+  @media (min-width: 861px) { .al-conta.total { display: none; } }
+  @media (max-width: 860px) { .al-conta:not(.total) { display: none; } .al-carta-nome { font-size: 0.86rem; } }
 </style>
 </head>
 <body>
@@ -4109,6 +4371,53 @@
       <div class="kz-miolo">
         <ol class="kz-lista" id="lpLista"></ol>
         <article class="kz-detalhe" id="lpDetalhe" aria-live="polite"></article>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- Alice: Madness Returns: o save, as conquistas e o que fazer a seguir. -->
+  <section class="al" id="al" hidden>
+    <div class="al-topo">
+      <h1 class="al-titulo" translate="no" aria-label="Alice: Madness Returns">Alice <i>Madness Returns</i></h1>
+      <div class="al-total"><b id="alPct">—</b><span id="alSub"></span></div>
+    </div>
+    <div class="al-corpo-pagina">
+      <div class="al-lado">
+        <button class="al-sorriso" id="alSorriso" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 240 142" aria-hidden="true">
+            <path class="al-olho" d="M44 34Q62 8 98 30Q76 50 44 34Z"/><path class="al-olho" d="M196 34Q178 8 142 30Q164 50 196 34Z"/>
+            <ellipse class="al-iris" cx="73" cy="29" rx="3" ry="11"/><ellipse class="al-iris" cx="167" cy="29" rx="3" ry="11"/>
+            <g id="alDentes"></g>
+          </svg>
+          <span class="al-sorriso-num"><span id="alConqNum">—</span> <small id="alConqDe"></small></span>
+          <span class="al-sorriso-rot" data-i18n="kz.bloco.conquistas">Achievements</span>
+        </button>
+        <dl class="al-estado">
+          <div><dt data-i18n="lp.capitulo">Chapter</dt><dd id="alCapitulo">—</dd></div>
+          <div><dt data-i18n="al.dentes">Teeth</dt><dd id="alDinheiro">—</dd></div>
+          <div><dt data-i18n="lp.tempo">Playtime</dt><dd id="alTempo">—</dd></div>
+          <div><dt data-i18n="al.jogo">Completion</dt><dd id="alJogo">—</dd></div>
+        </dl>
+      </div>
+      <div class="al-principal">
+        <section class="passo" id="passoAl" hidden></section>
+        <div class="al-cartas" id="alCartas"></div>
+        <div class="al-grupos" id="alGrupos"></div>
+      </div>
+    </div>
+    <dialog class="janela kz-janela al-janela" id="alJanela" aria-labelledby="alJanelaTitulo">
+      <div class="janela-topo">
+        <span class="janela-titulo" id="alJanelaTitulo"></span>
+        <div class="janela-paginas" id="alPaginas" hidden><button type="button" class="folha-antes" aria-label="Previous">‹</button><span class="folha-num"></span><button type="button" class="folha-depois" aria-label="Next">›</button></div>
+        <button class="janela-fecha" type="button" aria-label="Close" data-i18n-aria="janela.fechar">✕</button>
+      </div>
+      <div class="kz-ferramentas">
+        <input id="alBusca" type="search" autocomplete="off" spellcheck="false" placeholder="Search by name" data-i18n-placeholder="er.busca" aria-label="Search by name" data-i18n-aria="er.busca">
+        <div class="kz-chips" id="alChips"></div>
+      </div>
+      <div class="kz-miolo">
+        <ol class="kz-lista" id="alLista"></ol>
+        <article class="kz-detalhe" id="alDetalhe" aria-live="polite"></article>
       </div>
     </dialog>
   </section>
@@ -4762,6 +5071,21 @@ const I18N = {
     "passo.q.voltar": "It was left in a mission you already finished: replay it to pick this up.",
     "lp.cicloAuto": "The save or a Steam ending shows this is New Game+. Turn off if this save is still in the first run.",
     "lp.aqui": "I am in this chapter",
+    "al.semSave": "No Alice: Madness Returns save found on this computer",
+    "al.dentes": "Teeth",
+    "al.jogo": "Completion",
+    "al.bloco.lembrancas": "Memories",
+    "al.bloco.garrafas": "Bottles",
+    "al.bloco.focinhos": "Pig snouts",
+    "al.nivel": "Level {n}",
+    "al.junto": "In the same spot",
+    "al.antes": "Just before on the path",
+    "al.depois": "Just after on the path",
+    "al.par": "The save only stores internal codes: this one and {nome} may be swapped.",
+    "al.custo": "Upgrade costs, in teeth",
+    "al.faltam": "Missing: {l}",
+    "al.extra": "Recorded by MadnessPatch",
+    "al.lista": "The PC version has no achievements of its own. This is the console list, checked against the save.",
     "er.det.dlc": "Shadow of the Erdtree",
     "er.rota.cem": "100%",
     "nav.rotulo": "Navigation",
@@ -5208,6 +5532,21 @@ const I18N = {
     "passo.q.voltar": "Ficou numa missão que você já concluiu: repita a missão para pegar.",
     "lp.cicloAuto": "O save ou um final da Steam mostra que é New Game+. Desligue se este save ainda está na primeira jornada.",
     "lp.aqui": "Estou neste capítulo",
+    "al.semSave": "Nenhum save do Alice: Madness Returns neste computador",
+    "al.dentes": "Dentes",
+    "al.jogo": "Progresso",
+    "al.bloco.lembrancas": "Lembranças",
+    "al.bloco.garrafas": "Garrafas",
+    "al.bloco.focinhos": "Focinhos",
+    "al.nivel": "Nível {n}",
+    "al.junto": "No mesmo lugar",
+    "al.antes": "Logo antes no caminho",
+    "al.depois": "Logo depois no caminho",
+    "al.par": "O save guarda só códigos internos: este registro e {nome} podem estar trocados.",
+    "al.custo": "Custo das melhorias, em dentes",
+    "al.faltam": "Faltam: {l}",
+    "al.extra": "Anotada pelo MadnessPatch",
+    "al.lista": "A versão de PC não tem conquistas próprias. Esta é a lista dos consoles, conferida pelo save.",
     "nav.rotulo": "Navegação",
     "nav.voltar": "Voltar",
     "nav.avancar": "Avançar",
@@ -5652,6 +5991,21 @@ const I18N = {
     "passo.q.voltar": "Quedó en una misión ya completada: repítela para conseguirlo.",
     "lp.cicloAuto": "La partida guardada o un final de Steam indica New Game+. Desactívalo si es la primera partida.",
     "lp.aqui": "Estoy en este capítulo",
+    "al.semSave": "No hay partida guardada de Alice: Madness Returns en este equipo",
+    "al.dentes": "Dientes",
+    "al.jogo": "Progreso",
+    "al.bloco.lembrancas": "Recuerdos",
+    "al.bloco.garrafas": "Botellas",
+    "al.bloco.focinhos": "Hocicos",
+    "al.nivel": "Nivel {n}",
+    "al.junto": "En el mismo sitio",
+    "al.antes": "Justo antes en el camino",
+    "al.depois": "Justo después en el camino",
+    "al.par": "La partida solo guarda códigos internos: este registro y {nome} pueden estar intercambiados.",
+    "al.custo": "Coste de las mejoras, en dientes",
+    "al.faltam": "Faltan: {l}",
+    "al.extra": "Anotado por MadnessPatch",
+    "al.lista": "La versión de PC no tiene logros propios. Esta es la lista de consolas, comprobada con la partida guardada.",
     "nav.rotulo": "Navegación",
     "nav.voltar": "Atrás",
     "nav.avancar": "Adelante",
@@ -6096,6 +6450,21 @@ const I18N = {
     "passo.q.voltar": "Resté dans une mission déjà terminée : rejouez-la pour le prendre.",
     "lp.cicloAuto": "La sauvegarde ou une fin sur Steam indique New Game+. Désactivez si c’est la première partie.",
     "lp.aqui": "Je suis dans ce chapitre",
+    "al.semSave": "Aucune sauvegarde de Alice: Madness Returns sur cet ordinateur",
+    "al.dentes": "Dents",
+    "al.jogo": "Progression",
+    "al.bloco.lembrancas": "Souvenirs",
+    "al.bloco.garrafas": "Bouteilles",
+    "al.bloco.focinhos": "Groins",
+    "al.nivel": "Niveau {n}",
+    "al.junto": "Au même endroit",
+    "al.antes": "Juste avant sur le chemin",
+    "al.depois": "Juste après sur le chemin",
+    "al.par": "La sauvegarde ne garde que des codes internes : cet élément et {nome} peuvent être inversés.",
+    "al.custo": "Coût des améliorations, en dents",
+    "al.faltam": "Il manque : {l}",
+    "al.extra": "Noté par MadnessPatch",
+    "al.lista": "La version PC n'a pas de succès propres. Voici la liste des consoles, vérifiée avec la sauvegarde.",
     "nav.rotulo": "Navigation",
     "nav.voltar": "Retour",
     "nav.avancar": "Suivant",
@@ -6540,6 +6909,21 @@ const I18N = {
     "passo.q.voltar": "Liegt in einer bereits beendeten Mission: spiele sie erneut.",
     "lp.cicloAuto": "Der Spielstand oder ein Steam-Ende zeigt New Game+. Ausschalten, wenn dies der erste Durchgang ist.",
     "lp.aqui": "Ich bin in diesem Kapitel",
+    "al.semSave": "Kein Spielstand von Alice: Madness Returns auf diesem Computer",
+    "al.dentes": "Zähne",
+    "al.jogo": "Spielfortschritt",
+    "al.bloco.lembrancas": "Erinnerungen",
+    "al.bloco.garrafas": "Flaschen",
+    "al.bloco.focinhos": "Schnauzen",
+    "al.nivel": "Stufe {n}",
+    "al.junto": "An derselben Stelle",
+    "al.antes": "Kurz davor auf dem Weg",
+    "al.depois": "Kurz danach auf dem Weg",
+    "al.par": "Der Spielstand enthält nur interne Codes: Dieser Eintrag und {nome} können vertauscht sein.",
+    "al.custo": "Kosten der Verbesserungen, in Zähnen",
+    "al.faltam": "Es fehlen: {l}",
+    "al.extra": "Von MadnessPatch vermerkt",
+    "al.lista": "Die PC-Version hat keine eigenen Erfolge. Dies ist die Konsolenliste, geprüft anhand des Spielstands.",
     "nav.rotulo": "Navigation",
     "nav.voltar": "Zurück",
     "nav.avancar": "Vorwärts",
@@ -6984,6 +7368,21 @@ const I18N = {
     "passo.q.voltar": "È rimasto in una missione già completata: rigiocala per prenderlo.",
     "lp.cicloAuto": "Il salvataggio o un finale su Steam indica New Game+. Disattiva se è ancora la prima partita.",
     "lp.aqui": "Sono in questo capitolo",
+    "al.semSave": "Nessun salvataggio di Alice: Madness Returns su questo computer",
+    "al.dentes": "Denti",
+    "al.jogo": "Progresso",
+    "al.bloco.lembrancas": "Ricordi",
+    "al.bloco.garrafas": "Bottiglie",
+    "al.bloco.focinhos": "Grugni",
+    "al.nivel": "Livello {n}",
+    "al.junto": "Nello stesso punto",
+    "al.antes": "Subito prima lungo il percorso",
+    "al.depois": "Subito dopo lungo il percorso",
+    "al.par": "Il salvataggio contiene solo codici interni: questa voce e {nome} potrebbero essere scambiate.",
+    "al.custo": "Costo dei potenziamenti, in denti",
+    "al.faltam": "Mancano: {l}",
+    "al.extra": "Annotato da MadnessPatch",
+    "al.lista": "La versione PC non ha obiettivi propri. Questa è la lista delle console, verificata con il salvataggio.",
     "nav.rotulo": "Navigazione",
     "nav.voltar": "Indietro",
     "nav.avancar": "Avanti",
@@ -7428,6 +7827,21 @@ const I18N = {
     "passo.q.voltar": "Осталось в уже пройденной миссии: пройдите её снова.",
     "lp.cicloAuto": "Сохранение или концовка в Steam указывает на New Game+. Выключите, если это первое прохождение.",
     "lp.aqui": "Я в этой главе",
+    "al.semSave": "Сохранение Alice: Madness Returns на этом компьютере не найдено",
+    "al.dentes": "Зубы",
+    "al.jogo": "Прогресс игры",
+    "al.bloco.lembrancas": "Воспоминания",
+    "al.bloco.garrafas": "Бутылки",
+    "al.bloco.focinhos": "Рыльца",
+    "al.nivel": "Уровень {n}",
+    "al.junto": "В том же месте",
+    "al.antes": "Прямо перед этим по пути",
+    "al.depois": "Сразу после этого по пути",
+    "al.par": "В сохранении есть только внутренние коды: эта запись и {nome} могут быть перепутаны.",
+    "al.custo": "Стоимость улучшений, в зубах",
+    "al.faltam": "Не хватает: {l}",
+    "al.extra": "Отмечено MadnessPatch",
+    "al.lista": "В версии для ПК нет своих достижений. Это список с консолей, проверенный по сохранению.",
     "nav.rotulo": "Навигация",
     "nav.voltar": "Назад",
     "nav.avancar": "Вперёд",
@@ -7872,6 +8286,21 @@ const I18N = {
     "passo.q.voltar": "Zostało w ukończonej misji: powtórz ją, by to zdobyć.",
     "lp.cicloAuto": "Zapis lub zakończenie na Steam wskazuje New Game+. Wyłącz, jeśli to pierwsze przejście.",
     "lp.aqui": "Jestem w tym rozdziale",
+    "al.semSave": "Nie znaleziono zapisu Alice: Madness Returns na tym komputerze",
+    "al.dentes": "Zęby",
+    "al.jogo": "Postęp w grze",
+    "al.bloco.lembrancas": "Wspomnienia",
+    "al.bloco.garrafas": "Butelki",
+    "al.bloco.focinhos": "Ryjki",
+    "al.nivel": "Poziom {n}",
+    "al.junto": "W tym samym miejscu",
+    "al.antes": "Tuż przed tym na drodze",
+    "al.depois": "Tuż po tym na drodze",
+    "al.par": "Zapis przechowuje tylko kody wewnętrzne: ten wpis i {nome} mogą być zamienione.",
+    "al.custo": "Koszt ulepszeń, w zębach",
+    "al.faltam": "Brakuje: {l}",
+    "al.extra": "Zapisane przez MadnessPatch",
+    "al.lista": "Wersja PC nie ma własnych osiągnięć. To lista z konsol, sprawdzona na podstawie zapisu.",
     "nav.rotulo": "Nawigacja",
     "nav.voltar": "Wstecz",
     "nav.avancar": "Dalej",
@@ -8316,6 +8745,21 @@ const I18N = {
     "passo.q.voltar": "Bitirdiğin bir görevde kaldı: almak için tekrar oyna.",
     "lp.cicloAuto": "Kayıt ya da Steam’deki bir son New Game+ gösteriyor. İlk oyunsa kapat.",
     "lp.aqui": "Bu bölümdeyim",
+    "al.semSave": "Bu bilgisayarda Alice: Madness Returns kaydı bulunamadı",
+    "al.dentes": "Dişler",
+    "al.jogo": "Oyun ilerlemesi",
+    "al.bloco.lembrancas": "Anılar",
+    "al.bloco.garrafas": "Şişeler",
+    "al.bloco.focinhos": "Domuz burunları",
+    "al.nivel": "Seviye {n}",
+    "al.junto": "Aynı yerde",
+    "al.antes": "Yolda hemen öncesinde",
+    "al.depois": "Yolda hemen sonrasında",
+    "al.par": "Kayıtta yalnızca iç kodlar var: bu kayıt ile {nome} yer değiştirmiş olabilir.",
+    "al.custo": "Geliştirme bedelleri, diş olarak",
+    "al.faltam": "Eksik: {l}",
+    "al.extra": "MadnessPatch tarafından kaydedildi",
+    "al.lista": "PC sürümünün kendi başarımları yok. Bu, kayıtla karşılaştırılan konsol listesidir.",
     "nav.rotulo": "Gezinme",
     "nav.voltar": "Geri",
     "nav.avancar": "İleri",
@@ -8760,6 +9204,21 @@ const I18N = {
     "passo.q.voltar": "クリア済みミッションに残っています。再挑戦して入手しましょう。",
     "lp.cicloAuto": "セーブまたはSteamのエンディングからNew Game+と判断しました。初回ならオフに。",
     "lp.aqui": "今この章にいる",
+    "al.semSave": "このコンピューターにAlice: Madness Returnsのセーブがありません",
+    "al.dentes": "歯",
+    "al.jogo": "ゲームの進行度",
+    "al.bloco.lembrancas": "記憶",
+    "al.bloco.garrafas": "ボトル",
+    "al.bloco.focinhos": "ブタの鼻",
+    "al.nivel": "レベル {n}",
+    "al.junto": "同じ場所",
+    "al.antes": "道順で直前",
+    "al.depois": "道順で直後",
+    "al.par": "セーブには内部コードしかないため、この項目と{nome}は入れ替わっている可能性があります。",
+    "al.custo": "強化費用（歯）",
+    "al.faltam": "残り：{l}",
+    "al.extra": "MadnessPatchによる記録",
+    "al.lista": "PC版に独自の実績はありません。家庭用版の一覧をセーブと照合しています。",
     "nav.rotulo": "ナビゲーション",
     "nav.voltar": "戻る",
     "nav.avancar": "進む",
@@ -9204,6 +9663,21 @@ const I18N = {
     "passo.q.voltar": "이미 끝낸 임무에 남아 있으니 다시 플레이해 얻으세요.",
     "lp.cicloAuto": "세이브 또는 Steam의 엔딩으로 New Game+로 봅니다. 첫 회차라면 끄세요.",
     "lp.aqui": "지금 이 장에 있음",
+    "al.semSave": "이 컴퓨터에서 Alice: Madness Returns 세이브를 찾지 못했습니다",
+    "al.dentes": "이빨",
+    "al.jogo": "게임 진행도",
+    "al.bloco.lembrancas": "기억",
+    "al.bloco.garrafas": "병",
+    "al.bloco.focinhos": "돼지 코",
+    "al.nivel": "레벨 {n}",
+    "al.junto": "같은 장소",
+    "al.antes": "길에서 바로 앞",
+    "al.depois": "길에서 바로 다음",
+    "al.par": "세이브에는 내부 코드만 있어 이 항목과 {nome}이(가) 서로 바뀌었을 수 있습니다.",
+    "al.custo": "강화 비용(이빨)",
+    "al.faltam": "남은 항목: {l}",
+    "al.extra": "MadnessPatch가 기록함",
+    "al.lista": "PC판에는 자체 도전 과제가 없습니다. 콘솔판 목록을 세이브와 대조한 것입니다.",
     "nav.rotulo": "탐색",
     "nav.voltar": "뒤로",
     "nav.avancar": "앞으로",
@@ -9648,6 +10122,21 @@ const I18N = {
     "passo.q.voltar": "它留在已完成的任务里：重玩即可获得。",
     "lp.cicloAuto": "存档或 Steam 结局显示这是 New Game+。若仍是一周目请关闭。",
     "lp.aqui": "我在这一章",
+    "al.semSave": "这台电脑上没有找到 Alice: Madness Returns 存档",
+    "al.dentes": "牙齿",
+    "al.jogo": "游戏进度",
+    "al.bloco.lembrancas": "记忆",
+    "al.bloco.garrafas": "瓶子",
+    "al.bloco.focinhos": "猪鼻子",
+    "al.nivel": "等级 {n}",
+    "al.junto": "在同一处",
+    "al.antes": "路线上的前一个",
+    "al.depois": "路线上的后一个",
+    "al.par": "存档只保存内部代码：此项与{nome}可能互换。",
+    "al.custo": "升级费用（牙齿）",
+    "al.faltam": "还缺：{l}",
+    "al.extra": "由 MadnessPatch 记录",
+    "al.lista": "PC 版没有自己的成就。这是主机版的列表，并与存档核对。",
     "nav.rotulo": "导航",
     "nav.voltar": "后退",
     "nav.avancar": "前进",
@@ -11058,7 +11547,7 @@ function renderJogos() {
     linha.appendChild(estado);
 
     // Ressalva no hover.
-    linha.title = g.leitura === "pagina" ? t("jogos.soMarcas") : g.leitura !== "completa" ? t("jogos.soAbertura") : g.chave === CHAVE_ER || g.chave === CHAVE_LP ? t("jogos.soSave") : t("jogos.completa");
+    linha.title = g.leitura === "pagina" ? t("jogos.soMarcas") : g.leitura !== "completa" ? t("jogos.soAbertura") : g.chave === CHAVE_ER || g.chave === CHAVE_LP || g.chave === CHAVE_AL ? t("jogos.soSave") : t("jogos.completa");
 
     if (daMaquina) {
       linha.addEventListener("click", () => {
@@ -11409,7 +11898,12 @@ function renderSyncLine() {
   const aberto = dot.getAttribute("aria-expanded") === "true";
   dot.className = "sync-dot";
   dot.setAttribute("aria-expanded", aberto ? "true" : "false");
-  // Lies of P: o estado da leitura; Khazan: onde ficam as marcas.
+  // Lies of P e Alice: o estado da leitura; Khazan: onde ficam as marcas.
+  if (naPaginaAl()) {
+    dot.classList.add(alSync && alSync.ok && !alSync.stale ? "on" : "off");
+    text.textContent = alLegenda();
+    return;
+  }
   if (naPaginaLp()) {
     dot.classList.add(lpSync && lpSync.ok && !lpSync.stale ? "on" : "off");
     text.textContent = lpLegenda();
@@ -11607,13 +12101,15 @@ function aplicarVista() {
     const eraEr = corpo.classList.contains("jogo-er");
     const eraKz = corpo.classList.contains("jogo-kz");
     const eraLp = corpo.classList.contains("jogo-lp");
+    const eraAl = corpo.classList.contains("jogo-al");
     corpo.classList.toggle("vista-hub", v === "hub");
     corpo.classList.toggle("vista-bibli", v === "bibli");
     corpo.classList.toggle("jogo-er", naPaginaEr());
     corpo.classList.toggle("jogo-kz", naPaginaKz());
     corpo.classList.toggle("jogo-lp", naPaginaLp());
+    corpo.classList.toggle("jogo-al", naPaginaAl());
     // Cada lado guarda o próprio tema.
-    if ((antes !== naTelaDeJogos() || eraEr !== naPaginaEr() || eraKz !== naPaginaKz() || eraLp !== naPaginaLp()) && typeof applyTheme === "function" && document.getElementById("themeToggle")) {
+    if ((antes !== naTelaDeJogos() || eraEr !== naPaginaEr() || eraKz !== naPaginaKz() || eraLp !== naPaginaLp() || eraAl !== naPaginaAl()) && typeof applyTheme === "function" && document.getElementById("themeToggle")) {
       applyTheme(guardado(chaveDoTema()));
     }
   }
@@ -11627,6 +12123,8 @@ function aplicarVista() {
   if (kz) kz.hidden = !naPaginaKz();
   const lp = document.getElementById("lp");
   if (lp) lp.hidden = !naPaginaLp();
+  const al = document.getElementById("al");
+  if (al) al.hidden = !naPaginaAl();
   atualizarNavegacao(v);
   const lugar = v + "|" + (typeof location !== "undefined" ? location.hash : "");
   if (aplicarVista.lugar !== undefined && aplicarVista.lugar !== lugar) {
@@ -11742,6 +12240,7 @@ function fazerPinos(g) {
 function sincronizado(g) {
   if (g && g.chave === CHAVE_ER) return !!(erSync && erSync.ok && !erSync.stale);
   if (g && g.chave === CHAVE_LP) return !!(lpSync && lpSync.ok && !lpSync.stale);
+  if (g && g.chave === CHAVE_AL) return !!(alSync && alSync.ok && !alSync.stale);
   if (g && g.chave === CHAVE_KZ) return false;
   return !!(g && g.leitura === "completa" && sync && sync.ok && !sync.stale);
 }
@@ -11880,7 +12379,7 @@ function vistos() {
   try { const v = JSON.parse(guardado(VISTO_CHAVE) || "null"); return Array.isArray(v) ? v : null; } catch (e) { return null; }
 }
 function temNovidade(g) {
-  if (!g || g.leitura !== "completa" || g.chave === CHAVE_ER || g.chave === CHAVE_LP) return false;
+  if (!g || g.leitura !== "completa" || g.chave === CHAVE_ER || g.chave === CHAVE_LP || g.chave === CHAVE_AL) return false;
   const agora = desbloqueados();
   if (!agora) return false;
   const antes = vistos();
@@ -12067,7 +12566,7 @@ function renderHub() {
   if (!lista) return;
   // Só redesenha quando algo mudou, para não recarregar artes nem perder a rolagem do trilho.
   // O idioma faz parte da assinatura.
-  const assinatura = v + "|" + JSON.stringify(lista) + "|" + daMaquinaLocal() + "|" + idiomaAtual + "|" + sincronizado({ chave: CHAVE_ER }) + sincronizado({ chave: CHAVE_LP });
+  const assinatura = v + "|" + JSON.stringify(lista) + "|" + daMaquinaLocal() + "|" + idiomaAtual + "|" + sincronizado({ chave: CHAVE_ER }) + sincronizado({ chave: CHAVE_LP }) + sincronizado({ chave: CHAVE_AL });
   if (renderHub.ultima === assinatura) return;
   renderHub.ultima = assinatura;
 
@@ -12464,7 +12963,7 @@ function atualizarNavegacao(v) {
   liga("navAvancar", () => { if (typeof history !== "undefined") history.forward(); });
   liga("navInicio", () => irPara(""));
   if (typeof window !== "undefined" && window.addEventListener) {
-    const trocou = () => { aplicarVista(); renderHub(); renderEr(); renderKz(); renderLp(); renderPassoSekiro(); renderSyncLine(); };
+    const trocou = () => { aplicarVista(); renderHub(); renderEr(); renderKz(); renderLp(); renderAl(); renderPassoSekiro(); renderSyncLine(); };
     window.addEventListener("hashchange", trocou);
     window.addEventListener("popstate", trocou);
   }
@@ -13560,7 +14059,7 @@ function passosSekiro() {
   });
 }
 function renderPassoSekiro() {
-  if (vistaAtual() !== "jogo" || naPaginaEr() || naPaginaKz() || naPaginaLp()) return;
+  if (vistaAtual() !== "jogo" || naPaginaEr() || naPaginaKz() || naPaginaLp() || naPaginaAl()) return;
   if (!passosDados) passosCarregar().then((j) => { if (j) renderPassoSekiro(); });
   desenharPasso("passoSk", passosSekiro());
 }
@@ -14188,6 +14687,553 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
   window.addEventListener("resize", () => {
     const j = typeof document !== "undefined" && document.getElementById("lpJanela");
     if (j && j.open && lpJ.bloco && lpDados) { lpDesenharLista(lpEstado()); lpPaginarDetalhe(true); }
+  });
+}
+
+/* ============================================ Alice: Madness Returns
+   O alice.json traz do save as lembranças, garrafas, focinhos, Radula Rooms,
+   armas, capítulos, dificuldades e contadores. A versão de PC não tem
+   conquistas próprias: vale a lista dos consoles, conferida pelo save. O que o
+   save não prova é marcado pelo jogador (rota /marcas). */
+const CHAVE_AL = "steam-19680";
+const AL_COLETAS = ["lembrancas", "garrafas", "focinhos", "radula"];
+const AL_ROMANOS = ["I", "II", "III", "IV", "V", "VI"];
+const AL_FACES = ["A", "2", "3", "4", "5", "6"];
+const AL_NAIPES = {
+  espadas: "M10 1C8 5 2 8 2 12.4A3.9 3.9 0 0 0 9 14.8C8.8 16.8 8 18.2 6.6 19H13.4C12 18.2 11.2 16.8 11 14.8A3.9 3.9 0 0 0 18 12.4C18 8 12 5 10 1Z",
+  paus: "M10 1A4.2 4.2 0 0 0 6.8 7.9A4.2 4.2 0 1 0 9 14.2C8.9 16.4 8.1 18.1 6.6 19H13.4C11.9 18.1 11.1 16.4 11 14.2A4.2 4.2 0 1 0 13.2 7.9A4.2 4.2 0 0 0 10 1Z",
+  ouros: "M10 1L17 10L10 19L3 10Z",
+  copas: "M10 19C7.4 14.6 1.6 11.6 1.6 6.6A4.3 4.3 0 0 1 10 4.9A4.3 4.3 0 0 1 18.4 6.6C18.4 11.6 12.6 14.6 10 19Z",
+};
+// Cartola, âncora, cogumelo, coroa, casa de bonecas e locomotiva, a figura de cada capítulo.
+const AL_FIGURAS = [
+  "M29 12Q50 6 71 12L67 58Q50 65 33 58ZM12 60Q22 57 32 63Q50 72 68 63Q78 57 88 60Q82 80 50 82Q18 80 12 60ZM58 22L72 18L74 34L58 37Z",
+  "M50 6A11 11 0 1 1 49.9 6ZM50 12A5 5 0 1 0 50.1 12ZM46 27H54V34H70V41H54V78Q70 76 76 60L68 62L82 46L90 66L83 62Q76 86 50 94Q24 86 17 62L10 66L18 46L32 62L24 60Q30 76 46 78V41H30V34H46Z",
+  "M8 50Q12 14 50 12Q88 14 92 50Q72 58 60 54L63 84Q50 92 37 84L40 54Q28 58 8 50ZM32 26A5 5 0 1 0 32.1 26ZM56 20A6 6 0 1 0 56.1 20ZM74 34A5 5 0 1 0 74.1 34ZM48 38A4 4 0 1 0 48.1 38Z",
+  "M12 30A5 5 0 1 1 17 34L32 50L46 24A6 6 0 1 1 54 24L68 50L83 34A5 5 0 1 1 88 30L80 70H20ZM20 74H80V84H20ZM50 54L43 62L50 69L57 62Z",
+  "M50 8L64 20V12H74V29L92 45L87 51L82 47V92H18V47L13 51L8 45ZM30 50V62H42V50ZM58 50V62H70V50ZM43 70V92H57V70ZM50 26A6 6 0 1 0 50.1 26Z",
+  "M10 30H38V22H34V16H62V22H58V40H68V24H64V16H80V24H76V40Q88 42 88 54V64H94L98 76H10ZM18 38V50H30V38ZM24 80A9 9 0 1 1 23.9 80ZM50 80A9 9 0 1 1 49.9 80ZM76 80A9 9 0 1 1 75.9 80Z",
+];
+const AL_CARTAS = ["paus", "espadas", "ouros", "copas", "ouros", "espadas"];
+let alDados = null;
+let alPedido = null;
+let alSync = null;
+let alConsulta = 0;
+let alCarimbo = "";
+const alJ = { bloco: null, filtro: "todos", cap: 0, busca: "", pagina: 0, sel: null, folhas: 1, porFolha: 12, detPag: 0, detFolhas: 1 };
+
+function naPaginaAl() { return jogoAtual() === CHAVE_AL; }
+function listaTemAl() {
+  const l = listaDeJogos();
+  return !!(l && l.some((g) => g.chave === CHAVE_AL));
+}
+
+function alCarregar() {
+  if (alDados) return Promise.resolve(alDados);
+  if (alPedido) return alPedido;
+  if (typeof fetch !== "function") return Promise.resolve(null);
+  alPedido = fetch("app/alice/dados.json")
+    .then((r) => (r && r.ok ? r.json() : null))
+    .then((j) => (j && j.formato === 1 ? j : null))
+    .catch(() => null)
+    .then((j) => { alPedido = null; if (j) alDados = j; return j; });
+  return alPedido;
+}
+
+async function alLer() {
+  if (NO_NAVEGADOR || typeof fetch !== "function") return;
+  alConsulta = Date.now();
+  let j = null;
+  try {
+    const r = await fetch("alice.json?t=" + Date.now(), { cache: "no-store" });
+    j = await r.json();
+  } catch (e) {
+    j = null;
+  }
+  if (j && j.jogo === "alice") alAplicar(j);
+  else if (j && j.ok === false) alAplicar({ jogo: "alice", ok: false, error: j.error || "not-generated-yet" });
+  // Serviço fora do ar: a última leitura fica, marcada como antiga.
+  else if (!j && alSync && alSync.ok && !alSync.stale) alAplicar(Object.assign({}, alSync, { stale: { copia: true } }));
+}
+function alAplicar(j) {
+  const c = JSON.stringify([j.ok, j.generatedAt, j.error, !!j.stale]);
+  if (c === alCarimbo) return;
+  alCarimbo = c;
+  alSync = j;
+  renderAl();
+  renderSyncLine();
+  if (vistaAtual() === "hub") renderHub();
+}
+
+/* ------------------------------------------------------------ progresso */
+
+function alMarcas() { return marcasDoJogo("alice").conj; }
+function alLista(b) { return b === "conquistas" ? alDados.conquistas : alDados.listas[b] || []; }
+function alConquista(id) { return alDados.conquistas.find((c) => c.id === id) || null; }
+
+/** Quanto o save já tem do que uma conquista pede: [tem, total]; nulo se ele não conta. */
+function alConta(s, c) {
+  if (!s || !c.prova) return null;
+  const [tipo, a, b] = c.prova;
+  if (tipo === "nivel") return b > 1 ? [Object.values(s.armas).filter((n) => n >= a).length, b] : null;
+  if (tipo !== "conta") return null;
+  const maiores = s.maiores.filter(Boolean).length;
+  const tem = a === "lembrancas" ? s.lembrancas.length + maiores
+    : a === "familia" ? s.lembrancas.filter((x) => /_(Lizzie|Mother|Father)$/.test(x)).length
+    : a === "focinhos" ? s.focinhos.length
+    : a === "radula" ? s.radula.filter(Boolean).length
+    : a === "tintas" ? s.tintas : s.contadores[a];
+  return [Math.min(tem, b), b];
+}
+function alProvada(s, c) {
+  if (!s || !c.prova) return false;
+  const [tipo, a, b] = c.prova, terminou = s.completo || s.capitulos.every(Boolean);
+  if (tipo === "arma") return s.armas[a] >= b;
+  if (tipo === "nivel") return Object.values(s.armas).filter((n) => n >= a).length >= b;
+  if (tipo === "trecho") return !!s.trechos[a] || !!s.capitulos[0] || terminou;
+  if (tipo === "capitulo") return !!s.capitulos[a - 1] || s.completo;
+  if (tipo === "jogo") return terminou && (a === 0 || Math.min(...s.dificuldades) >= a);
+  if (tipo === "nightmare1") return !!s.capitulos[0] && s.dificuldades[0] >= 3;
+  if (tipo === "calma") return terminou && s.histeria <= 1;
+  if (tipo === "focinhos") return [1, 2, 3, 4, 5].some((n) => { const l = alDados.listas.focinhos.filter((r) => r.cap === n); return l.every((r) => s.focinhos.includes(r.codigo)); });
+  const conta = alConta(s, c);
+  return !!conta && conta[0] >= conta[1];
+}
+
+/** O estado de tudo de uma vez: { "<bloco>:<id>": "save" | "extra" | "marca" }, mais o capítulo atual. */
+function alEstado() {
+  const s = alSync && alSync.ok ? alSync : null, marcas = alMarcas(), feitos = new Map();
+  const por = (b, r, tem) => {
+    const k = b + ":" + r.id;
+    if (tem) feitos.set(k, "save");
+    else if (b === "conquistas" && s && s.anotadas && s.anotadas.includes(r.i)) feitos.set(k, "extra");
+    else if (marcas.has(k) && (!s || (b === "conquistas" && !r.prova))) feitos.set(k, "marca");
+  };
+  const l = alDados.listas;
+  for (const b of ["lembrancas", "garrafas", "focinhos"]) {
+    const tem = new Set(s ? s[b] : []);
+    for (const r of l[b]) por(b, r, r.codigo ? tem.has(r.codigo) : !!(s && s.maiores[r.maior - 1]));
+  }
+  for (const r of l.radula) por("radula", r, !!(s && s.radula[r.sala]));
+  for (const r of l.armas) por("armas", r, !!(s && s.armas[r.arma] > 0));
+  for (const r of l.capitulos) por("capitulos", r, !!(s && (s.capitulos[r.cap - 1] || s.completo)));
+  for (const r of alDados.conquistas) por("conquistas", r, alProvada(s, r));
+  let capitulo = 1;
+  if (s && s.capituloDoMapa) capitulo = s.capituloDoMapa;
+  else for (const r of l.capitulos) if (feitos.has("capitulos:" + r.id)) capitulo = Math.min(6, r.cap + 1);
+  return { s, feitos, capitulo };
+}
+function alFeitos(e, b, cap) {
+  const l = alLista(b).filter((r) => !cap || r.cap === cap);
+  return [l.filter((r) => e.feitos.has(b + ":" + r.id)).length, l.length];
+}
+
+/** Com o save lido, só o que ele não prova aceita a marca do jogador. */
+function alMarcavel(e, b, r) {
+  if (!podeMarcar("alice")) return false;
+  const de = e.feitos.get(b + ":" + r.id);
+  return (!de || de === "marca") && (!e.s || (b === "conquistas" && !r.prova));
+}
+function alMarcar(chave) { marcar("alice", chave, renderAl); }
+
+/* ------------------------------------------------------------ próximo passo */
+
+/** A rota da platina: o que há no capítulo atual, o que ficou para trás e o que vem adiante. */
+function alPassos(e) {
+  const cap = e.capitulo, passos = [];
+  const pendente = (id) => { const c = alConquista(id); return e.feitos.has("conquistas:" + id) ? null : c; };
+  const lugar = (n) => [n < cap ? "atras" : n > cap ? "frente" : "agora", AL_ROMANOS[n - 1]];
+  const coletas = [
+    ["lembrancas", "pegar", ["everything-fit-to-remember"]],
+    ["focinhos", "pegar", ["nothing-like-the-smell-of-bacon", "seasoned-campaigner"]],
+    ["radula", null, ["shooting-the-moon", "painting-the-town-red"]],
+  ];
+  const serve = new Set(coletas.flatMap((x) => x[2]).concat("family-memories-fond-and-faded"));
+  for (const [b, acao, ids] of coletas) {
+    const c = ids.map(pendente).find(Boolean);
+    if (!c) continue;
+    for (let n = 1; n <= 5; n++) {
+      const faltam = alLista(b).filter((r) => r.cap === n && !e.feitos.has(b + ":" + r.id));
+      if (!faltam.length) continue;
+      const [tem, total] = alFeitos(e, b);
+      const nomes = faltam.slice(0, 3).map((r) => r.n + " (" + r.onde + ")").join(", ") + (faltam.length > 3 ? " +" + (faltam.length - 3) : "");
+      const dica = b === "radula" ? faltam[0].como : alDados.dicas[b];
+      passos.push({
+        peso: n === cap ? 10 : n < cap ? 40 + n : 100 + n * 10, id: b + ":" + n, nome: alNomeBloco(b) + ": " + alDados.listas.capitulos[n - 1].n, acao,
+        porque: lugar(n), conquista: c.n, pede: c.d, andamento: [tem, total], onde: "", como: t("al.faltam", { l: nomes }) + ". " + erTexto(dica), marcar: null,
+        abrir: () => alAbrir(b, b + ":" + faltam[0].id, null, n),
+      });
+    }
+  }
+  // Terminar na dificuldade maior vale por todas; só ela entra na rota.
+  const jogo = alDados.conquistas.filter((c) => c.prova && c.prova[0] === "jogo" && pendente(c.id)).pop();
+  for (const c of alDados.conquistas) {
+    if (serve.has(c.id) || !pendente(c.id)) continue;
+    const doJogo = c.prova && c.prova[0] === "jogo";
+    if (doJogo && c !== jogo) continue;
+    const solta = c.categoria === "combate" || c.categoria === "melhoria";
+    const peso = doJogo ? 300 : c.categoria === "dificuldade" ? 290
+      : c.categoria === "arma" ? (c.cap <= cap ? 5 : 100 + c.cap * 10)
+      : c.categoria === "historia" ? (c.cap <= cap ? 20 : 105 + c.cap * 10)
+      : c.cap === cap ? 15 : c.cap < cap ? (solta ? 30 : 50) + c.cap : 103 + c.cap * 10;
+    passos.push({
+      peso: peso + c.i / 100, id: "conquistas:" + c.id, nome: c.n, acao: null, conquista: c.n, pede: c.d, onde: solta || doJogo ? "" : alDados.listas.capitulos[c.cap - 1].n,
+      porque: doJogo || c.categoria === "dificuldade" ? ["final"] : !c.prova && e.s ? ["marca"] : solta && c.cap <= cap ? ["quando"] : lugar(c.cap),
+      andamento: alConta(e.s, c), como: c.como, marcar: alMarcavel(e, "conquistas", c) ? () => alMarcar("conquistas:" + c.id) : null,
+      abrir: () => alAbrir("conquistas", "conquistas:" + c.id),
+    });
+  }
+  passos.sort((a, b) => a.peso - b.peso);
+  // Os seguintes à mostra servem a conquistas diferentes.
+  const vistos = new Set(), frente = [];
+  for (const p of passos) { if (frente.length === 3) break; if (!vistos.has(p.conquista)) { vistos.add(p.conquista); frente.push(p); } }
+  return [...frente, ...passos.filter((p) => !frente.includes(p))];
+}
+
+/* ------------------------------------------------------------ página */
+
+function alNomeBloco(b) {
+  if (b === "radula") return "Radula Rooms";
+  if (b === "armas") return t("er.bloco.armas");
+  if (b === "conquistas") return t("kz.bloco.conquistas");
+  if (b === "capitulos") return t("lp.bloco.capitulos");
+  return t("al.bloco." + b);
+}
+function alNaipe(i) { return '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + AL_NAIPES[AL_CARTAS[i]] + '"/></svg>'; }
+function alNiveis(n) { return '<span class="al-niveis" role="img" aria-label="' + erEsc(t("al.nivel", { n })) + '">' + [1, 2, 3, 4].map((i) => "<u" + (i <= n ? ' class="sim"' : "") + "></u>").join("") + "</span>"; }
+
+function alMontar() {
+  const caixa = document.getElementById("alCartas");
+  if (!caixa || caixa.dataset.montado) return;
+  caixa.dataset.montado = "1";
+  AL_FACES.forEach((face, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "al-carta" + (AL_CARTAS[i] === "ouros" || AL_CARTAS[i] === "copas" ? " vermelha" : "");
+    b.setAttribute("aria-haspopup", "dialog");
+    b.innerHTML = '<span class="al-canto" aria-hidden="true">' + face + alNaipe(i) + '</span><span class="al-carta-nome" translate="no"></span><span class="al-figura"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="' + AL_FIGURAS[i] + '"/></svg></span><span class="al-contas"></span>';
+    b.addEventListener("click", () => alAbrir("capitulos", "capitulos:capitulo-" + (i + 1), b));
+    caixa.appendChild(b);
+  });
+  const grupos = document.getElementById("alGrupos");
+  const grupo = (id, blocos) => {
+    const sec = document.createElement("section");
+    sec.className = "al-grupo";
+    sec.innerHTML = '<h2 data-al-grupo="' + id + '"></h2><div class="al-blocos"></div>';
+    for (const [b, sel] of blocos) {
+      const bt = document.createElement("button");
+      bt.type = "button";
+      bt.className = "al-bloco";
+      bt.dataset.al = b;
+      if (sel) bt.dataset.alSel = sel;
+      bt.setAttribute("aria-haspopup", "dialog");
+      bt.innerHTML = '<span class="al-bloco-nome"></span><span class="al-bloco-num"></span>';
+      bt.addEventListener("click", () => alAbrir(b, sel ? b + ":" + sel : null, bt));
+      sec.querySelector(".al-blocos").appendChild(bt);
+    }
+    grupos.appendChild(sec);
+  };
+  grupo("coletas", AL_COLETAS.map((b) => [b, null]));
+  grupo("armas", alDados.listas.armas.map((a) => ["armas", a.id]));
+  const sorriso = document.getElementById("alSorriso");
+  sorriso.addEventListener("click", () => alAbrir("conquistas", null, sorriso));
+}
+
+/** 22 dentes em cada fileira; os das conquistas obtidas acendem do meio para os cantos. */
+function alDentes(n) {
+  const curva = (x, fundo) => 56 + fundo * 4 * x * (1 - x);
+  const px = (x) => (10 + 220 * x).toFixed(1), py = (x, f) => curva(x, f).toFixed(1);
+  const lados = 22, linha = (f) => Array.from({ length: 23 }, (_, i) => px(i / 22) + " " + py(i / 22, f));
+  let g = '<path class="al-boca" d="M' + linha(24).join("L") + "L" + linha(80).reverse().join("L") + 'Z"/>';
+  const ordem = [];
+  for (let i = 0; i < lados; i++) for (const cima of [true, false]) ordem.push({ i, cima, d: Math.abs(i - 10.5) + (cima ? 0 : 0.25) });
+  ordem.sort((a, b) => a.d - b.d);
+  ordem.forEach((o, k) => {
+    const a = (o.i + 0.09) / lados, b = (o.i + 0.91) / lados, m = (a + b) / 2, raiz = o.cima ? 26 : 78, ponta = o.cima ? 54 : 50;
+    const lado = o.cima ? 44 : 60;
+    g += '<path class="al-dente' + (k < n ? " sim" : "") + '" d="M' + px(a) + " " + py(a, raiz) + "L" + px(b) + " " + py(b, raiz) + "L" + px(b) + " " + py(b, lado) + "L" + px(m) + " " + py(m, ponta) + "L" + px(a) + " " + py(a, lado) + 'Z"/>';
+  });
+  return g;
+}
+
+function alLegenda() {
+  const s = alSync;
+  if (!s) return t("er.estado.semLeitura");
+  if (s.ok) return t(s.stale ? "er.estado.antigo" : "lp.origem.save");
+  return t(s.error === "no-save-found" ? "al.semSave" : "er.estado.semLeitura");
+}
+
+function renderAl() {
+  if (typeof document === "undefined") return;
+  const sec = document.getElementById("al");
+  if (!sec) return;
+  sec.hidden = !naPaginaAl();
+  if (sec.hidden) return;
+  if (Date.now() - alConsulta > 4000) alLer();
+  lerMarcas("alice", renderAl);
+  document.getElementById("alSub").textContent = alLegenda();
+  if (!alDados) { alCarregar().then((j) => { if (j) renderAl(); }); return; }
+  alMontar();
+  const e = alEstado(), s = e.s;
+  const [n, total] = alFeitos(e, "conquistas");
+  document.getElementById("alPct").textContent = Math.floor((100 * n) / total) + "%";
+  document.getElementById("alConqNum").textContent = decimal(n, 0);
+  document.getElementById("alConqDe").textContent = "/ " + decimal(total, 0);
+  const dentes = document.getElementById("alDentes");
+  if (dentes.dataset.n !== String(n)) { dentes.dataset.n = String(n); dentes.innerHTML = alDentes(n); }
+  document.getElementById("alCapitulo").textContent = s ? AL_ROMANOS[e.capitulo - 1] : "—";
+  document.getElementById("alDinheiro").textContent = s ? decimal(s.dentes, 0) : "—";
+  const horas = s ? s.segundos / 3600 : 0;
+  document.getElementById("alTempo").textContent = s ? decimal(horas, horas < 100 ? 1 : 0) + " h" : "—";
+  document.getElementById("alJogo").textContent = s ? Math.floor(s.avanco * 100 + 1e-6) + "%" : "—";
+  desenharPasso("passoAl", alPassos(e));
+  document.querySelectorAll(".al-carta").forEach((b, i) => {
+    const c = alDados.listas.capitulos[i], feito = e.feitos.has("capitulos:" + c.id);
+    const alcancado = feito || (s && (c.cap <= e.capitulo || AL_COLETAS.some((x) => alFeitos(e, x, c.cap)[0] > 0)));
+    b.classList.toggle("verso", !alcancado);
+    b.classList.toggle("atual", !!s && c.cap === e.capitulo);
+    b.querySelector(".al-carta-nome").textContent = c.n;
+    const conta = (nome, tem, de, classe) => '<span class="al-conta' + classe + '"><span>' + erEsc(nome) + "</span><b>" + tem + "/" + de + '</b><i style="--al-parte:' + (100 * tem / de).toFixed(1) + '%"></i></span>';
+    const contas = AL_COLETAS.map((x) => [x, ...alFeitos(e, x, c.cap)]).filter((x) => x[2]);
+    const soma = contas.reduce((v, x) => [v[0] + x[1], v[1] + x[2]], [0, 0]);
+    b.querySelector(".al-contas").innerHTML = contas.length
+      ? contas.map((x) => conta(x[0] === "radula" ? "Radula" : alNomeBloco(x[0]), x[1], x[2], "")).join("") + conta("", soma[0], soma[1], " total") : "";
+  });
+  for (const h of document.querySelectorAll("[data-al-grupo]")) h.textContent = t(h.dataset.alGrupo === "armas" ? "lp.grupo.arsenal" : "kz.det.coletas");
+  for (const bt of document.querySelectorAll(".al-bloco")) {
+    const b = bt.dataset.al, num = bt.querySelector(".al-bloco-num"), nome = bt.querySelector(".al-bloco-nome");
+    if (bt.dataset.alSel) {
+      const a = alDados.listas.armas.find((x) => x.id === bt.dataset.alSel);
+      nome.textContent = a.n;
+      num.innerHTML = alNiveis(s ? s.armas[a.arma] : 0);
+      continue;
+    }
+    const [tem, de] = alFeitos(e, b);
+    bt.classList.toggle("cheio", tem === de);
+    nome.textContent = alNomeBloco(b);
+    num.textContent = decimal(tem, 0) + " / " + decimal(de, 0);
+  }
+  if (document.getElementById("alJanela").open && alJ.bloco) { alFerramentas(); alDesenharLista(e); alDesenharDetalhe(e, true); }
+}
+
+/* ------------------------------------------------------------ janela */
+
+function alNomeLinha(b, r) { return (["garrafas", "focinhos", "radula", "capitulos"].includes(b) ? AL_ROMANOS[r.cap - 1] + ". " : "") + r.n; }
+function alSub(b, r) { return b === "conquistas" ? alDados.listas.capitulos[r.cap - 1].n : r.onde || ""; }
+function alFerramentas() {
+  document.getElementById("alJanelaTitulo").textContent = alNomeBloco(alJ.bloco);
+  const chips = document.getElementById("alChips");
+  chips.innerHTML = "";
+  const chip = (texto, ativo, fn) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "kz-chip";
+    b.textContent = texto;
+    b.setAttribute("aria-pressed", ativo ? "true" : "false");
+    b.addEventListener("click", () => { fn(); alJ.pagina = 0; alFerramentas(); alDesenharLista(alEstado()); });
+    chips.appendChild(b);
+  };
+  for (const id of ["todos", "feitos", "faltam"]) chip(t("kz.filtro." + id), alJ.filtro === id, () => { alJ.filtro = id; });
+  if (AL_COLETAS.includes(alJ.bloco)) {
+    const caps = [...new Set(alLista(alJ.bloco).map((r) => r.cap))];
+    for (const n of caps) chip(AL_ROMANOS[n - 1], alJ.cap === n, () => { alJ.cap = alJ.cap === n ? 0 : n; });
+  }
+}
+function alLinhas(e) {
+  const q = erSemAcento(alJ.busca.trim()), b = alJ.bloco;
+  return alLista(b).filter((r) => (alJ.filtro === "todos" || e.feitos.has(b + ":" + r.id) === (alJ.filtro === "feitos")) && (!alJ.cap || r.cap === alJ.cap) &&
+    (!q || erSemAcento(r.n).indexOf(q) >= 0 || erSemAcento(alSub(b, r)).indexOf(q) >= 0));
+}
+function alDesenharLista(e) {
+  const ol = document.getElementById("alLista"), b = alJ.bloco;
+  const linhas = alLinhas(e);
+  const altura = Number(ol.clientHeight) || 0;
+  alJ.porFolha = altura > 0 ? Math.max(1, Math.floor((altura - 16) / (erRem() * 2.35 + 2))) : 12;
+  alJ.folhas = Math.max(1, Math.ceil(linhas.length / alJ.porFolha));
+  alJ.pagina = Math.max(0, Math.min(alJ.folhas - 1, alJ.pagina));
+  ol.innerHTML = linhas.length ? "" : '<li class="kz-vazio">' + erEsc(t("er.vazio")) + "</li>";
+  for (const r of linhas.slice(alJ.pagina * alJ.porFolha, (alJ.pagina + 1) * alJ.porFolha)) {
+    const id = b + ":" + r.id, feito = e.feitos.has(id);
+    const li = document.createElement("li");
+    const bt = document.createElement("button");
+    bt.type = "button";
+    bt.className = "kz-linha" + (feito ? " feita" : "");
+    if (alJ.sel === id) bt.setAttribute("aria-current", "true");
+    bt.innerHTML = '<i class="kz-feita' + (feito ? " sim" : "") + '"></i><span class="kz-linha-nome" translate="no">' + erEsc(alNomeLinha(b, r)) +
+      '</span><span class="kz-linha-sub" translate="no">' + erEsc(alSub(b, r)) + "</span>";
+    bt.addEventListener("click", () => { alJ.sel = id; const x = alEstado(); alDesenharLista(x); alDesenharDetalhe(x, false); });
+    li.appendChild(bt);
+    ol.appendChild(li);
+  }
+  const pag = document.getElementById("alPaginas");
+  pag.hidden = alJ.folhas < 2;
+  pag.querySelector(".folha-num").textContent = (alJ.pagina + 1) + " / " + alJ.folhas;
+  pag.querySelector(".folha-antes").disabled = alJ.pagina === 0;
+  pag.querySelector(".folha-depois").disabled = alJ.pagina >= alJ.folhas - 1;
+  document.getElementById("alJanela").classList.toggle("vendo-detalhe", alJ.sel !== null && !naMesa());
+}
+function alFolhear(d) {
+  const p = Math.max(0, Math.min(alJ.folhas - 1, alJ.pagina + d));
+  if (p === alJ.pagina) return;
+  alJ.pagina = p;
+  alDesenharLista(alEstado());
+}
+
+function alDesenharDetalhe(e, manter) {
+  const caixa = document.getElementById("alDetalhe"), b = alJ.bloco;
+  caixa.innerHTML = "";
+  const r = alLista(b).find((x) => b + ":" + x.id === alJ.sel);
+  if (!r) { caixa.innerHTML = '<p class="kz-det-vazio">' + erEsc(b === "conquistas" ? t("al.lista") : t("er.det.escolha")) + "</p>"; return; }
+  const voltar = document.createElement("button");
+  voltar.type = "button";
+  voltar.className = "kz-bt kz-det-voltar";
+  voltar.textContent = "‹ " + t("er.det.voltar");
+  voltar.addEventListener("click", () => { alJ.sel = null; const x = alEstado(); alDesenharLista(x); alDesenharDetalhe(x, false); });
+  caixa.appendChild(voltar);
+  const c = document.createElement("div");
+  c.className = "kz-det-conteudo";
+  const de = e.feitos.get(alJ.sel), conta = b === "conquistas" ? alConta(e.s, r) : null;
+  c.innerHTML = '<h3 translate="no">' + erEsc(r.n) + '</h3><div class="kz-det-meta">' + [t("lp.capitulo") + " " + AL_ROMANOS[r.cap - 1], r.quem || "",
+    conta ? t("passo.andamento", { tem: decimal(conta[0], 0), total: decimal(conta[1], 0) }) : "",
+    b === "armas" && e.s && e.s.armas[r.arma] ? t("al.nivel", { n: e.s.armas[r.arma] }) : "",
+    de === "save" ? t("lp.origem.save") : de === "extra" ? t("al.extra") : ""].filter(Boolean).map((x) => "<span>" + erEsc(x) + "</span>").join("") + "</div>";
+  caixa.appendChild(c);
+  const add = (titulo, conteudo) => { if (conteudo) c.appendChild(kzSecao(conteudo, titulo)); };
+  const elo = (bloco, x) => {
+    const bt = document.createElement("button");
+    bt.type = "button";
+    bt.className = "kz-elo" + (e.feitos.has(bloco + ":" + x.id) ? " feito" : "");
+    bt.setAttribute("translate", "no");
+    bt.textContent = x.n;
+    bt.addEventListener("click", () => alAbrir(bloco, bloco + ":" + x.id));
+    return bt;
+  };
+  const elos = (l) => (l.length ? kzElos(l) : null);
+  // "<bloco>:<id>" -> elo para o registro.
+  const refs = (l) => elos(l.filter(Boolean).map((k) => { const [bl, id] = k.split(":"); return elo(bl, alLista(bl).find((x) => x.id === id)); }));
+  if (alMarcavel(e, b, r)) {
+    const bt = document.createElement("button");
+    bt.type = "button";
+    bt.className = "kz-marcar";
+    bt.setAttribute("aria-pressed", de ? "true" : "false");
+    const verbo = b === "conquistas" ? "desbloquear" : b === "capitulos" || b === "radula" ? "concluir" : "obter";
+    bt.textContent = t((de ? "kz.feito." : "kz.marcar.") + verbo);
+    bt.addEventListener("click", () => alMarcar(alJ.sel));
+    c.appendChild(bt);
+  }
+  if (b === "capitulos") {
+    if (r.lugares.length) add(t("er.det.areas"), r.lugares.join(" · "));
+    for (const x of AL_COLETAS) {
+      const faltam = alLista(x).filter((y) => y.cap === r.cap && !e.feitos.has(x + ":" + y.id));
+      add(alNomeBloco(x) + " · " + t("kz.filtro.faltam"), elos(faltam.map((y) => elo(x, y))));
+    }
+    add(t("kz.bloco.conquistas"), elos(alDados.conquistas.filter((y) => y.cap === r.cap).map((y) => elo("conquistas", y))));
+  } else {
+    add(t("kz.det.sobre"), erTexto(r.d));
+    add(t("kz.det.onde"), r.onde);
+    add(t("kz.det.como"), erTexto(r.como || alDados.dicas[b]));
+    if (r.custos) add(t("al.custo"), r.custos.map((x, i) => t("al.nivel", { n: i + 2 }) + ": " + decimal(x, 0)).join(" · "));
+    add(t("al.junto"), refs(r.junto || []));
+    add(t("al.antes"), refs([r.antes]));
+    add(t("al.depois"), refs([r.depois]));
+    if (r.par) add(t("er.det.aviso"), t("al.par", { nome: alLista(b).find((x) => x.id === r.par).n }));
+    const conquista = b !== "conquistas" && r.conquista && alConquista(r.conquista);
+    if (conquista) add(t("kz.det.conquista"), elos([elo("conquistas", conquista)]));
+    if (b === "conquistas") {
+      if (!r.prova && e.s && !de) add(t("er.det.aviso"), t("passo.q.marca"));
+      const campo = r.prova && (r.prova[0] === "conta" ? r.prova[1] : r.prova[0]);
+      const lista = campo === "familia" ? "lembrancas" : campo === "tintas" ? "radula" : campo;
+      if (AL_COLETAS.includes(lista) && !de) add(t("kz.filtro.faltam"), elos(alLista(lista).filter((x) => !e.feitos.has(lista + ":" + x.id) && (campo !== "familia" || /Lizzie|Mother|Father/.test(x.quem))).map((x) => elo(lista, x))));
+    }
+  }
+  alPaginarDetalhe(manter);
+}
+
+/** O detalhe que não cabe vira páginas no computador; no celular ele rola. */
+function alPaginarDetalhe(manter) {
+  const caixa = document.getElementById("alDetalhe");
+  const c = caixa.querySelector(".kz-det-conteudo");
+  if (!c) return;
+  if (!manter) alJ.detPag = 0;
+  c.style.maxHeight = "";
+  c.scrollTop = 0;
+  const alto = Number(c.clientHeight) || 0;
+  const quebras = naMesa() && alto > 0 && Number(c.scrollHeight) > alto + 1 ? erQuebras(c, alto) : [0];
+  alJ.detFolhas = quebras.length;
+  alJ.detPag = Math.max(0, Math.min(alJ.detPag, quebras.length - 1));
+  const ini = quebras[alJ.detPag];
+  if (quebras.length > 1) c.style.maxHeight = Math.max(1, Math.min(alto, (alJ.detPag + 1 < quebras.length ? quebras[alJ.detPag + 1] : ini + alto) - ini)) + "px";
+  c.scrollTop = ini;
+  let f = caixa.querySelector(".kz-det-folhas");
+  if (quebras.length < 2) { if (f) f.remove(); return; }
+  if (!f) {
+    f = document.createElement("div");
+    f.className = "kz-det-folhas";
+    f.innerHTML = '<button type="button" class="det-antes" aria-label="Previous">‹</button><span class="det-num"></span><button type="button" class="det-depois" aria-label="Next">›</button>';
+    f.querySelector(".det-antes").addEventListener("click", () => { alJ.detPag--; alPaginarDetalhe(true); });
+    f.querySelector(".det-depois").addEventListener("click", () => { alJ.detPag++; alPaginarDetalhe(true); });
+    caixa.appendChild(f);
+  }
+  f.querySelector(".det-num").textContent = (alJ.detPag + 1) + " / " + quebras.length;
+  f.querySelector(".det-antes").disabled = alJ.detPag === 0;
+  f.querySelector(".det-depois").disabled = alJ.detPag >= quebras.length - 1;
+}
+
+function alLigarJanela(j) {
+  if (j.dataset.alLigada) return;
+  j.dataset.alLigada = "1";
+  ligarJanela(j, null);
+  const pag = document.getElementById("alPaginas");
+  pag.querySelector(".folha-antes").addEventListener("click", () => alFolhear(-1));
+  pag.querySelector(".folha-depois").addEventListener("click", () => alFolhear(1));
+  let ultima = 0;
+  j.addEventListener("wheel", (ev) => {
+    if (!naMesa()) return;
+    const noDetalhe = ev.target && ev.target.closest && ev.target.closest(".kz-detalhe");
+    if (noDetalhe ? alJ.detFolhas < 2 : alJ.folhas < 2) return;
+    ev.preventDefault();
+    const agora = Date.now();
+    if (agora - ultima < 350 || !ev.deltaY) return;
+    ultima = agora;
+    const d = ev.deltaY > 0 ? 1 : -1;
+    if (noDetalhe) { alJ.detPag = Math.max(0, Math.min(alJ.detFolhas - 1, alJ.detPag + d)); alPaginarDetalhe(true); } else alFolhear(d);
+  }, { passive: false });
+  j.addEventListener("keydown", (ev) => {
+    if (ev.target && ev.target.tagName === "INPUT") return;
+    if (ev.key === "ArrowRight" || ev.key === "PageDown") { ev.preventDefault(); alFolhear(1); }
+    else if (ev.key === "ArrowLeft" || ev.key === "PageUp") { ev.preventDefault(); alFolhear(-1); }
+  });
+  const busca = document.getElementById("alBusca");
+  let espera = null;
+  busca.addEventListener("input", () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => { alJ.busca = busca.value || ""; alJ.pagina = 0; alDesenharLista(alEstado()); }, 220);
+  });
+  j.addEventListener("close", () => { alJ.sel = null; j.classList.remove("vendo-detalhe"); });
+}
+
+/** Abre a janela de um bloco; com `id`, já mostra o registro; com `cap`, só o daquele capítulo. */
+async function alAbrir(bloco, id, botao, cap) {
+  const j = document.getElementById("alJanela");
+  if (!j || !(await alCarregar())) return;
+  alLigarJanela(j);
+  alJ.bloco = bloco;
+  alJ.sel = id || null;
+  alJ.filtro = "todos"; alJ.busca = ""; alJ.pagina = 0; alJ.cap = cap || 0;
+  document.getElementById("alBusca").value = "";
+  if (!j.open) abrirJanela(j, botao || null);
+  alFerramentas();
+  const e = alEstado();
+  alDesenharLista(e);
+  const k = alLinhas(e).findIndex((r) => bloco + ":" + r.id === alJ.sel);
+  if (k >= alJ.porFolha) { alJ.pagina = Math.floor(k / alJ.porFolha); alDesenharLista(e); }
+  alDesenharDetalhe(e, false);
+}
+
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("resize", () => {
+    const j = typeof document !== "undefined" && document.getElementById("alJanela");
+    if (j && j.open && alJ.bloco && alDados) { alDesenharLista(alEstado()); alPaginarDetalhe(true); }
   });
 }
 
@@ -14948,11 +15994,12 @@ function render() {
   renderEstados();
   renderJogos();
   // Com a página do jogo visível, o conteúdo conta como visto.
-  if (vistaAtual() === "jogo" && !naPaginaEr() && !naPaginaKz() && !naPaginaLp()) marcarDesbloqueiosVistos();
+  if (vistaAtual() === "jogo" && !naPaginaEr() && !naPaginaKz() && !naPaginaLp() && !naPaginaAl()) marcarDesbloqueiosVistos();
   renderHub();
   renderEr();
   renderKz();
   renderLp();
+  renderAl();
   renderPassoSekiro();
   renderDeaths();
   renderTempo();
@@ -15368,7 +16415,7 @@ function applyTheme(t) {
   botao.title = efetivo === "light" ? tr("tema.paraEscuro") : tr("tema.paraClaro");
   botao.setAttribute("aria-label", botao.title);
   const cor = document.querySelector('meta[name="theme-color"]');
-  if (cor) cor.setAttribute("content", naTelaDeJogos() ? (efetivo === "light" ? "#f2f3f9" : "#090b12") : naPaginaEr() ? (efetivo === "light" ? "#ebe3d1" : "#070605") : naPaginaKz() ? (efetivo === "light" ? "#e9e4da" : "#0c0b0d") : naPaginaLp() ? (efetivo === "light" ? "#eae5da" : "#0a0d14") : (efetivo === "light" ? "#ece4d3" : "#16130f"));
+  if (cor) cor.setAttribute("content", naTelaDeJogos() ? (efetivo === "light" ? "#f2f3f9" : "#090b12") : naPaginaEr() ? (efetivo === "light" ? "#ebe3d1" : "#070605") : naPaginaKz() ? (efetivo === "light" ? "#e9e4da" : "#0c0b0d") : naPaginaLp() ? (efetivo === "light" ? "#eae5da" : "#0a0d14") : naPaginaAl() ? (efetivo === "light" ? "#ddd8d0" : "#0e0b0f") : (efetivo === "light" ? "#ece4d3" : "#16130f"));
 }
 let savedTheme = null;
 savedTheme = guardado(chaveDoTema());
@@ -15482,15 +16529,17 @@ if (NO_NAVEGADOR) {
   pedirJogos();
   erLer();
   if (listaTemLp()) lpLer();
+  if (listaTemAl()) alLer();
   // Sem lista na leitura (sem save), a lista avulsa se renova sozinha.
   setInterval(() => { if (!(temSync() && sync.jogosVigiados)) pedirJogos(); }, 15000);
 }
-// Elden Ring e Lies of P: a cada 5 s com a página aberta; na tela de jogos, a cada minuto.
+// Elden Ring, Lies of P e Alice: a cada 5 s com a página aberta; na tela de jogos, a cada minuto.
 setInterval(() => {
   if (document.hidden) return;
   if (NO_NAVEGADOR) { if (naPaginaEr()) erReler(); return; }
   if (naPaginaEr() || (vistaAtual() === "hub" && listaTemEr() && Date.now() - erConsulta > 60000)) erLer();
   if (naPaginaLp() || (vistaAtual() === "hub" && listaTemLp() && Date.now() - lpConsulta > 60000)) lpLer();
+  if (naPaginaAl() || (vistaAtual() === "hub" && listaTemAl() && Date.now() - alConsulta > 60000)) alLer();
 }, 5000);
 /* Sem escolha local, vale a guardada pelo serviço (outro navegador ou bandeja).
    No link público a rota não existe e o idioma do sistema continua valendo. */
