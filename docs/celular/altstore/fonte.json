@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.12.3",
-          "buildVersion": "1.12.3",
-          "date": "2026-12-23T20:50:29.439Z",
-          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Chefes do Lies of P lidos das missões do save.** Antes, um chefe só era\r\nreconhecido enquanto o ergo dele estivesse no inventário ou já tivesse virado arma.\r\nAgora vale o registro da vitória no próprio save, para os 13 chefes principais, seis\r\nopcionais e três de Overture.\r\n\r\n**Capítulo no New Game+.** O capítulo atual vem dos chefes derrotados na jornada em\r\ncurso e não precisa mais ser marcado.\r\n\r\n**New Game+ pelo save.** A contagem de jornadas, um item exclusivo ou o ergo de um\r\nchefe ainda não derrotado nesta jornada indicam o New Game+. A Steam fica como apoio.\r\n\r\n**Escolha de Sophia.** A leitura confirma a escolha feita, e não apenas a visita à sala.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
-          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.12.3/trackeroao.ipa",
-          "size": 85748,
+          "version": "1.13.0",
+          "buildVersion": "1.13.0",
+          "date": "2026-12-23T22:34:25.753Z",
+          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Página do Alice: Madness Returns.** O jogo ganha página própria, com o visual dele:\r\no sorriso do Cheshire Cat mostra as conquistas, um dente para cada uma, e os seis\r\ncapítulos são cartas de baralho.\r\n\r\n**Leitura do save.** Lembranças, garrafas, focinhos, Radula Rooms, armas, dentes,\r\ncapítulos, dificuldades e tempo de jogo vêm do próprio save, sem marcar nada à mão.\r\n\r\n**Próximo passo.** A rota até a platina começa pelo capítulo atual, diz o que falta\r\nem cada área e explica como conseguir. A versão de PC não tem conquistas na Steam; a\r\npágina usa a lista dos consoles e confere no save as que ele comprova.\r\n\r\n**Menu da bandeja.** Os jogos instalados vêm antes dos que são apenas acompanhados.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
+          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.13.0/trackeroao.ipa",
+          "size": 85745,
           "minOSVersion": "15.0"
         }
       ],
