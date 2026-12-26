@@ -1870,7 +1870,7 @@ function saveEldenDeTeste(mortes) {
   w.u32(mortes).i32(0).u8(0).u32(0).u32(0).u8(0).u32(0).u32(0);
   const flags = pos;
   // Godrick derrotado, a graça dele, um mapa e a Chama Frenética recebida.
-  for (const id of [10000800, 71000, 63010, 108]) {
+  for (const id of [10000800, 71000, 62010, 108]) {
     const l = ERSave.locateFlag(id);
     if (!l) throw new Error('flag ' + id + ' sem lugar no save');
     u8[flags + l.byte] |= 1 << l.bit;
@@ -1904,7 +1904,7 @@ check('o save do Elden Ring é lido: mortes, itens e flags do personagem', () =>
     assert(r.itens.armas.includes(1000000), 'a Dagger (+12) não virou o id base: ' + r.itens.armas);
     assert(r.itens.armaduras.includes(40000) && r.itens.talismas.includes(1000) && r.itens.cinzas.includes(10000), 'itens: ' + JSON.stringify(r.itens));
     assert(r.itens.bens.includes(4000), 'a magia não entrou nos bens: ' + r.itens.bens);
-    for (const f of [10000800, 71000, 63010, 108]) assert(r.flags.includes(f), 'flag ' + f + ' não lida');
+    for (const f of [10000800, 71000, 62010, 108]) assert(r.flags.includes(f), 'flag ' + f + ' não lida');
     assert(!/[\\/]/.test(JSON.stringify(r)), 'o elden.json carrega um caminho de arquivo');
     assert(estado.anterior && estado.anterior.activeSlot === 0, 'o slot não ficou guardado para a próxima leitura');
     assert(elden.precisaLer(arq, path.join(pasta, 'nao-existe.json')), 'sem leitura anterior, precisa ler');
@@ -1926,6 +1926,24 @@ check('o save do Elden Ring é lido: mortes, itens e flags do personagem', () =>
   } finally {
     fs.rmSync(pasta, { recursive: true, force: true });
   }
+});
+
+check('uma conquista já obtida na Steam sai do próximo passo do Elden Ring', () => {
+  const elden = require('./elden');
+  assert(elden.completar({ conquistas: null }, { conquistas: 7 }).conquistas === 7 && elden.completar({ conquistas: 8 }, { conquistas: 7 }).conquistas === 8, 'a leitura da Steam se perdeu');
+  const html = fs.readFileSync(path.join(RAIZ_PROJETO, 'trackeroao.html'), 'utf8');
+  const ini = html.indexOf('function passosElden()');
+  const dados = JSON.parse(fs.readFileSync(path.join(RAIZ_PROJETO, 'docs', 'app', 'passos.json'), 'utf8'));
+  const rota = (nomes) => require('vm').runInNewContext(html.slice(ini, html.indexOf('function renderPassoElden()', ini)) + ';passosElden()', {
+    passosDados: dados, erSync: { conquistas: nomes && { lista: nomes.map((nome) => ({ nome })) } },
+    erTem: () => ({ armas: new Set(), talismas: new Set(), bens: new Set(), flags: new Set() }),
+    marcasDoJogo: () => ({ conj: new Set() }), podeMarcar: () => false,
+  });
+  const todos = [...new Set(dados.eldenring.map((p) => p.c))];
+  assert(rota(null).length === dados.eldenring.length - 1, 'sem a Steam, vale o save');
+  assert(!rota(['Legendary Armaments']).some((p) => p.conquista === 'Legendary Armaments'), 'conquista obtida continuou na rota');
+  assert(rota(todos).length === 0, 'platina completa ainda com passos');
+  return 'item vendido ou de outra jornada não volta como passo';
 });
 
 check('com vários slots gravados desde a última leitura, o slot em uso sai de um deles', () => {
@@ -2199,7 +2217,7 @@ function saveLiesDeTeste(codigos, humanidade, cenas, missoes, jornada) {
   const fim = texto('None');
   const lista = (l) => Buffer.concat(l.map(([nome, ok]) => Buffer.concat([
     prop('QuestCodeName', 'NameProperty', [], texto(nome)),
-    prop('QuestState', 'EnumProperty', [texto('ELQuestState')], texto('ELQuestState::E_' + (ok ? 'COMPLETE_SUCCESS' : 'IN_PROGRESS'))), fim,
+    prop('QuestState', 'EnumProperty', [texto('ELQuestState')], texto('ELQuestState::E_' + (ok === 'falhou' ? 'COMPLETE_FAIL' : ok ? 'COMPLETE_SUCCESS' : 'IN_PROGRESS'))), fim,
   ])));
   const cabeca = Buffer.concat([Buffer.from('GVAS'), i32(2), i32(522), Buffer.alloc(10), texto('++UE4+Release-4.27'), i32(3), i32(1), Buffer.alloc(20), texto('/Script/LOP.Save')]);
   return Buffer.concat([
@@ -2221,12 +2239,13 @@ check('os dados do Lies of P se conferem: 53 conquistas e todos os elos', () => 
   assert(d.conquistas.filter((c) => c.dlc).length === 11, 'conquistas da expansão');
   const ids = new Set(d.conquistas.map((c) => c.id));
   assert(ids.size === 53 && new Set(d.conquistas.map((c) => c.chave)).size === 53, 'conquista repetida');
-  const chefes = new Set(d.listas.chefes.map((c) => c.id));
+  const chefes = new Set(d.listas.chefes.map((c) => c.id)), discos = new Set(d.listas.discos.map((c) => c.id));
   const codigos = [];
   for (const [nome, l] of Object.entries(d.listas)) {
     assert(new Set(l.map((x) => x.id)).size === l.length, 'id repetido em ' + nome);
     for (const x of l) {
       assert(!x.conquista || ids.has(x.conquista), nome + ': ' + x.id + ' cita a conquista ' + x.conquista);
+      assert(!x.exclui || discos.has(x.exclui), nome + ': ' + x.id + ' exclui o disco ' + x.exclui);
       assert(!x.chefe || chefes.has(x.chefe), nome + ': ' + x.id + ' cita o chefe ' + x.chefe);
       if (x.como) assert(x.como.en && x.como.pt, nome + ': ' + x.id + ' sem texto');
       if (x.codigo) codigos.push(...[].concat(x.codigo));
@@ -2251,7 +2270,7 @@ check('o save do Lies of P dá itens, Humanidade e a escolha de Sophia', () => {
     fs.writeFileSync(velho, saveLiesDeTeste([], 1, []));
     fs.utimesSync(velho, new Date(1e12), new Date(1e12));
     fs.writeFileSync(novo, saveLiesDeTeste(['WP_PC_BLD_Saber', 'CH01_Boss_Ergo', 'Collection_Record_10_Normal', 'Outra_Coisa'], 23, ['Sequence_Monastery_Sophia_Room', 'Sequence_Monastery_Sophia_Die_End'],
-      [['CH01_boss_kill', true], ['CH02_boss_kill', false], ['Weasel_die_check', true], ['Qualquer_Coisa', true]], 1));
+      [['CH01_boss_kill', true], ['CH02_boss_kill', false], ['Weasel_die_check', true], ['Qualquer_Coisa', true], ['ExiledLady_L01', true], ['Belle_L01', false], ['Gentleman_L01', 'falhou']], 1));
     fs.writeFileSync(path.join(pasta, 'SaveData-1_Outro.sav'), 'x');
     const file = lies.acharSave({ bibliotecas: [tmp], pastas: [] });
     assert(file === novo, 'escolheu ' + file);
@@ -2261,8 +2280,14 @@ check('o save do Lies of P dá itens, Humanidade e a escolha de Sophia', () => {
     assert(r.humanidade === 23 && r.pazDeSophia === true, 'Humanidade ' + r.humanidade);
     assert(r.derrotas.join() === 'CH01_boss_kill,CH06_Die_Clown_01,Weasel_die_check', 'vitórias: ' + r.derrotas);
     assert(r.jornada === 1, 'jornada: ' + r.jornada);
+    assert(r.encerradas.join() === 'ExiledLady_L01,Gentleman_L01', 'missões terminadas: ' + r.encerradas);
+    // O que já estava na bolsa no começo da jornada fica guardado até a jornada seguinte.
+    const um = lies.completar(Object.assign({}, r), r, null);
+    const mais = Object.assign({}, r, { codigos: r.codigos.concat('Collection_Record_7') });
+    const dois = lies.completar(Object.assign({}, mais), mais, um), tres = lies.completar({}, Object.assign({}, mais, { jornada: 2 }), dois);
+    assert(dois.inicio.codigos.length === 3 && tres.inicio.codigos.length === 4 && tres.inicio.jornada === 2, 'início da jornada: ' + JSON.stringify([dois.inicio, tres.inicio]));
     const simples = lies.interpretar(saveLiesDeTeste([], 1, ['Sequence_Monastery_Sophia_Room']));
-    assert(simples.derrotas === null && simples.jornada === null && !simples.pazDeSophia, 'save sem missões: ' + JSON.stringify(simples));
+    assert(simples.derrotas === null && simples.encerradas === null && simples.jornada === null && !simples.pazDeSophia, 'save sem missões: ' + JSON.stringify(simples));
     assert(!JSON.stringify(r).includes(tmp), 'o caminho do save vazou para o JSON');
     fs.writeFileSync(novo, 'GVAS estragado, mas com tamanho para o cabeçalho');
     const ruim = lies.construir({ file, steam: path.join(tmp, 'sem-steam') });
@@ -2366,7 +2391,19 @@ check('a rota do Lies of P reconhece o New Game+ e explica cada passo', () => {
   assert(comDisco.passos.some((p) => p.id === 'discos:proposal-flower-wolf-part-1'), 'o disco dourado marcou também o comum');
   const dourado = (r) => r.passos.find((p) => p.id === 'discos:quixotic-golden');
   assert(dourado(primeira).ng && !dourado(auto).ng && dourado(auto).porque[0] === 'ng', 'disco do New Game+ fora do lugar');
-  assert(noCap.passos.find((p) => p.id === 'gestos:fear').porque[0] === 'atras', 'passo de capítulo anterior sem motivo');
+  assert(noCap.passos.find((p) => p.id === 'vasos:crafted-cryptic-vessel').porque[0] === 'atras', 'passo de capítulo anterior sem motivo');
+  // O que não dá mais nesta jornada fica para a próxima, depois de tudo o que ainda dá.
+  const acha = (r, id) => r.passos.find((p) => p.id === id);
+  const emOrdem = (r) => r.passos.every((p, i) => !i || p.ng || !r.passos[i - 1].ng);
+  assert(acha(noCap, 'gestos:fear').ng && emOrdem(noCap) && emOrdem(primeira), 'prazo vencido no New Game+ continuou na frente');
+  const semBoneca = rota([], [], [], { derrotas: vitorias, jornada: 2, encerradas: [] }), boneca = rota([], [], [], { derrotas: vitorias, jornada: 2, encerradas: ['ExiledLady_L01'] });
+  assert(!acha(semBoneca, 'discos:feel').ng, 'disco possível dado como perdido');
+  assert(acha(boneca, 'discos:feel').ng && emOrdem(boneca), 'disco de missão terminada continuou possível');
+  assert(!rota([], [], ['Collection_Record_4'], { derrotas: vitorias, encerradas: ['ExiledLady_L01'] }).passos.some((p) => p.id === 'discos:feel'), 'disco obtido voltou como passo');
+  const outra = (inicio) => acha(rota([], [], ['Collection_Record_7'], { derrotas: vitorias, jornada: 2, inicio: { codigos: inicio } }), 'discos:proposal-flower-wolf-part-1').ng;
+  assert(outra([]) && !outra(['Collection_Record_7']), 'a outra resposta a Eugénie não respeitou a jornada');
+  const troca = rota([], [], ['CH13_Boss_Ergo'], { derrotas: vitorias, jornada: 2 });
+  assert(acha(troca, 'especiais:noblesse-oblige').porque[0] === 'agora', 'ergo na bolsa não adiantou a troca');
   for (const r of [primeira, auto, noCap]) for (const p of r.passos) assert(p.como && p.conquista && p.pede, 'passo sem explicação: ' + p.id);
   for (const c of ['ciclo:primeira', 'ciclo:capitulo-7']) {
     const f = path.join(require('os').tmpdir(), 'trackeroao-marcas-' + process.pid + '.json');

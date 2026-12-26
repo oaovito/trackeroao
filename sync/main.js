@@ -385,6 +385,7 @@ let eldenUltima = 0;
 function syncElden(reason) {
   eldenUltima = Date.now();
   if (!state.elden) state.elden = {};
+  const anterior = lerJson(elden.SAIDA);
   let r;
   try {
     r = elden.construir({ file: sl2.acharSave(sl2.ELDEN), estado: state.elden });
@@ -392,7 +393,7 @@ function syncElden(reason) {
   } catch (err) {
     r = { generatedAt: new Date().toISOString(), jogo: 'eldenring', ok: false, error: 'read-failed', message: 'read error' };
   }
-  r = parse.finalizeProgress(elden.SAIDA, r, () => []);
+  r = elden.completar(parse.finalizeProgress(elden.SAIDA, r, () => []), anterior);
   const body = JSON.stringify(r);
   const hash = crypto.createHash('md5').update(body.replace(/"generatedAt":"[^"]*"/, '')).digest('hex');
   if (hash === eldenHash) return;
@@ -411,10 +412,9 @@ function syncElden(reason) {
 let watcherElden = null;
 let eldenTimer = null;
 
-function agendarElden() {
+function agendarElden(espera, reason) {
   clearTimeout(eldenTimer);
-  const espera = Math.max(ELDEN_DEBOUNCE_MS, eldenUltima + ELDEN_INTERVALO_MS - Date.now());
-  eldenTimer = setTimeout(() => { eldenTimer = null; syncElden('autosave'); }, espera);
+  eldenTimer = setTimeout(() => { eldenTimer = null; syncElden(reason); }, espera);
 }
 
 function vigiarElden() {
@@ -428,7 +428,7 @@ function vigiarElden() {
   try {
     watcherElden = fs.watch(path.dirname(file), { persistent: true }, (eventType, filename) => {
       if (filename && !nomes.includes(path.basename(filename).toLowerCase())) return;
-      agendarElden();
+      agendarElden(Math.max(ELDEN_DEBOUNCE_MS, eldenUltima + ELDEN_INTERVALO_MS - Date.now()), 'autosave');
     });
     watcherElden.on('error', () => pararElden());
     console.log('  [watch] monitorando o save do Elden Ring');
@@ -453,9 +453,9 @@ function pararElden() {
 // ----------------------------------------------------------- Lies of P
 /*
  * Mesmo ritmo do Elden Ring. A Steam grava as conquistas alguns segundos
- * depois de o jogo fechar, por isso há mais uma leitura nesse momento.
+ * depois de o jogo fechar, por isso os dois têm mais uma leitura nesse momento.
  */
-const LIES_STEAM_MS = 20000;
+const STEAM_MS = 20000;
 let liesHash = null;
 let liesUltima = 0;
 let watcherLies = null;
@@ -581,13 +581,20 @@ function pararAlice() {
 
 /** Jogos vigiados com leitor próprio, pela chave do catálogo. */
 const LEITORES = {
-  ['steam-' + sl2.ELDEN.appId]: { vigiar: vigiarElden, parar: pararElden, ler: syncElden },
+  ['steam-' + sl2.ELDEN.appId]: {
+    vigiar: vigiarElden,
+    parar: pararElden,
+    ler: (reason) => {
+      syncElden(reason);
+      if (reason === 'jogo fechado') agendarElden(STEAM_MS, 'conquistas');
+    },
+  },
   [liesofp.CHAVE]: {
     vigiar: vigiarLies,
     parar: pararLies,
     ler: (reason) => {
       syncLies(reason);
-      if (reason === 'jogo fechado') agendarLies(LIES_STEAM_MS, 'conquistas');
+      if (reason === 'jogo fechado') agendarLies(STEAM_MS, 'conquistas');
     },
   },
   [alice.CHAVE]: { vigiar: vigiarAlice, parar: pararAlice, ler: syncAlice },

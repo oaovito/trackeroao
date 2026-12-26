@@ -5022,7 +5022,7 @@ const I18N = {
     "passo.para": "for {nome}",
     "passo.feito": "Already done",
     "passo.detalhes": "Details",
-    "passo.ng": "Missed in this run, so it waits for New Game+.",
+    "passo.ng": "No longer possible in this run, so it waits for the next New Game+.",
     "passo.completo": "Every achievement is unlocked",
     "passo.rota": "road to the platinum",
     "lp.conquistas": "Steam achievements",
@@ -5483,7 +5483,7 @@ const I18N = {
     "passo.para": "para {nome}",
     "passo.feito": "Já fiz",
     "passo.detalhes": "Detalhes",
-    "passo.ng": "Perdido nesta jornada, fica para o New Game+.",
+    "passo.ng": "Não dá mais nesta jornada, fica para o próximo New Game+.",
     "passo.completo": "Todas as conquistas desbloqueadas",
     "passo.rota": "rota da platina",
     "lp.conquistas": "Conquistas da Steam",
@@ -14066,12 +14066,14 @@ function renderPassoSekiro() {
 
 /* ------------------------------------------------------------ Elden Ring */
 
-/** Chefes, itens lendários e finais que faltam, na ordem das regiões. O que o save não prova é marcado pelo jogador. */
+/** Chefes, itens lendários e finais das conquistas que faltam, na ordem das regiões. O que o save não prova é marcado pelo jogador. */
 function passosElden() {
   const s = erTem();
   if (!s || !passosDados) return null;
   const marcas = marcasDoJogo("eldenring").conj;
-  const feito = (p) => (p.tem ? s[p.tem[0]].has(p.tem[1]) : marcas.has("passos:" + p.id) || (p.depois || []).some((f) => s.flags.has(f)));
+  // A conquista já obtida encerra o assunto, mesmo que o item tenha sido vendido ou seja de outra jornada.
+  const obtidas = new Set(((erSync.conquistas || {}).lista || []).map((a) => a.nome));
+  const feito = (p) => obtidas.has(p.c) || (p.tem ? s[p.tem[0]].has(p.tem[1]) : marcas.has("passos:" + p.id) || (p.depois || []).some((f) => s.flags.has(f)));
   const perdido = (p) => !!p.perde && s.flags.has(p.perde);
   const acao = (p) => p.a || (!p.tem ? null : p.tem[0] !== "flags" ? "pegar" : p.abrir ? "derrotar" : null);
   const andamento = (p) => { const l = passosDados.eldenring.filter((x) => x.c === p.c); return l.length > 1 ? [l.filter(feito).length, l.length] : null; };
@@ -14147,6 +14149,8 @@ const LP_PRIMEIRA = "ciclo:primeira";
 const LP_CAP = "ciclo:capitulo-";
 // Capítulo a partir do qual a expansão fica acessível.
 const LP_OVERTURE = 9;
+// Capítulo a partir do qual Alidoro troca o ergo dos chefes por armas.
+const LP_TROCA = 4;
 let lpDados = null;
 let lpPedido = null;
 let lpSync = null;
@@ -14227,6 +14231,8 @@ function lpMarcarCapitulo(n) {
   if (antes && antes !== n) m.conj.delete(LP_CAP + antes);
   lpMarcar(LP_CAP + n);
 }
+/** Missões já terminadas nesta jornada, segundo o save. */
+function lpEncerradas() { return new Set((lpSync && lpSync.ok && lpSync.encerradas) || []); }
 function lpCodigos() { return new Set((lpSync && lpSync.ok && lpSync.codigos) || []); }
 /** Chaves das conquistas da Steam; nulo sem a Steam. */
 function lpSteam() {
@@ -14276,6 +14282,26 @@ function lpEstado() {
   return { feitos, capitulo, steam, semCapitulo: ng && !derrotas && !lpCapituloMarcado() };
 }
 
+/** Verdadeiro se o item foi obtido na jornada atual, e não trazido da anterior pelo New Game+. */
+function lpDestaJornada(e, b, r) {
+  if (!e.feitos.has(b + ":" + r.id)) return false;
+  if (!lpNoNg()) return true;
+  const inicio = lpSync && lpSync.inicio, codigos = lpCodigos();
+  return !!inicio && [].concat(r.codigo || []).some((c) => codigos.has(c) && !inicio.codigos.includes(c));
+}
+/**
+ * O que falta e não dá mais para conseguir nesta jornada: o prazo passou, a missão que o daria
+ * já terminou, ou a escolha feita foi a outra.
+ */
+function lpPerdido(e, b, r) {
+  if (e.feitos.has(b + ":" + r.id)) return false;
+  const derrotas = lpDerrotas();
+  if (r.missao && lpEncerradas().has(r.missao)) return true;
+  if (r.exclui && lpLista("discos").some((d) => d.id === r.exclui && lpDestaJornada(e, "discos", d))) return true;
+  if (!r.ate) return false;
+  return r.dlc ? !!derrotas && derrotas.has("DLC_CH05_Boss_Kill") : r.ate < e.capitulo;
+}
+
 /** Só o que nem o save nem a Steam respondem aceita a marca do jogador. */
 function lpMarcavel(e, b, r) {
   if (!podeMarcar("liesofp") || b === "capitulos") return false;
@@ -14287,7 +14313,7 @@ function lpMarcar(chave) { marcar("liesofp", chave, renderLp); }
 
 /* ------------------------------------------------------------ próximo passo */
 
-/** Monta a rota da platina: o que se perde neste capítulo, o que ficou para trás, o chefe da vez e o resto. */
+/** Monta a rota da platina: o que se perde neste capítulo, o que ficou para trás, o chefe da vez, o resto e, no fim, o que só dá na próxima jornada. */
 function lpPassos(e) {
   const ng = lpNoNg(), cap = e.capitulo;
   const ACAO = { finais: "final", historias: "historia", discos: "disco", gestos: "gesto", vasos: "decifrar", santuarios: "santuario", conquistas: null };
@@ -14317,10 +14343,17 @@ function lpPassos(e) {
     marcar: lpMarcavel(e, b, r) ? () => lpMarcar(b + ":" + r.id) : null,
     abrir: () => lpAbrir(b, b + ":" + r.id),
   });
-  const peso = (r, chefe) => {
-    if (r.dlc) return [(cap >= LP_OVERTURE || ng ? 500 : 800) + r.cap * 10 + (chefe ? 9 : 0) + (r.ng && !ng ? 200 : 0), r.ng && !ng];
-    if (!ng && (r.ng || (r.ate && r.ate < cap))) return [700 + r.cap, true];
-    if (!ng && r.ate === cap && r.cap <= cap) return [r.cap, false];
+  // Com o ergo do chefe já na bolsa, a troca pela arma especial depende só de Alidoro chegar.
+  const codigos = lpCodigos();
+  const comErgo = (r) => {
+    const c = r.chefe && lpDados.listas.chefes.find((x) => x.id === r.chefe);
+    return c && c.codigo && codigos.has(c.codigo) && r.cap > LP_TROCA ? Object.assign({}, r, { cap: LP_TROCA }) : r;
+  };
+  const peso = (b, r) => {
+    const chefe = b.indexOf("chefes") >= 0;
+    if ((r.ng && !ng) || lpPerdido(e, b, r)) return [1000 + r.cap, true];
+    if (r.dlc) return [(cap >= LP_OVERTURE || ng ? 500 : 800) + r.cap * 10 + (chefe ? 9 : 0), false];
+    if (r.ate === cap && r.cap <= cap) return [r.cap, false];
     if (r.cap < cap) return [100 + r.cap, false];
     if (r.cap === cap) return [chefe ? 200 : 120, false];
     return [300 + r.cap * 5 + (chefe ? 4 : 0), false];
@@ -14328,11 +14361,12 @@ function lpPassos(e) {
   const cobertas = new Set();
   for (const b of Object.keys(lpDados.listas)) {
     if (b === "capitulos") continue;
-    for (const r of lpDados.listas[b]) {
+    for (const item of lpDados.listas[b]) {
+      const r = comErgo(item);
       if (r.conquista) cobertas.add(r.conquista);
       const c = pendente(r.conquista);
       if (!c || e.feitos.has(b + ":" + r.id)) continue;
-      const [p, soNg] = b === "finais" ? [400 + r.ordem, r.id === "free-from-the-puppet-string" && !!(lpSync && lpSync.pazDeSophia)] : peso(r, b.indexOf("chefes") >= 0);
+      const [p, soNg] = b === "finais" ? [400 + r.ordem, r.id === "free-from-the-puppet-string" && !!(lpSync && lpSync.pazDeSophia)] : peso(b, r);
       por(b, r, c, p, soNg);
     }
   }
@@ -14340,7 +14374,7 @@ function lpPassos(e) {
     if (e.feitos.has("conquistas:" + c.id)) continue;
     const semItem = cobertas.has(c.id) && !passos.some((p) => p.conquista === c.n);
     if (cobertas.has(c.id) && !semItem) continue;
-    const [p, soNg] = c.categoria === "final" && !c.dlc ? [410, false] : peso(c, false);
+    const [p, soNg] = c.categoria === "final" && !c.dlc ? [410, false] : peso("conquistas", c);
     // As mais comuns primeiro, dentro do mesmo capítulo.
     por("conquistas", c, c, p + (100 - (c.raridade || 0)) / 200, soNg);
   }
@@ -14588,7 +14622,8 @@ function lpDesenharDetalhe(e, manter) {
     add(t("kz.det.sobre"), erTexto(r.d));
     add(t("kz.det.onde"), r.onde);
     add(t("kz.det.como"), erTexto(r.como));
-    if (r.ng) add(t("er.det.aviso"), t("lp.soNg"));
+    if (lpPerdido(e, b, r)) add(t("er.det.aviso"), t("passo.ng"));
+    else if (r.ng) add(t("er.det.aviso"), t("lp.soNg"));
     else if (r.ate) add(t("er.det.aviso"), r.dlc ? t("lp.perdeOverture") : t("lp.perde", { n: LP_ROMANOS[r.ate - 1] }));
     add(t("kz.det.recompensa"), r.recompensa);
     const conquista = b !== "conquistas" && lpConquista(r.conquista);

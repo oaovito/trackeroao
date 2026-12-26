@@ -82,7 +82,7 @@ function acharSave(opts) {
 
 const cacheCodigos = {};
 
-/** Todos os códigos do jogo citados no dados.json: os dos itens ("codigo") ou os das vitórias ("prova"). */
+/** Todos os códigos do jogo citados no dados.json: os dos itens ("codigo"), os das vitórias ("prova") ou os das missões ("missao"). */
 function codigos(campo) {
   const k = campo || 'codigo';
   if (cacheCodigos[k]) return cacheCodigos[k];
@@ -93,12 +93,17 @@ function codigos(campo) {
   return cacheCodigos[k];
 }
 
-/** Vitórias da jornada atual: missões concluídas e acontecimentos já disparados. Nulo se o save não traz as missões. */
-function derrotas(buf, trecho) {
-  const missoes = trecho('QuestSaveData'), eventos = trecho('WorldEventSaveData');
-  if (!missoes) return null;
-  const estado = gvas.pares(buf, missoes, 'QuestCodeName', 'QuestState');
-  if (!estado.size) return null;
+/** Estado das missões da jornada atual, ou nulo se o save não as traz. */
+function missoesDoSave(buf, trecho) {
+  const missoes = trecho('QuestSaveData');
+  const estado = missoes ? gvas.pares(buf, missoes, 'QuestCodeName', 'QuestState') : new Map();
+  return estado.size ? estado : null;
+}
+
+/** Vitórias da jornada atual: missões concluídas e acontecimentos já disparados. */
+function derrotas(buf, trecho, estado) {
+  if (!estado) return null;
+  const eventos = trecho('WorldEventSaveData');
   const vistos = new Set(eventos ? gvas.presentes(buf, eventos, codigos('prova')) : []);
   return codigos('prova').filter((c) => vistos.has(c) || /COMPLETE_SUCCESS$/.test(estado.get(c) || ''));
 }
@@ -112,10 +117,13 @@ function interpretar(buf) {
   const cenas = trecho('CinematicSaveData');
   const itens = gvas.presentes(buf, personagem, codigos());
   const vistas = cenas ? gvas.presentes(buf, cenas, [SALA_DE_SOPHIA, ...PAZ_DE_SOPHIA]) : [];
+  const missoes = missoesDoSave(buf, trecho);
   const jornadas = JORNADA.map((n) => gvas.inteiro(buf, personagem, n)).filter((n) => n !== null);
   return {
     codigos: itens,
-    derrotas: derrotas(buf, trecho),
+    derrotas: derrotas(buf, trecho, missoes),
+    // Terminadas, com sucesso ou não: a escolha já foi feita e não se repete nesta jornada.
+    encerradas: missoes && codigos('missao').filter((c) => /::E_COMPLETE_/.test(missoes.get(c) || '')),
     jornada: jornadas.length ? Math.max(...jornadas) : null,
     humanidade: gvas.inteiro(buf, personagem, 'AcquisitionHumanity'),
     // Em versões antigas a cena da escolha não era gravada; o gesto que ela dá a confirma.
@@ -196,7 +204,21 @@ function completar(r, atual, anterior) {
     if (atual[campo] !== null) r[campo] = atual[campo];
     else if (anterior && anterior[campo]) r[campo] = anterior[campo];
   }
+  const inicio = inicioDaJornada(atual, anterior);
+  if (inicio) r.inicio = inicio;
   return r;
+}
+
+/**
+ * Os itens que já existiam quando a jornada atual foi vista pela primeira vez.
+ * No New Game+ eles vêm da anterior; só os de fora desta lista são desta jornada.
+ */
+function inicioDaJornada(atual, anterior) {
+  const antes = (anterior && anterior.inicio) || null;
+  if (!atual.ok) return antes;
+  const jornada = atual.jornada || 0, slot = atual.fonte.slot;
+  if (antes && antes.slot === slot && antes.jornada === jornada) return antes;
+  return { slot, jornada, codigos: atual.codigos };
 }
 
 module.exports = { SAIDA, DADOS, APP_ID, CHAVE, FORMATO, ARQUIVO, raizes, acharSave, codigos, interpretar, construir, completar };

@@ -2,7 +2,7 @@
 /*
  * elden.js - reads the Elden Ring save into <raiz>/elden.json for the page:
  * total deaths of the character, owned items and the progress flags listed in
- * docs/app/eldenring/geral.json. Save file only; the game's memory is never
+ * docs/app/eldenring/geral.json, plus the Steam achievements. Save file only; the game's memory is never
  * opened (it runs under Easy Anti-Cheat).
  */
 
@@ -11,11 +11,15 @@ const fs = require('fs');
 const path = require('path');
 const sl2 = require('./sl2');
 const ERSave = require('./ersave');
+const conquistasSteam = require('./achievements');
+const tempo = require('./tempo');
 
 const RAIZ = path.join(__dirname, '..');
 const SAIDA = path.join(RAIZ, 'elden.json');
 const DADOS = path.join(RAIZ, 'docs', 'app', 'eldenring', 'geral.json');
 const FORMATO = 1;
+// Muda quando o elden.json ganha um campo: a leitura gravada antes é refeita.
+const CAMPOS = 'conquistas';
 
 let cacheLeitura = null;
 
@@ -36,7 +40,7 @@ let cacheLeitor = null;
  */
 function leitor(l) {
   if (!cacheLeitor) cacheLeitor = crypto.createHash('sha1').update(fs.readFileSync(path.join(__dirname, 'ersave.js'))).digest('hex');
-  return crypto.createHash('sha1').update(cacheLeitor).update(JSON.stringify(l)).digest('hex').slice(0, 16);
+  return crypto.createHash('sha1').update(cacheLeitor).update(CAMPOS).update(JSON.stringify(l)).digest('hex').slice(0, 16);
 }
 
 /** O que fica entre leituras para achar o slot em uso. */
@@ -51,11 +55,28 @@ function falha(base, error, message) {
   return Object.assign(base, { ok: false, error, message });
 }
 
+/** Conquistas obtidas na conta dona do save, segundo a Steam; nulo sem ela. */
+function daSteam(file, steam) {
+  const conta = tempo.contaDoSave(file);
+  const c = conta ? conquistasSteam.conquistas({ steam, conta, appId: sl2.ELDEN.appId }) : null;
+  return c && {
+    total: c.total,
+    desbloqueadas: c.desbloqueadas,
+    lista: c.lista.filter((a) => a.conquistada).map((a) => ({ chave: a.chave, nome: a.nome, em: a.em })),
+  };
+}
+
+/** A Steam fora do ar não apaga as conquistas já lidas. */
+function completar(r, anterior) {
+  if (!r.conquistas && anterior && anterior.conquistas) r.conquistas = anterior.conquistas;
+  return r;
+}
+
 /**
  * Monta o objeto do elden.json. `estado` guarda o slot entre leituras e é
  * atualizado aqui. Mensagens de erro não levam caminhos de arquivo.
  */
-function construir({ file, estado, dados }) {
+function construir({ file, estado, dados, steam }) {
   const base = { generatedAt: new Date().toISOString(), jogo: 'eldenring', formato: FORMATO };
   if (!file) return falha(base, 'no-save-found', 'No Elden Ring save found.');
   let st;
@@ -90,6 +111,7 @@ function construir({ file, estado, dados }) {
     mortes: r.mortes,
     itens: { armas: r.armas, armaduras: r.armaduras, talismas: r.talismas, cinzas: r.cinzas, bens: r.bens },
     flags: r.flags,
+    conquistas: daSteam(file, steam),
   });
 }
 
@@ -111,4 +133,4 @@ function precisaLer(file, saida) {
   }
 }
 
-module.exports = { SAIDA, DADOS, FORMATO, leitura, construir, precisaLer };
+module.exports = { SAIDA, DADOS, FORMATO, leitura, construir, completar, precisaLer };
