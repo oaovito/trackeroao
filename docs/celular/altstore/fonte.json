@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.13.0",
-          "buildVersion": "1.13.0",
-          "date": "2026-12-23T22:34:25.753Z",
-          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Página do Alice: Madness Returns.** O jogo ganha página própria, com o visual dele:\r\no sorriso do Cheshire Cat mostra as conquistas, um dente para cada uma, e os seis\r\ncapítulos são cartas de baralho.\r\n\r\n**Leitura do save.** Lembranças, garrafas, focinhos, Radula Rooms, armas, dentes,\r\ncapítulos, dificuldades e tempo de jogo vêm do próprio save, sem marcar nada à mão.\r\n\r\n**Próximo passo.** A rota até a platina começa pelo capítulo atual, diz o que falta\r\nem cada área e explica como conseguir. A versão de PC não tem conquistas na Steam; a\r\npágina usa a lista dos consoles e confere no save as que ele comprova.\r\n\r\n**Menu da bandeja.** Os jogos instalados vêm antes dos que são apenas acompanhados.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
-          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.13.0/trackeroao.ipa",
-          "size": 85745,
+          "version": "1.13.1",
+          "buildVersion": "1.13.1",
+          "date": "2026-12-26T22:54:51.033Z",
+          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Próximo passo só com o que ainda dá para fazer.** No Lies of P, o que se perdeu na\r\njornada vai para o fim da rota e fica para o próximo New Game+: prazo vencido, missão\r\njá terminada ou escolha que exclui a outra. O disco Feel, por exemplo, sai da frente\r\nquando a conversa com a mulher que chora já aconteceu.\r\n\r\n**Ergo já na bolsa.** Uma arma especial cujo ergo você já tem aparece assim que a troca\r\nfica disponível, sem esperar o capítulo do chefe.\r\n\r\n**Conquistas do Elden Ring pela Steam.** Uma conquista já obtida não volta como passo,\r\nmesmo que o item tenha sido vendido ou seja de outra jornada.\r\n\r\n**Mapas do Elden Ring.** Os fragmentos de mapa passam a ser reconhecidos no save.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
+          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.13.1/trackeroao.ipa",
+          "size": 85747,
           "minOSVersion": "15.0"
         }
       ],
