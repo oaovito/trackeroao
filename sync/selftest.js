@@ -2270,7 +2270,7 @@ check('o save do Lies of P dá itens, Humanidade e a escolha de Sophia', () => {
     fs.writeFileSync(velho, saveLiesDeTeste([], 1, []));
     fs.utimesSync(velho, new Date(1e12), new Date(1e12));
     fs.writeFileSync(novo, saveLiesDeTeste(['WP_PC_BLD_Saber', 'CH01_Boss_Ergo', 'Collection_Record_10_Normal', 'Outra_Coisa'], 23, ['Sequence_Monastery_Sophia_Room', 'Sequence_Monastery_Sophia_Die_End'],
-      [['CH01_boss_kill', true], ['CH02_boss_kill', false], ['Weasel_die_check', true], ['Qualquer_Coisa', true], ['ExiledLady_L01', true], ['Belle_L01', false], ['Gentleman_L01', 'falhou']], 1));
+      [['CH01_boss_kill', true], ['CH02_boss_kill', false], ['Weasel_die_check', true], ['Qualquer_Coisa', true], ['ExiledLady_L01', true], ['Belle_L01', false], ['Gentleman_L01', 'falhou'], ['Cecile_E01', true]], 1));
     fs.writeFileSync(path.join(pasta, 'SaveData-1_Outro.sav'), 'x');
     const file = lies.acharSave({ bibliotecas: [tmp], pastas: [] });
     assert(file === novo, 'escolheu ' + file);
@@ -2281,13 +2281,14 @@ check('o save do Lies of P dá itens, Humanidade e a escolha de Sophia', () => {
     assert(r.derrotas.join() === 'CH01_boss_kill,CH06_Die_Clown_01,Weasel_die_check', 'vitórias: ' + r.derrotas);
     assert(r.jornada === 1, 'jornada: ' + r.jornada);
     assert(r.encerradas.join() === 'ExiledLady_L01,Gentleman_L01', 'missões terminadas: ' + r.encerradas);
+    assert(r.concluidas.join() === 'Cecile_E01', 'missões que deram certo: ' + r.concluidas);
     // O que já estava na bolsa no começo da jornada fica guardado até a jornada seguinte.
     const um = lies.completar(Object.assign({}, r), r, null);
     const mais = Object.assign({}, r, { codigos: r.codigos.concat('Collection_Record_7') });
     const dois = lies.completar(Object.assign({}, mais), mais, um), tres = lies.completar({}, Object.assign({}, mais, { jornada: 2 }), dois);
     assert(dois.inicio.codigos.length === 3 && tres.inicio.codigos.length === 4 && tres.inicio.jornada === 2, 'início da jornada: ' + JSON.stringify([dois.inicio, tres.inicio]));
     const simples = lies.interpretar(saveLiesDeTeste([], 1, ['Sequence_Monastery_Sophia_Room']));
-    assert(simples.derrotas === null && simples.encerradas === null && simples.jornada === null && !simples.pazDeSophia, 'save sem missões: ' + JSON.stringify(simples));
+    assert(simples.derrotas === null && simples.encerradas === null && simples.concluidas === null && simples.jornada === null && !simples.pazDeSophia, 'save sem missões: ' + JSON.stringify(simples));
     assert(!JSON.stringify(r).includes(tmp), 'o caminho do save vazou para o JSON');
     fs.writeFileSync(novo, 'GVAS estragado, mas com tamanho para o cabeçalho');
     const ruim = lies.construir({ file, steam: path.join(tmp, 'sem-steam') });
@@ -2391,7 +2392,8 @@ check('a rota do Lies of P reconhece o New Game+ e explica cada passo', () => {
   assert(comDisco.passos.some((p) => p.id === 'discos:proposal-flower-wolf-part-1'), 'o disco dourado marcou também o comum');
   const dourado = (r) => r.passos.find((p) => p.id === 'discos:quixotic-golden');
   assert(dourado(primeira).ng && !dourado(auto).ng && dourado(auto).porque[0] === 'ng', 'disco do New Game+ fora do lugar');
-  assert(noCap.passos.find((p) => p.id === 'vasos:crafted-cryptic-vessel').porque[0] === 'atras', 'passo de capítulo anterior sem motivo');
+  assert(noCap.passos.find((p) => p.id === 'vasos:crafted-cryptic-vessel').porque[0] === 'marca', 'vaso que o New Game+ apaga do save dado como pendente certo');
+  assert(noCap.passos.find((p) => p.id === 'legiao:aegis').porque[0] === 'atras', 'passo de capítulo anterior sem motivo');
   // O que não dá mais nesta jornada fica para a próxima, depois de tudo o que ainda dá.
   const acha = (r, id) => r.passos.find((p) => p.id === id);
   const emOrdem = (r) => r.passos.every((p, i) => !i || p.ng || !r.passos[i - 1].ng);
@@ -2404,6 +2406,13 @@ check('a rota do Lies of P reconhece o New Game+ e explica cada passo', () => {
   assert(outra([]) && !outra(['Collection_Record_7']), 'a outra resposta a Eugénie não respeitou a jornada');
   const troca = rota([], [], ['CH13_Boss_Ergo'], { derrotas: vitorias, jornada: 2 });
   assert(acha(troca, 'especiais:noblesse-oblige').porque[0] === 'agora', 'ergo na bolsa não adiantou a troca');
+  // O ergo do chefe já derrotado que virou amuleto só volta na jornada seguinte.
+  const gasto = rota([], [], [], { derrotas: vitorias, jornada: 2 }), guardado = rota([], [], ['CH02_Boss_Ergo'], { derrotas: vitorias, jornada: 2 });
+  assert(acha(gasto, 'especiais:etiquette').ng && !acha(guardado, 'especiais:etiquette').ng, 'ergo gasto continuou como troca possível');
+  assert(!acha(gasto, 'especiais:frozen-feast').ng, 'chefe ainda vivo dado como perdido');
+  // Cecile recebeu a marca: a confissão continua à espera depois de Andreus.
+  const quatro = vitorias.concat('CH04_boss_kill'), cecile = (concluidas) => acha(rota([], [], [], { derrotas: quatro, jornada: 2, concluidas }), 'gestos:pray');
+  assert(cecile([]).ng && !cecile(['Cecile_E01']).ng, 'gesto de Cecile fora do lugar');
   for (const r of [primeira, auto, noCap]) for (const p of r.passos) assert(p.como && p.conquista && p.pede, 'passo sem explicação: ' + p.id);
   for (const c of ['ciclo:primeira', 'ciclo:capitulo-7']) {
     const f = path.join(require('os').tmpdir(), 'trackeroao-marcas-' + process.pid + '.json');

@@ -82,7 +82,7 @@ function acharSave(opts) {
 
 const cacheCodigos = {};
 
-/** Todos os códigos do jogo citados no dados.json: os dos itens ("codigo"), os das vitórias ("prova") ou os das missões ("missao"). */
+/** Todos os códigos do jogo citados no dados.json: os dos itens ("codigo"), os das vitórias ("prova") ou os das missões ("missao", "salva"). */
 function codigos(campo) {
   const k = campo || 'codigo';
   if (cacheCodigos[k]) return cacheCodigos[k];
@@ -91,6 +91,11 @@ function codigos(campo) {
   for (const l of Object.values(d.listas)) for (const i of l) if (i[k]) for (const c of [].concat(i[k])) s.add(c);
   cacheCodigos[k] = [...s].sort();
   return cacheCodigos[k];
+}
+
+/** Das missões que o dados.json cita em "campo", as que terminaram do jeito pedido. */
+function terminadas(missoes, campo, como) {
+  return missoes && codigos(campo).filter((c) => como.test(missoes.get(c) || ''));
 }
 
 /** Estado das missões da jornada atual, ou nulo se o save não as traz. */
@@ -123,7 +128,9 @@ function interpretar(buf) {
     codigos: itens,
     derrotas: derrotas(buf, trecho, missoes),
     // Terminadas, com sucesso ou não: a escolha já foi feita e não se repete nesta jornada.
-    encerradas: missoes && codigos('missao').filter((c) => /::E_COMPLETE_/.test(missoes.get(c) || '')),
+    encerradas: terminadas(missoes, 'missao', /::E_COMPLETE_/),
+    // As que deram certo: o que elas garantem ainda pode ser buscado depois do prazo.
+    concluidas: terminadas(missoes, 'salva', /::E_COMPLETE_SUCCESS$/),
     jornada: jornadas.length ? Math.max(...jornadas) : null,
     humanidade: gvas.inteiro(buf, personagem, 'AcquisitionHumanity'),
     // Em versões antigas a cena da escolha não era gravada; o gesto que ela dá a confirma.
