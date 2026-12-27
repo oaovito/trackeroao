@@ -19,12 +19,12 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.13.1",
-          "buildVersion": "1.13.1",
-          "date": "2026-12-26T22:54:51.033Z",
-          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Próximo passo só com o que ainda dá para fazer.** No Lies of P, o que se perdeu na\r\njornada vai para o fim da rota e fica para o próximo New Game+: prazo vencido, missão\r\njá terminada ou escolha que exclui a outra. O disco Feel, por exemplo, sai da frente\r\nquando a conversa com a mulher que chora já aconteceu.\r\n\r\n**Ergo já na bolsa.** Uma arma especial cujo ergo você já tem aparece assim que a troca\r\nfica disponível, sem esperar o capítulo do chefe.\r\n\r\n**Conquistas do Elden Ring pela Steam.** Uma conquista já obtida não volta como passo,\r\nmesmo que o item tenha sido vendido ou seja de outra jornada.\r\n\r\n**Mapas do Elden Ring.** Os fragmentos de mapa passam a ser reconhecidos no save.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
-          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.13.1/trackeroao.ipa",
-          "size": 85747,
+          "version": "1.13.2",
+          "buildVersion": "1.13.2",
+          "date": "2026-12-27T23:21:23.809Z",
+          "localizedDescription": "Instalador do Trackeroao para Windows, aplicativos de celular e extensão do\r\nnavegador. No computador, baixe o `trackeroao-instalador.exe` e dê dois cliques;\r\nquem já está na v1.5.0 ou posterior recebe esta versão sozinho. No celular\r\nAndroid, baixe o `trackeroao.apk` e abra o arquivo para instalar.\r\n\r\n## O que mudou nesta versão\r\n\r\n**Lies of P: o que ainda dá e o que já se perdeu.** O gesto Pray continua como passo\r\npossível depois de Andreus quando a missão de Cecile terminou bem, e a explicação diz onde\r\nbuscar a carta. Uma arma especial cujo ergo foi gasto em outra coisa vai para o próximo\r\nNew Game+, se o chefe já foi derrotado nesta jornada.\r\n\r\n**Chefes reconhecidos pelo save.** The Atoned, The White Lady, Owl Doctor e Robber Weasel\r\npassam a contar como derrotados.\r\n\r\n**Vasos crípticos no New Game+.** O save não guarda os vasos da jornada anterior, e o passo\r\nagora avisa disso.\r\n\r\n## Requisitos\r\n\r\nWindows 10 ou 11, em qualquer idioma. O Node.js é resolvido pelo próprio\r\ninstalador. No celular, Android 7 ou posterior; no iPhone e no iPad, iOS 15 ou\r\nposterior, com o SideStore.",
+          "downloadURL": "https://github.com/oaovito/trackeroao/releases/download/v1.13.2/trackeroao.ipa",
+          "size": 85748,
           "minOSVersion": "15.0"
         }
       ],
